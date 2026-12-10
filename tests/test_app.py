@@ -321,3 +321,42 @@ def test_criterio_granollers():
     assert g.evaluar("M3", "Ordenació específica, antic sector Z-1: hoteler")["resultado"] == "no"
     rows = TestClient(app).get("/api/calificaciones?municipio=granollers").json()
     assert len(rows) == 113 and sum(r["resultado"] == "si" for r in rows) == 13
+
+
+# ---------- Les Franqueses del Vallès ----------
+
+def finca_fra(units):
+    d = finca(units)
+    for it in d["consulta_dnprcResult"]["lrcdnp"]["rcdnp"]:
+        it["dt"]["nm"] = "LES FRANQUESES DEL VALLES"
+    return d
+
+
+def test_franqueses_zona_i_modulo_80(mock_gra):
+    # 100 + 2 x 90 = 280 m2 -> 280/80 = 3,5 -> 4 viviendas (entero más próximo). 2 actuales + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_fra([("BJ", "Comercial", 100), ("01", "Residencial", 90), ("02", "Residencial", 90)])
+    mock_gra["muc"] = [("R2", "Zona residencial en illa tancada")]
+    r = analisis.analizar("7410908DF2871A0001XY")
+    assert r["municipio"] == "Les Franqueses del Vallès" and r["municipio_slug"] == "franqueses"
+    assert r["piu"]["claves"] == ["I"] and r["piu"]["plan_nombre"] == "PGO de les Franqueses"
+    d = r["densidad"]
+    assert [m["modulo"] for m in d["modulos"]] == [80] and d["modulos"][0]["maximo"] == 4
+    assert r["veredicto"]["estado"] == "si"
+    assert any("protección oficial" in a for a in r["veredicto"]["avisos"])
+
+
+def test_franqueses_comercial_y_unifamiliar_no():
+    from app import franqueses as f
+    assert f.evaluar("A2", "Zona comercial en illa tancada")["resultado"] == "no"
+    assert f.evaluar("R6", "Zona residencial unifamiliar")["resultado"] == "no"
+    assert f.evaluar("D1", "Zona residencial C")["resultado"] == "revisar"
+    assert f.evaluar("R4", "Zona residencial amb perímetres reguladors predeterminats")["clave_poum"] == "II"
+    rows = TestClient(app).get("/api/calificaciones?municipio=franqueses").json()
+    assert len(rows) == 26 and sum(r["resultado"] == "si" for r in rows) == 2
+
+
+def test_solar_sin_superficie_no_es_un_no(mock_gra):
+    mock_gra["cat"] = finca_fra([("", "Suelo sin edificar", None)])
+    mock_gra["muc"] = [("R2", "Zona residencial en illa tancada")]
+    r = analisis.analizar("7410908DF2871A")
+    assert r["veredicto"]["estado"] == "incompleto"

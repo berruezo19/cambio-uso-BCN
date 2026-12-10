@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .analisis import analizar
-from . import granollers
+from .analisis import MUNICIPIOS_MUC
 from .calificaciones import tabla
 
 STATIC = Path(__file__).parent / "static"
@@ -34,7 +34,8 @@ def pagina_calificaciones():
 
 @app.get("/api/calificaciones")
 def api_calificaciones(municipio: str = "barcelona"):
-    return granollers.tabla() if municipio.lower() == "granollers" else tabla()
+    cfg = MUNICIPIOS_MUC.get(municipio.lower())
+    return cfg.tabla() if cfg else tabla()
 
 
 @app.get("/salud")

@@ -28,3 +28,11 @@ Si el Catastro sitúa la finca en Granollers, la calificación se toma del Mapa 
 (servicio de la Diputació de Barcelona) en el centro de la parcela, y se evalúa con el POUM de Granollers
 (`app/granollers.py`): 1A, 1B y 1C admiten vivienda. La densidad usa un único módulo de 85 m² con el redondeo
 del POUM (fracción ≥ 0,50 hacia arriba). Criterio completo en `/calificaciones?municipio=granollers`.
+
+## Les Franqueses del Vallès
+
+Misma vía que Granollers (Mapa Urbanístic de Catalunya), con el criterio del PGO y su modificación sobre densidad
+y vivienda en planta baja (DOGC 10-3-2025, `app/franqueses.py`): Zona I (illa tancada) y Zona II (perímetres
+reguladors, plurifamiliar) admiten vivienda; densidad = techo / 80 m², redondeado al entero más próximo (art. 56.bis).
+Un local (techo previsto para otros usos) solo puede pasar a vivienda con protección oficial (art. 173.3): la app lo
+avisa siempre. El código común está en `app/muc.py`; añadir otro municipio es un fichero de reglas más.

@@ -1,0 +1,106 @@
+[
+ {
+  "codigo": "A1",
+  "descripcion": "Zona industrial d'edificació aïllada"
+ },
+ {
+  "codigo": "A2",
+  "descripcion": "Zona comercial en illa tancada"
+ },
+ {
+  "codigo": "D1",
+  "descripcion": "Zona residencial"
+ },
+ {
+  "codigo": "D1",
+  "descripcion": "Zona residencial C"
+ },
+ {
+  "codigo": "D2",
+  "descripcion": "Zona de desenvolupament del PP Congost Est"
+ },
+ {
+  "codigo": "D2",
+  "descripcion": "Zona de desenvolupament industrial"
+ },
+ {
+  "codigo": "N1",
+  "descripcion": "Sòl agrícola d'especial protecció tipus I"
+ },
+ {
+  "codigo": "N1",
+  "descripcion": "Àrea de serveis agrícoles"
+ },
+ {
+  "codigo": "N2",
+  "descripcion": "Àrea de protecció integral"
+ },
+ {
+  "codigo": "N2",
+  "descripcion": "Àrea forestal"
+ },
+ {
+  "codigo": "N4",
+  "descripcion": "Industries en Sòl no urbanitzable"
+ },
+ {
+  "codigo": "R2",
+  "descripcion": "Zona residencial en illa tancada"
+ },
+ {
+  "codigo": "R4",
+  "descripcion": "Zona residencial amb perímetres reguladors predeterminats"
+ },
+ {
+  "codigo": "R6",
+  "descripcion": "Zona residencial unifamiliar"
+ },
+ {
+  "codigo": "SD",
+  "descripcion": "Habitatge dotacional públic"
+ },
+ {
+  "codigo": "SE",
+  "descripcion": "Sistema d'equipaments comunitaris"
+ },
+ {
+  "codigo": "SF",
+  "descripcion": "Sistema ferroviari"
+ },
+ {
+  "codigo": "SH",
+  "descripcion": "Sistema hidrològic"
+ },
+ {
+  "codigo": "ST",
+  "descripcion": "Sistema d'infraesctrutures de serveis tècnics"
+ },
+ {
+  "codigo": "SV",
+  "descripcion": "Sistema de parcs i jardins urbans"
+ },
+ {
+  "codigo": "SX0",
+  "descripcion": "Sistema viari: eixos estructurants executats i no reconeguts pel planejament"
+ },
+ {
+  "codigo": "SX1",
+  "descripcion": "Sistema viari: eixos estructurants"
+ },
+ {
+  "codigo": "SX2",
+  "descripcion": "Aparcament"
+ },
+ {
+  "codigo": "SX2",
+  "descripcion": "Sistema viari: altre viari en Sòl urbà"
+ },
+ {
+  "codigo": "SX3",
+  "descripcion": "Aparcament"
+ },
+ {
+  "codigo": "SX3",
+  "descripcion": "Sistema viari: altre viari en Sòl no urbanitzable"
+ }
+]

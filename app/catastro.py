@@ -194,6 +194,8 @@ def municipio(nombre: str) -> str:
     n = (nombre or "").upper()
     if "GRANOLLERS" in n:
         return "granollers"
+    if "FRANQUESES" in n:
+        return "franqueses"
     if "BARCELONA" in n:
         return "barcelona"
     return ""

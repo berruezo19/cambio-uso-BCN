@@ -13,23 +13,10 @@ Normas: POUM de Granollers, text refós 2012.
 """
 from __future__ import annotations
 
-import json
-import re
-from functools import lru_cache
-from pathlib import Path
+from . import muc
 
-import httpx
-
-MUC = "https://gissrv.diba.cat/arcgis/rest/services/CARTOBASE/MUC/MapServer/1/query"
-INE = "08096"
 NORMAS = "https://www.granollers.cat/sites/default/files/importades_d6/normativa/2012/11/normes_urbanistiques_tr_221006.pdf"
-DATA = Path(__file__).parent / "data" / "calificaciones_granollers.json"
 MODULO = 85
-
-
-class MUCError(Exception):
-    pass
-
 
 # (patrón sobre la descripción del Ayuntamiento, resultado, clave POUM, motivo). El primero que encaja manda.
 REGLAS: list[tuple[str, str, str, str]] = [
@@ -63,74 +50,11 @@ REGLAS: list[tuple[str, str, str, str]] = [
      "revisar", "", "Zona con ordenación propia (transformación, conservación o sector): depende del plan."),
 ]
 
-
-def evaluar(codigo: str, descripcion: str) -> dict:
-    d = (descripcion or "").strip()
-    for pat, res, clave, motivo in REGLAS:
-        if re.search(pat, d, re.I):
-            return {"resultado": res, "clave_poum": clave, "motivo": motivo}
-    if (codigo or "").upper().startswith(("S", "N")):
-        return {"resultado": "no", "clave_poum": "", "motivo": "Sistema o suelo no urbanizable: no admite vivienda."}
-    return {"resultado": "revisar", "clave_poum": "", "motivo": "Calificación sin criterio definido: revisa el POUM."}
-
-
-def _query(client: httpx.Client, x: float, y: float, distancia: float = 0) -> list[dict]:
-    params = {"geometry": f"{x},{y}", "geometryType": "esriGeometryPoint", "inSR": "25831",
-              "spatialRel": "esriSpatialRelIntersects", "outFields": "C_QUAL_MUC,D_QUAL_AJT,CODI_INE",
-              "returnGeometry": "false", "f": "json"}
-    if distancia:
-        params.update(distance=str(distancia), units="esriSRUnit_Meter")
-    try:
-        r = client.get(MUC, params=params)
-        data = r.json()
-    except (httpx.HTTPError, ValueError) as e:
-        raise MUCError(f"El Mapa Urbanístic de Catalunya no respondió ({type(e).__name__}).") from e
-    if data.get("error"):
-        raise MUCError("El Mapa Urbanístic de Catalunya devolvió un error.")
-    return [f["attributes"] for f in data.get("features") or []]
-
-
-def consulta(client: httpx.Client, x: float, y: float, direccion: str = "") -> dict:
-    """Calificación en el centro de la parcela (coordenadas ETRS89 UTM 31N, EPSG:25831)."""
-    feats = _query(client, x, y)
-    aproximada = False
-    if not feats:
-        # el centro de la parcela cae en un hueco del mapa: se busca alrededor y se prefieren las zonas a los sistemas
-        cerca = _query(client, x, y, 8)
-        zonas = [f for f in cerca if not (f.get("C_QUAL_MUC") or "").upper().startswith(("S", "N"))]
-        feats, aproximada = (zonas or cerca), True
-    if not feats:
-        raise MUCError("El Mapa Urbanístic de Catalunya no tiene calificación en ese punto.")
-    vistos, califs = set(), []
-    for f in feats:
-        key = (f.get("C_QUAL_MUC"), f.get("D_QUAL_AJT"))
-        if key in vistos:
-            continue
-        vistos.add(key)
-        ev = evaluar(f.get("C_QUAL_MUC", ""), f.get("D_QUAL_AJT", ""))
-        clave = ev["clave_poum"] or (f.get("C_QUAL_MUC") or "")
-        califs.append({
-            "clave": clave, "descripcion": (f.get("D_QUAL_AJT") or "").strip(),
-            "plan": f"POUM de Granollers · MUC {f.get('C_QUAL_MUC', '')}", "detalle": "",
-            "resultado": ev["resultado"], "motivo": ev["motivo"],
-        })
-    resultados = {c["resultado"] for c in califs}
-    return {
-        "fuente": "MUC", "municipio": "Granollers",
-        "direccion": direccion, "superficie_parcela": None, "codigo_parcela": "",
-        "calificaciones": califs, "claves": [c["clave"] for c in califs],
-        "resultado": "si" if "si" in resultados else "revisar" if "revisar" in resultados else "no",
-        "cumple": "si" in resultados, "parcial": "si" in resultados and len(resultados) > 1,
-        "aproximada": aproximada, "patrimonio": 0, "suspensiones": 0, "url": NORMAS,
-    }
-
-
-@lru_cache(maxsize=1)
-def tabla() -> list[dict]:
-    rows = json.loads(DATA.read_text(encoding="utf-8"))
-    out = []
-    for r in rows:
-        ev = evaluar(r["codigo"], r["descripcion"])
-        out.append({"clave": ev["clave_poum"] or r["codigo"], "descripcion": r["descripcion"],
-                    "plan": f"MUC {r['codigo']}", "ambitos": "", "resultado": ev["resultado"], "motivo": ev["motivo"]})
-    return out
+MUNICIPIO = muc.Municipio(
+    slug="granollers", nombre="Granollers", ine="08096", plan="POUM de Granollers",
+    normas_url=NORMAS, normas_label="Normas del POUM (PDF)", modulo=MODULO,
+    reglas=tuple(REGLAS), datos="calificaciones_granollers.json",
+    avisos_si=(),
+)
+evaluar = MUNICIPIO.evaluar
+tabla = MUNICIPIO.tabla
