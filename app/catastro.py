@@ -1,0 +1,164 @@
+"""Catastro (Sede Electrónica del Catastro): datos públicos de todos los inmuebles de una finca.
+
+Una sola consulta con la referencia de 14 caracteres (la parcela) devuelve cada inmueble de la finca con su
+dirección, planta, puerta, uso y superficie construida. No se consultan titulares ni valores.
+"""
+from __future__ import annotations
+
+import re
+import time
+
+import httpx
+
+BASE = "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero"
+UA = "Mozilla/5.0 (compatible; CambioUsoBCN/1.0; consulta de datos catastrales publicos)"
+SEDE = "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1={pc1}&rc2={pc2}"
+
+TIPOS_VIA = {
+    "CL": "Calle", "AV": "Avenida", "PZ": "Plaza", "PS": "Paseo", "PJ": "Pasaje", "RB": "Rambla",
+    "TR": "Travesía", "VI": "Vía", "RD": "Ronda", "CR": "Carretera", "BJ": "Bajada", "CM": "Camino",
+    "GV": "Gran Vía", "PG": "Polígono", "PQ": "Parque", "JR": "Jardines", "CU": "Cuesta",
+}
+
+
+class CatastroError(Exception):
+    pass
+
+
+def limpiar_rc(rc: str) -> str:
+    return re.sub(r"[^0-9A-Za-z]", "", rc or "").upper()
+
+
+def _get(client: httpx.Client, path: str, params: dict, tries: int = 4) -> dict:
+    last = ""
+    for i in range(tries):
+        try:
+            r = client.get(f"{BASE}/{path}", params=params)
+            if r.status_code == 200:
+                return r.json()
+            last = f"HTTP {r.status_code}"
+        except (httpx.HTTPError, ValueError) as e:
+            last = type(e).__name__
+        if i < tries - 1:
+            time.sleep(1.5 * (i + 1))
+    raise CatastroError(f"El Catastro no respondió ({last}). Prueba de nuevo en unos minutos.")
+
+
+def planta(pt: str) -> tuple[float | None, str]:
+    """Código de planta del Catastro -> (número aproximado, tipo)."""
+    s = (pt or "").strip().upper()
+    if s in {"", "--"}:
+        return None, "desconocida"
+    if s in {"EN", "ENT", "E"}:
+        return 0.5, "entresuelo"
+    if s in {"PR", "PRL", "PPL"}:
+        return 1.0, "principal"
+    if s in {"BJ", "BX", "PB", "B", "0", "00", "LO", "LC"}:
+        return 0.0, "baja"
+    if s in {"AT", "ATC", "SA", "SAT", "SOB"}:
+        return 99.0, "atico"
+    if s in {"SS", "SM"}:
+        return -0.5, "semisotano"
+    if s.startswith("-") or s in {"ST", "S1", "S2", "S3", "SO", "SOT"}:
+        return -1.0, "sotano"
+    m = re.match(r"^0*(\d+)$", s)
+    if m:
+        n = float(m.group(1))
+        return n, "baja" if n == 0 else "planta"
+    return None, "desconocida"
+
+
+def sobre_rasante(pt: str) -> bool | None:
+    """True / False, o None si el código de planta no se reconoce."""
+    _, tipo = planta(pt)
+    if tipo == "desconocida":
+        return None
+    return tipo not in {"sotano", "semisotano"}
+
+
+def _num(v) -> float | None:
+    s = str(v or "").strip().replace(".", "").replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _inmueble(item: dict) -> dict:
+    rc = item.get("rc") or (item.get("idbi") or {}).get("rc") or {}
+    dt = item.get("dt") or {}
+    lourb = ((dt.get("locs") or {}).get("lous") or {}).get("lourb") or {}
+    d = lourb.get("dir") or {}
+    li = lourb.get("loint") or {}
+    debi = item.get("debi") or {}
+    tv = (d.get("tv") or "").strip()
+    pt = str(li.get("pt") or "").strip()
+    return {
+        "rc": "".join(rc.get(k, "") for k in ("pc1", "pc2", "car", "cc1", "cc2")),
+        "tipo_via": TIPOS_VIA.get(tv, tv),
+        "calle": (d.get("nv") or "").strip().title(),
+        "numero": str(d.get("pnp") or "").strip(),
+        "escalera": str(li.get("es") or "").strip(),
+        "planta": pt,
+        "puerta": str(li.get("pu") or "").strip(),
+        "cp": str(lourb.get("dp") or "").strip(),
+        "municipio": (dt.get("nm") or "").strip(),
+        "uso": (debi.get("luso") or "").strip(),
+        "m2": _num(debi.get("sfc")),
+        "anio": int(debi["ant"]) if str(debi.get("ant", "")).strip().isdigit() else None,
+        "sobre_rasante": sobre_rasante(pt),
+    }
+
+
+def inmuebles_finca(client: httpx.Client, rc14: str) -> list[dict]:
+    data = _get(client, "COVCCallejero.svc/json/Consulta_DNPRC", {"RefCat": rc14})
+    res = data.get("consulta_dnprcResult") or {}
+    errs = res.get("lerr") or []
+    if isinstance(errs, dict):
+        errs = errs.get("err") or [errs]
+    if isinstance(errs, dict):
+        errs = [errs]
+    if res.get("bico"):
+        return [_inmueble(res["bico"].get("bi") or {})]
+    items = (res.get("lrcdnp") or {}).get("rcdnp") or []
+    if isinstance(items, dict):
+        items = [items]
+    if not items:
+        msg = "; ".join(str(e.get("des", "")) for e in errs if isinstance(e, dict)) or "Referencia no encontrada"
+        raise CatastroError(f"Catastro: {msg}.")
+    return [_inmueble(i) for i in items]
+
+
+def desglose(client: httpx.Client, inm: dict) -> list[dict]:
+    """Edificio sin división horizontal (un solo inmueble, planta «OD»): el detalle del inmueble trae cada
+    construcción (vivienda, comercio, elementos comunes...) con su planta, puerta y superficie."""
+    data = _get(client, "COVCCallejero.svc/json/Consulta_DNPRC", {"RefCat": inm["rc"]})
+    lcons = ((data.get("consulta_dnprcResult") or {}).get("bico") or {}).get("lcons") or []
+    if isinstance(lcons, dict):
+        lcons = [lcons]
+    out = []
+    for c in lcons:
+        li = ((c.get("dt") or {}).get("lourb") or {}).get("loint") or {}
+        pt = str(li.get("pt") or "").strip()
+        lcd = (c.get("lcd") or "").strip()
+        comunes = "COMUN" in lcd.upper()
+        out.append({
+            **inm,
+            "escalera": str(li.get("es") or "").strip(),
+            "planta": pt, "puerta": str(li.get("pu") or "").strip(),
+            "uso": lcd.capitalize(),
+            "m2": _num((c.get("dfcons") or {}).get("stl")),
+            # los elementos comunes no indican planta: se cuentan sobre rasante, como en la ficha del inmueble
+            "sobre_rasante": True if comunes and not pt else sobre_rasante(pt),
+            "desglose": True,
+        })
+    return out
+
+
+def url_sede(rc14: str) -> str:
+    return SEDE.format(pc1=rc14[:7], pc2=rc14[7:14])
+
+
+def es_vivienda(uso: str) -> bool:
+    u = (uso or "").strip().lower()
+    return u.startswith("residencial") or u.startswith("vivienda")

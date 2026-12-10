@@ -1,0 +1,154 @@
+import json
+import pathlib
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app import analisis, catastro
+from app.main import app
+
+FIXTURE = json.loads((pathlib.Path(__file__).parent / "catastro_parcela.json").read_text())
+
+
+def finca(units):
+    """Respuesta del Catastro con varios inmuebles: (planta, uso, m2)."""
+    items = []
+    for n, (pt, uso, m2) in enumerate(units, 1):
+        items.append({
+            "rc": {"pc1": "7410908", "pc2": "DF2871A", "car": f"{n:04d}", "cc1": "X", "cc2": "Y"},
+            "dt": {"nm": "BARCELONA", "locs": {"lous": {"lourb": {
+                "dir": {"tv": "CL", "nv": "SANTS", "pnp": "200"}, "loint": {"es": "1", "pt": pt, "pu": "01"}, "dp": "08028"}}}},
+            "debi": {"luso": uso, "sfc": str(m2), "ant": "1960"},
+        })
+    return {"consulta_dnprcResult": {"control": {"cudnp": len(items)}, "lrcdnp": {"rcdnp": items}}}
+
+
+def piu_json(claves):
+    return {
+        "pa": {"identificacio_parcela": {"adreca": "C de Sants, 200", "ref_cadastral": "7410908DF2871A", "sup_pa": 300.0},
+               "cp": {"total_elements": 0}, "su": {"total_elements": 0}},
+        "qu": {"total_elements": len(claves), "elements": [{"c_codi": c, "c_descripcio": "Zona", "c_codi_pla": "PGM"} for c in claves]},
+    }
+
+
+@pytest.fixture
+def mock(monkeypatch):
+    state = {"cat": None, "piu": None}
+
+    def handler(req: httpx.Request):
+        if "catastro" in req.url.host:
+            if state["cat"] is None:
+                return httpx.Response(503)
+            return httpx.Response(200, json=state["cat"])
+        d = state["piu"]
+        if "/ElementsPa/" in req.url.path:
+            return httpx.Response(200, json={"qu": d["qu"]})
+        return httpx.Response(200, json={"pa": d["pa"]})
+
+    real = httpx.Client
+    monkeypatch.setattr(analisis.httpx, "Client", lambda **k: real(transport=httpx.MockTransport(handler), **k))
+    monkeypatch.setattr(catastro.time, "sleep", lambda s: None)
+    return state
+
+
+def test_plantas():
+    assert catastro.sobre_rasante("BJ") and catastro.sobre_rasante("00") and catastro.sobre_rasante("03")
+    assert catastro.sobre_rasante("EN") and catastro.sobre_rasante("AT")
+    assert catastro.sobre_rasante("-1") is False and catastro.sobre_rasante("SS") is False and catastro.sobre_rasante("ST") is False
+    assert catastro.sobre_rasante("") is None
+
+
+def test_fixture_real_del_catastro():
+    units = [catastro._inmueble(i) for i in FIXTURE["consulta_dnprcResult"]["lrcdnp"]["rcdnp"]]
+    assert units[0]["rc"] == "7510410DF2871B0001TJ"
+    assert units[0]["calle"] == "Tenor Masini" and units[0]["tipo_via"] == "Calle" and units[0]["numero"] == "20"
+    assert units[0]["planta"] == "EN" and units[0]["m2"] == 150 and units[0]["uso"] == "Residencial"
+
+
+def test_cabe_con_los_tres(mock):
+    # 100 (local) + 3 x 110 sobre rasante = 430; sótano no cuenta. 3 viviendas -> 430/100 = 4 -> cabe
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110),
+                         ("03", "Residencial", 110), ("-1", "Almacen-Estacionamiento", 200)])
+    mock["piu"] = piu_json(["13b"])
+    r = analisis.analizar("7410908DF2871A0001XY")
+    assert r["piso"]["uso"] == "Comercial" and r["piso"]["planta"] == "BJ"
+    d = r["densidad"]
+    assert d["m2_sobre_rasante"] == 430 and d["viviendas_actuales"] == 3
+    assert [m["maximo"] for m in d["modulos"]] == [5, 5, 4]
+    assert r["veredicto"]["estado"] == "si"
+
+
+def test_depende_del_modulo(mock):
+    # 340 m2, 3 viviendas: /80 = 4 (cabe), /85 = 4 (cabe), /100 = 3 (no)
+    mock["cat"] = finca([("BJ", "Comercial", 70), ("01", "Residencial", 90), ("02", "Residencial", 90), ("03", "Residencial", 90)])
+    mock["piu"] = piu_json(["13a"])
+    r = analisis.analizar("7410908DF2871A")
+    assert [m["cabe"] for m in r["densidad"]["modulos"]] == [True, True, False]
+    assert r["veredicto"]["estado"] == "depende"
+
+
+def test_no_por_calificacion(mock):
+    mock["cat"] = finca([("BJ", "Comercial", 500), ("01", "Residencial", 100)])
+    mock["piu"] = piu_json(["12g"])
+    r = analisis.analizar("7410908DF2871A0001XY")
+    assert r["veredicto"]["estado"] == "no"
+    assert "12g" in r["veredicto"]["motivos"][0]
+
+
+def test_no_por_densidad(mock):
+    mock["cat"] = finca([("BJ", "Comercial", 70), ("01", "Residencial", 80), ("02", "Residencial", 80)])
+    mock["piu"] = piu_json(["13b"])
+    r = analisis.analizar("7410908DF2871A")
+    assert r["veredicto"]["estado"] == "no"
+
+
+def test_catastro_caido(mock):
+    mock["piu"] = piu_json(["13b"])
+    r = analisis.analizar("7410908DF2871A")
+    assert r["catastro_error"] and r["densidad"] is None and r["veredicto"]["estado"] == "incompleto"
+    assert r["piu"]["cumple"]
+
+
+def test_api(mock):
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110)])
+    mock["piu"] = piu_json(["13b"])
+    c = TestClient(app)
+    assert c.get("/salud").json() == {"ok": True}
+    assert "Cambio de uso" in c.get("/").text
+    assert c.get("/api/analisis", params={"rc": "123"}).status_code == 400
+    r = c.get("/api/analisis", params={"rc": "7410908 DF2871A 0001 XY"}).json()
+    assert r["veredicto"]["estado"] == "si" and r["piso"]["rc"] == "7410908DF2871A0001XY"
+
+
+def test_edificio_sin_division_horizontal(mock, monkeypatch):
+    mock["piu"] = piu_json(["13a"])
+    one = finca([("OD", "Residencial", 900)])
+    detail = {"consulta_dnprcResult": {"bico": {"bi": {}, "lcons": [
+        {"lcd": "COMERCIO", "dt": {"lourb": {"loint": {"pt": "00", "pu": "01"}}}, "dfcons": {"stl": "150"}},
+        {"lcd": "VIVIENDA", "dt": {"lourb": {"loint": {"pt": "01", "pu": "01"}}}, "dfcons": {"stl": "90"}},
+        {"lcd": "VIVIENDA", "dt": {"lourb": {"loint": {"pt": "01", "pu": "01"}}}, "dfcons": {"stl": "10"}},
+        {"lcd": "VIVIENDA", "dt": {"lourb": {"loint": {"pt": "02", "pu": "01"}}}, "dfcons": {"stl": "100"}},
+        {"lcd": "ALMACEN", "dt": {"lourb": {"loint": {"pt": "-1", "pu": "01"}}}, "dfcons": {"stl": "200"}},
+        {"lcd": "ELEMENTOS COMUNES", "dfcons": {"stl": "50"}},
+    ]}}}
+
+    def handler(req):
+        if "catastro" in req.url.host:
+            return httpx.Response(200, json=detail if len(req.url.params["RefCat"]) == 20 else one)
+        d = mock["piu"]
+        return httpx.Response(200, json={"qu": d["qu"]} if "/ElementsPa/" in req.url.path else {"pa": d["pa"]})
+
+    monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
+    r = analisis.analizar("7410908DF2871A")
+    d = r["densidad"]
+    assert d["m2_sobre_rasante"] == 400 and d["m2_bajo_rasante"] == 200
+    assert d["viviendas_actuales"] == 2 and d["avisos"] == []
+    assert [m["maximo"] for m in d["modulos"]] == [5, 4, 4]
+
+
+_Real = httpx.Client
+
+
+def _C(handler, **k):
+    return _Real(transport=httpx.MockTransport(handler), **k)

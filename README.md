@@ -1,0 +1,23 @@
+# Cambio de uso de local a vivienda · Barcelona
+
+Introduce una referencia catastral y la app:
+
+1. **Catastro**: rellena calle, número, escalera, planta, puerta, código postal, uso, superficie y año del inmueble, y lee
+   todos los inmuebles de la finca (con 20 caracteres, el local; con 14, la finca entera).
+2. **PIU** (Portal d'Informació Urbanística): comprueba la calificación urbanística de la parcela. Tiene que ser **13a** o **13b**.
+3. **Densidad**: suma los m² construidos **sobre rasante** de todos los inmuebles de la finca (planta baja incluida, sin
+   sótanos ni semisótanos) y divide entre **80, 85 y 100 m²** para obtener el número máximo de viviendas.
+   Cabe si *viviendas actuales + 1 ≤ máximo*.
+4. **Veredicto**: sí / no / depende del módulo, con avisos (patrimonio, suspensiones de licencias, 13E Eixample...).
+
+Los edificios sin división horizontal (un solo inmueble, planta «OD») se desglosan con el detalle por plantas del Catastro.
+
+Solo usa datos públicos (sin titulares ni valores). Es orientativo: no sustituye la consulta urbanística ni el informe técnico.
+
+## Local
+
+```bash
+python -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
+.venv/bin/uvicorn app.main:app --reload
+.venv/bin/python -m pytest -q
+```

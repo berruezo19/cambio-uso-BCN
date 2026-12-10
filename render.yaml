@@ -1,0 +1,8 @@
+# Render, plan gratuito (New + > Blueprint, o crear un Web Service con Docker desde este repositorio).
+services:
+  - type: web
+    name: cambio-uso-bcn
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /salud
