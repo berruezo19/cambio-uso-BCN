@@ -30,10 +30,10 @@
   .verdict { border-width: 2px; }
   .verdict.si { background: var(--ok-bg); border-color: var(--ok); }
   .verdict.no { background: var(--no-bg); border-color: var(--no); }
-  .verdict.depende, .verdict.incompleto { background: var(--mid-bg); border-color: var(--mid); }
+  .verdict.depende, .verdict.incompleto, .verdict.revisar { background: var(--mid-bg); border-color: var(--mid); }
   .verdict h2 { font-size: 20px; margin-bottom: 8px; }
   .verdict.si h2 { color: var(--ok); } .verdict.no h2 { color: var(--no); }
-  .verdict.depende h2, .verdict.incompleto h2 { color: var(--mid); }
+  .verdict.depende h2, .verdict.incompleto h2, .verdict.revisar h2 { color: var(--mid); }
   ul { margin: 6px 0 0; padding-left: 20px; }
   .warn { color: var(--mid); }
   .err { background: var(--no-bg); border: 1px solid var(--no); color: var(--no); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
@@ -68,7 +68,8 @@
       <input id="rc" name="rc" placeholder="Referencia catastral (20 caracteres)" autocomplete="off" required>
       <button id="go" type="submit">Analizar</button>
     </form>
-    <div class="hint">Con la referencia del local (20 caracteres) se rellenan sus datos. Con la de la finca (14) se analiza el edificio entero.</div>
+    <div class="hint">Con la referencia del local (20 caracteres) se rellenan sus datos. Con la de la finca (14) se analiza el edificio entero.
+      · <a href="/calificaciones">Qué calificaciones admiten vivienda</a></div>
   </div>
 
   <div id="out" class="hidden">
@@ -148,12 +149,14 @@ function render(r) {
     (v.avisos.length ? `<ul class="warn">${v.avisos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "");
 
   const p = r.piu;
+  const RES = {si: ["ok", "Admite vivienda"], revisar: ["mid", "Revisar plan"], no: ["no", "No admite vivienda"]};
   $("piu").innerHTML = p ? `<h2>Calificación urbanística (PIU)</h2>
       <div class="kpis"><div><span>Clave</span><div class="big">${esc(p.claves.join(", ") || "—")}</div></div>
-        <div><span>13a / 13b</span><div style="margin-top:6px"><span class="pill ${p.cumple ? "ok" : "no"}">${p.cumple ? "Sí" : "No"}</span></div></div></div>
-      ${p.calificaciones.map((c) => `<div><b>${esc(c.clave)}</b> · ${esc(c.descripcion)}${c.detalle ? " · " + esc(c.detalle) : ""}<div class="hint" style="margin:0">${esc(c.plan)}</div></div>`).join("")}
+        <div><span>¿Admite vivienda?</span><div style="margin-top:6px"><span class="pill ${RES[p.resultado][0]}">${RES[p.resultado][1]}</span></div></div></div>
+      ${p.calificaciones.map((c) => `<div style="margin-bottom:8px"><b>${esc(c.clave)}</b> <span class="pill ${RES[c.resultado][0]}">${RES[c.resultado][1]}</span> · ${esc(c.descripcion)}${c.detalle ? " · " + esc(c.detalle) : ""}
+        <div class="hint" style="margin:0">${esc(c.motivo)}</div><div class="hint" style="margin:0">${esc(c.plan)}</div></div>`).join("")}
       <div class="hint">Parcela: ${esc(p.direccion)} · ${fmt(p.superficie_parcela, 2)} m² de solar</div>
-      <div style="margin-top:8px"><a href="${esc(p.url)}" target="_blank" rel="noopener">Ver la ficha en el PIU</a></div>`
+      <div style="margin-top:8px"><a href="${esc(p.url)}" target="_blank" rel="noopener">Ver la ficha en el PIU</a> · <a href="/calificaciones" target="_blank">Criterio de todas las calificaciones</a></div>`
     : `<h2>Calificación urbanística (PIU)</h2><p class="warn">Sin datos del PIU.</p>`;
 
   const d = r.densidad;

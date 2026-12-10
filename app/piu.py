@@ -3,10 +3,11 @@ from __future__ import annotations
 
 import httpx
 
+from . import calificaciones
+
 BASE = "https://ajuntament.barcelona.cat/informaciourbanistica/cerca/service"
 WEB = "https://ajuntament.barcelona.cat/informaciourbanistica/cerca/es/fitxa/{rc}/--/--/pa/"
 UA = "Mozilla/5.0 (compatible; CambioUsoBCN/1.0)"
-CLAVES_VALIDAS = {"13a", "13b"}
 
 
 class PIUError(Exception):
@@ -41,8 +42,11 @@ def consulta(client: httpx.Client, rc14: str) -> dict:
         "plan": (e.get("c_codi_pla") or "").strip(),
         "detalle": (e.get("c_detall") or "").strip(),
     } for e in elems]
+    for c in califs:
+        ev = calificaciones.evaluar(c["clave"], c["descripcion"])
+        c["resultado"], c["motivo"] = ev["resultado"], ev["motivo"]
     claves = [c["clave"] for c in califs]
-    validas = [c for c in claves if c.lower() in CLAVES_VALIDAS]
+    resultados = {c["resultado"] for c in califs}
 
     def total(k):
         return int((det.get(k) or {}).get("total_elements") or 0)
@@ -53,8 +57,10 @@ def consulta(client: httpx.Client, rc14: str) -> dict:
         "codigo_parcela": ident.get("codi_parcela", ""),
         "calificaciones": califs,
         "claves": claves,
-        "cumple": bool(validas),
-        "parcial": bool(validas) and len(validas) < len(claves),
+        # si: alguna calificación admite vivienda; revisar: ninguna lo admite seguro pero alguna depende del plan
+        "resultado": "si" if "si" in resultados else "revisar" if "revisar" in resultados else "no",
+        "cumple": "si" in resultados,
+        "parcial": "si" in resultados and len(resultados) > 1,
         "patrimonio": total("cp"),
         "suspensiones": total("su"),
         "url": WEB.format(rc=rc14),

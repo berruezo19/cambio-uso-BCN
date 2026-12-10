@@ -1,0 +1,4778 @@
+[
+{
+"clave": "(12c)",
+"descripcion": "Zona nucli antic",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "(18@hp/hpl)",
+"descripcion": "Subzones de volumetria específica d'habitatge de protecció pública",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(18@hp/hpl/7@/7AD)",
+"descripcion": "Subzones de volumetria específica d'habitatge @ i Equipaments comunitaris i allotjament dotacional",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(22@T)",
+"descripcion": "Zona d'activitat terciària del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(5)",
+"descripcion": "Xarxa viària bàsica",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(5_7b_7AD-7b_18-hp)",
+"descripcion": "Zona ordenac volumètrica especif HP, Equipaments nova creació, allotjament dotacional i xarxa viaria",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "(5b)",
+"descripcion": "Via cívica d'ús preferent per a vianants",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(5b/6@)",
+"descripcion": "Xarxa bàsica d'eixos verds ambientals del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(6@)",
+"descripcion": "Espais lliures urbans de remodelació del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(6b)",
+"descripcion": "Espais lliures de parcs i jardins urbans de nova creació",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 3
+},
+{
+"clave": "(6b/3)",
+"descripcion": "Espai lliure i sistema ferroviari en subsòl",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(6b/7@/7AD)",
+"descripcion": "Espais lliures de parcs i jardins urbans i Equipaments comunitaris i allotjament dotacional",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(6b_13ca-hp)",
+"descripcion": "Zona de desinficació urbana intensiva. Habitatge protegit i Parcs i jardins",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "(7@)",
+"descripcion": "Equipaments comunitaris i dotacions del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(7@/7AD)",
+"descripcion": "Equipaments comunitaris i allotjament dotacional",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "(7b/18/18hp)",
+"descripcion": "Sistema d'equipaments de nova creació i Zona subjecta a ordenació volumètrica específica amb HProt.",
+"plan": "Modificació del PGM per al reajustament de sòls i sostres en l'àmbit de la plaça de les Glòries",
+"ambitos": 1
+},
+{
+"clave": "1.1",
+"descripcion": "Zona contigua i de marge marítim artificial (Moll)",
+"plan": "Modificació del Pla especial del Port Vell de Barcelona per ajustar els paràmetres d'ordenació del Moll dels Pescadors (àmbit X), promoguda per l'Autoritat Portuaria de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "10",
+"descripcion": "Zona de dotació hotelera",
+"plan": "MPGM relativa a la definició i regulació de la zona de dotació hotelera i determinació dels sòls que s'afecten a aquest, en l'àmbit del terme municipal de Barcelona (Pla d'hotels).",
+"ambitos": 2
+},
+{
+"clave": "11",
+"descripcion": "Centre direccional",
+"plan": "Pla especial urbanístic per a la reforma i ampliació del centre docent IES Meridiana (passeig d'Andreu Nin)",
+"ambitos": 5
+},
+{
+"clave": "11a",
+"descripcion": "Subzona centre direccional Diagonal Mar Volumetria específica de configuració flexible (Àmbit reservat a agrupacions d'habitatge)",
+"plan": "Modificacio puntual del Pla Parcial Diagonal Mar en el subambit 11a 5 l'illa del Mar",
+"ambitos": 2
+},
+{
+"clave": "11c",
+"descripcion": "Subzona centre direccional Diagonal Mar (Àmbit reservat a centre comercial i oci)",
+"plan": "MPP per a la transformació del centre direccional de Diagonal Mar",
+"ambitos": 1
+},
+{
+"clave": "11h",
+"descripcion": "Subzona centre direccional Diagonal Mar (Àmbit reservat a habitatge o ús residencial)",
+"plan": "MPP per a la transformació del centre direccional de Diagonal Mar",
+"ambitos": 1
+},
+{
+"clave": "11t",
+"descripcion": "Subzona centre direccional Diagonal Mar Volumetria específica mitjançant estudi de detall  (Àmbit reservat a ús hoteler, terciari o d'oci)",
+"plan": "MODIFICACIO PLA PARCIAL DIAGONAL MAR A L'ILLA DELIMITADA PELS CARRERS DE JOSEP PLA, PUIGCERDA, PASSEIG DE GARCIA FARIA I TAULAT.",
+"ambitos": 1
+},
+{
+"clave": "12",
+"descripcion": "Casc antic de substitució de la edificació antiga",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 62
+},
+{
+"clave": "12(p)",
+"descripcion": "Nucli antic protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 9
+},
+{
+"clave": "12(p) Sentència",
+"descripcion": "Zona de casc antic de substitució de l'edificació antiga, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "12(p)*",
+"descripcion": "Zona de nucli antic de substitució de l'edificació antiga, conjunt Coroleu. Protegit.",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 2
+},
+{
+"clave": "12(p)B",
+"descripcion": "Zona de casc antic protegit amb nivell B",
+"plan": "MPGM del sector comprès entre el passeig de Fabra i Puig, passatge Grau, carrer d'Inca i carrer Sant Iscle",
+"ambitos": 1
+},
+{
+"clave": "12(p)C",
+"descripcion": "Zona de casc antic protegit",
+"plan": "MPGM del sector comprès entre el passeig de Fabra i Puig, passatge Grau, carrer d'Inca i carrer Sant Iscle",
+"ambitos": 1
+},
+{
+"clave": "12*",
+"descripcion": "Zona de casc antic de substitució de l'edificació antiga especial Poble Sec",
+"plan": "PE del sector del Poble Sec - Montjuïc",
+"ambitos": 5
+},
+{
+"clave": "12/7",
+"descripcion": "Zona de Nucli Antic en superfície i Equipament en subsòl",
+"plan": "PEUMU per a la regulació de l'equipament, situat al carrer de l'Alzina, núms. 7-9",
+"ambitos": 1
+},
+{
+"clave": "12/adtn",
+"descripcion": "Zona de casc antic de conservació del centre històric amb ordenació específica, subzona de nova volumetria específica",
+"plan": "PMU de les finques del carrer Arc del Teatre 4, 6, 8, 10, 12, 14 i 16 i del carrer Lancaster 14, 16, 18, 20 i 22",
+"ambitos": 1
+},
+{
+"clave": "12/adtr",
+"descripcion": "Zona de casc antic de conservació del centre històric amb ordenació específica, subzona de rehabilitació integral de l'edificació existent",
+"plan": "PMU de les finques del carrer Arc del Teatre 4, 6, 8, 10, 12, 14 i 16 i del carrer Lancaster 14, 16, 18, 20 i 22",
+"ambitos": 1
+},
+{
+"clave": "12PNa",
+"descripcion": "Zona de Poblenou-antic",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "12PNa(s)",
+"descripcion": "Subzona de Poblenou-antic",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "12b",
+"descripcion": "Casc antic de conservació del centre històric",
+"plan": "ED de l'illa formada pels carrers de Sant Pau, Reina Amalia, Hort de la Bomba i Carretes",
+"ambitos": 28
+},
+{
+"clave": "12b(p)",
+"descripcion": "Casc antic de conservació del centre històric protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 6
+},
+{
+"clave": "12b(p) Sentencia",
+"descripcion": "Zona de casc antic de conservació del centre històric, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "12b-hs",
+"descripcion": "Zona de casc antic de conservació del centre històric - habitatge protegit",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 13
+},
+{
+"clave": "12bg",
+"descripcion": "Casc antic de renovació de la plaça de la Gardunya.",
+"plan": "MPERI del Raval a la plaça de la Gardunya i el seu entorn",
+"ambitos": 1
+},
+{
+"clave": "12br",
+"descripcion": "Zona de casc antic de conservació del centre històric, d'ordenació específica",
+"plan": "MPERI del Raval per a la nova ordenació de l'àrea delimitada pels carrers d'en Robador, Sant Rafael, rambla del Raval, Sant Josep Oriol i la plaça de Salvador Seguí",
+"ambitos": 2
+},
+{
+"clave": "12br/elp",
+"descripcion": "Subzona de casc antic de conservació del centre històric amb ordenació específica i ús d'espai lliure",
+"plan": "MPERI del Raval per a la nova ordenació de l'àrea delimitada pels carrers d'en Robador, Sant Rafael, rambla del Raval, Sant Josep Oriol i la plaça de Salvador Seguí",
+"ambitos": 2
+},
+{
+"clave": "12br/viari",
+"descripcion": "Subzona de casc antic de conservació del centre històric amb ordenació específica i ús viari",
+"plan": "MPERI del Raval per a la nova ordenació de l'àrea delimitada pels carrers d'en Robador, Sant Rafael, rambla del Raval, Sant Josep Oriol i la plaça de Salvador Seguí",
+"ambitos": 1
+},
+{
+"clave": "12c",
+"descripcion": "Zona casc antic medieval",
+"plan": "PERI del Sector Oriental del centre històric de Barcelona",
+"ambitos": 14
+},
+{
+"clave": "12c(p)",
+"descripcion": "Zona casc antic medieval protegit",
+"plan": "PEI de regulació de les condicions de reforma i ampliació de l'edificació inclosa en el catàleg del patrimoni arquitectònic històrico-artístic de Barcelona al carrer de Sant Pere Més Baix núm. 48-50",
+"ambitos": 2
+},
+{
+"clave": "12c(p)/7b(p)",
+"descripcion": "Zona casc antic medieval protegit i Equipaments de nova creació de caràcter local, protegit",
+"plan": "Modificació de PGM per la regulació de l'Equipament situat al carrer Verdaguer i Callís 12 (Antic Teatre)",
+"ambitos": 1
+},
+{
+"clave": "12c-hp",
+"descripcion": "Zona de nucli antic. El Camp de l'Arpa i El Clot. Habitatge protegit.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "12c-hp/7b",
+"descripcion": "Zona de nucli antic. El Camp de l'Arpa i El Clot. Habitatge protegit. Equipaments de nova creació PB",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "12c-hs",
+"descripcion": "Casc antic medieval - habitatge protegit",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 14
+},
+{
+"clave": "12c/7a",
+"descripcion": "Zona de nucli antic. El Camp de l'Arpa i El Clot. Sistema d'equipaments actuals en planta baixa.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "12d",
+"descripcion": "Zona casc antic perimetral",
+"plan": "MPERI del Sector Oriental del Centre Històric de Barcelona en la unitat d'actuació núm. 2 i del PEMU Duran i Bas<br/><br/>AMBIT DISCONTINU",
+"ambitos": 2
+},
+{
+"clave": "12d-hs",
+"descripcion": "Casc antic perimetral - habitatge protegit",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 2
+},
+{
+"clave": "12e",
+"descripcion": "Zona casc antic carrer Princesa",
+"plan": "PERI del Sector Oriental del centre històric de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "12g",
+"descripcion": "Zona de casc antic, amb les particularitats de l'ordenació especial de la vila de Gràcia.",
+"plan": "Pla de millora urbana de la Unitat d'actuació C1 de la Vila de Gràcia, a l'illa compresa entre els carrers de Santa Agata, del Torrent de l'Olla, de Mateu i de Badia",
+"ambitos": 4
+},
+{
+"clave": "12g(hp)",
+"descripcion": "Zona de nucli de la Vila de Gràcia. Habitatge protegit",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "12g*",
+"descripcion": "Subzona de la zona de nucli de la Vila de Gràcia",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "12h",
+"descripcion": "Zona de nucli antic d'Horta",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 3
+},
+{
+"clave": "12h(p)",
+"descripcion": "Zona de nucli antic d'Horta, protegida",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "12h-hp",
+"descripcion": "Zona de nucli antic d'Horta destinat a habitatge de protecció",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "12hs",
+"descripcion": "Zona de casc antic de substitució de l'edificació antiga (habitatge social)",
+"plan": "PE per a l'ordenació de les finques 32-36 del carrer d'Ermengarda",
+"ambitos": 2
+},
+{
+"clave": "12ht",
+"descripcion": "Subzona hotelera de casc antic",
+"plan": "MPGM a les finques núms. 13B-17 del carrer de Sant Pere mes Alt, núms. 2-8 del carrer d'Amadeu Vives, i núm. 1 del carrer de la Ciutat",
+"ambitos": 1
+},
+{
+"clave": "12n-hs",
+"descripcion": "Casc antic de nova planta d'habitatge protegit",
+"plan": "MPERI del Sector Oriental del Centre Històric de Barcelona en la unitat d'actuació núm. 2 i del PEMU Duran i Bas<br/><br/>AMBIT DISCONTINU",
+"ambitos": 2
+},
+{
+"clave": "12sa",
+"descripcion": "Casc antic de Sant Andreu",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 107
+},
+{
+"clave": "12sa(p)",
+"descripcion": "Casc antic de Sant Andreu amb protecció",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 9
+},
+{
+"clave": "12v",
+"descripcion": "Zona casc antic: especial Vapor Vell",
+"plan": "PE del Vapor Vell. Concreció de les alineacions del carrer Joan Güell i ordenació dels sòls qualificats pel PGM de zones 14b, 14a i 12 entre les places de Can Mantega i de Sants",
+"ambitos": 1
+},
+{
+"clave": "13",
+"descripcion": "Zona de densificació urbana",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 1
+},
+{
+"clave": "13*",
+"descripcion": "Zona en densificació urbana",
+"plan": "PE del Clot de la Mel<br/><br/>Veure SM374A i SM374B",
+"ambitos": 11
+},
+{
+"clave": "13@",
+"descripcion": "Zona d'eixample del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "13@C",
+"descripcion": "Subzona d'eixample de conservació del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "13E",
+"descripcion": "Subzona de la zona de densificació urbana Eixample",
+"plan": "MPE d'ordenació del sector de les 'Hermanitas de los pobres· i transferencia d'edificabilitat a l'àmbit discontinu conformat per les finques de c/ Provença 195 i 282-284, c/ Paris 152 i c/ Rosselló 265-269",
+"ambitos": 100
+},
+{
+"clave": "13E(p)",
+"descripcion": "Suzona de la zona de densificació urbana Eixample",
+"plan": "PMU per a l'ordenació volumètrica de la finca núm. 70 al 82 del carrer París, i la creació d'un espai lliure públic a l'interior de l'illa (Bayer)",
+"ambitos": 2
+},
+{
+"clave": "13E*",
+"descripcion": "Subzona de la zona de densificació urbana Eixample",
+"plan": "MPGM per a l'adequacio de les infraestructures de telecomunicacions de Telefonica de España, S.A.U.",
+"ambitos": 2
+},
+{
+"clave": "13E*(p)",
+"descripcion": "Zona 13 Eixample edificació interior, inclosa al catàleg d'edificis protegits",
+"plan": "PEU de proteccio i concrecio d'usos de part de la finca num. 34 del carrer Girona",
+"ambitos": 1
+},
+{
+"clave": "13E*/5b",
+"descripcion": "Zona de densificació urbana Eixample amb servitud de pas públic",
+"plan": "Modificació del Pla General Metropolità per a l'ordenació del Passatge Conradí.",
+"ambitos": 1
+},
+{
+"clave": "13E*/6E",
+"descripcion": "Sòls situats a l'interior d'illa susceptibles de ser edificats en planta baixa i coberta destinada a espai lliure públic",
+"plan": "PMU per a l'ordenació de l'edificació de la parcel.la en la plaça de la Sagrada Família, núm. 12, i de la creació d'un nou interior d'illa públic",
+"ambitos": 1
+},
+{
+"clave": "13E-hp",
+"descripcion": "Subzona de densificació urbana Eixample. Habitatge protegit.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "13E-hp/7b",
+"descripcion": "Subzona de densificació urbana Eixample. Habitatge protegit. Equipaments de nova creació en P.Baixa",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "13E/6E",
+"descripcion": "Zona 13Eixample/Espai lliure interior illa",
+"plan": "PMU per a l'ordenació de volums de la finca situada al carrer de Casp, núms. 1-13 (Cine Novedades)",
+"ambitos": 3
+},
+{
+"clave": "13E_P",
+"descripcion": "Subzona de la zona de densificació urbana Eixample",
+"plan": "PMU per a la reordenació volumètrica de l'edifici 'El Triangle', en el front del carrer de Pelai",
+"ambitos": 1
+},
+{
+"clave": "13PNe",
+"descripcion": "Zona de Poblenou-eixample",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "13PNp",
+"descripcion": "Zona de Poblenou-passatges",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "13a",
+"descripcion": "Zona en densificació urbana intensiva",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 94
+},
+{
+"clave": "13a(p)",
+"descripcion": "Zona en densificació urbana intensiva",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 5
+},
+{
+"clave": "13a(p) Sentencia",
+"descripcion": "Zona en densificació urbana intensiva, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "13a*",
+"descripcion": "Zona en densificació urbana intensiva específica",
+"plan": "ED de la unitat d'actuació núm. 4 de la MPGM per a l'ordenació de l'eix nus Collserola - Lesseps, tram Esteve Terradas ubicada al carrer de Gomis núm. 52-54",
+"ambitos": 7
+},
+{
+"clave": "13a-pu",
+"descripcion": "Zona en densificació urbana intensiva Plus Ultra",
+"plan": "MPGM per a la concreció volumètrica i alineacions en l'àmbit delimitat pels carrers de Ferrocarrils Catalans, Foneria, Mare de Deu del Port i Alts Forns BARRI PLUS ULTRA",
+"ambitos": 1
+},
+{
+"clave": "13a1",
+"descripcion": "Zona en densificació urbana, subzona intensiva",
+"plan": "MPERI de l'illa 5780 delimitada pels carrers de la Marina, Joan d'Àustria, Ramon Turró i av. del Bogatell",
+"ambitos": 2
+},
+{
+"clave": "13b",
+"descripcion": "Zona en densificació urbana semiintensiva",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 99
+},
+{
+"clave": "13b vp",
+"descripcion": "Zona en densificació urbana semiintensiva creació d'habitatge públic",
+"plan": "PE de Reequipament i Millora del barri de la Prosperitat",
+"ambitos": 1
+},
+{
+"clave": "13b(hp)",
+"descripcion": "Zona en densificació urbana semiintensiva habitatge protegit",
+"plan": "MPMU per a l'ordenació dels sòls qualificats 13b de la Unitat d'Actuació 2, sector tradicional dels carrers de Tortellà i Pellaires, de la MPGM al Front Marítim de Poble Nou",
+"ambitos": 2
+},
+{
+"clave": "13b(p)",
+"descripcion": "Zona en densificació urbana semiintensiva protegida",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 6
+},
+{
+"clave": "13b(p) Sentencia",
+"descripcion": "Zona en densificació urbana semi-intensiva, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "13b*",
+"descripcion": "Zona especial",
+"plan": "MPGM per a la transferencia d'edificabilitat i ordenacio de volums de les parcel.les ubicades en els carrers d'Avenir, nums. 14-16, d'Escorial, nums. 170-172 i ronda del General Mitre, nums. 149-155<br/><br/>AMBIT DISCONTINU",
+"ambitos": 6
+},
+{
+"clave": "13b-RI",
+"descripcion": "Zona en densificació urbana semi-intensiva. Roquetes",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 1
+},
+{
+"clave": "13b-RII",
+"descripcion": "Zona en densificació urbana semi-intensiva",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 1
+},
+{
+"clave": "13b-V",
+"descripcion": "Cases en filera",
+"plan": "PERI de Vallbona",
+"ambitos": 1
+},
+{
+"clave": "13b-hp",
+"descripcion": "Zona residencial de densificació urbana semiintensiva habitatge protegit",
+"plan": "PMU per a l'ordenació volumètrica dels sòls qualificats 13b de la UA2 del Sector tradicional dels carrers de Tortellà i de Pellaires de la MPGM en el Front Marítim del Poblenou",
+"ambitos": 1
+},
+{
+"clave": "13b-hs",
+"descripcion": "Zona en densificació urbana semi-intensiva. Habitatge Social",
+"plan": "MPGM en el sector de La Font de la Guatlla<br/><br/>Veure Sentència 616-2007 del TSJC (SENTEN008)",
+"ambitos": 2
+},
+{
+"clave": "13b/1",
+"descripcion": "Zona en densificació urbana semiintensiva, especial Torre de l'Aigua.",
+"plan": "PERI de Vilapicina Torre de l'Aigua. Sector delimitat pels carrers Cartellà, Petrarca, Santiago Russinyol i Duero",
+"ambitos": 1
+},
+{
+"clave": "13b/13b(hp)",
+"descripcion": "Zona en densificació urbana semiintensiva habitatge protegit",
+"plan": "Pla de millora urbana per a l'ordenació dels sòls qualificats de 13b de l'UA 2, sector tradicional dels carrers Tortellà i Pellaires de la MPGM Front Marítim Poble Nou",
+"ambitos": 1
+},
+{
+"clave": "13b/C",
+"descripcion": "Zona urbana semiintensiva",
+"plan": "Modificació puntual del PERI del Carmel, en el sector Llobregós-Hortal i en l'àmbit de la unitat d'actuació E3",
+"ambitos": 1
+},
+{
+"clave": "13b/c",
+"descripcion": "Zona urbana semiintensiva",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "13b/c-p",
+"descripcion": "Densificació urbana d'habitatge protegit.",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "13bR",
+"descripcion": "Zona en densificació urbana semiintensiva-Roquetes",
+"plan": "MPGM als àmbits del Barri de les Roquetes, de terrenys limítrofs situats en els barris de Trinitat Nova i de Canyelles i de les finques situades al carrer del Caçador 18-24 i al carrer d'Isard 29-35<br/><br/>Veure Sentència 757-2007 del TSJC (SENTEN017)<br/><br/>Veure Sentència 242-2008 del TSJC (del Recurs contenciós administratiu 364-2004) (SENTEN018)",
+"ambitos": 1
+},
+{
+"clave": "13ca",
+"descripcion": "Zona de densificació urbana intensiva. El Camp de l'Arpa i El Clot.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "13ca-hp",
+"descripcion": "Zona de densificació urbana intensiva. El Camp de l'Arpa i El Clot. Habitatge protegit",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "13cb",
+"descripcion": "Zona de densificació urbana semiintensiva. El Camp de l'Arpa i El Clot.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "13d",
+"descripcion": "Zona en densificació urbana subzona Diagonal Poblenou",
+"plan": "PMU de la UA11 del PERI Diagonal-Poblenou inclosa en la MPGM 22@",
+"ambitos": 7
+},
+{
+"clave": "13g",
+"descripcion": "Especial Gràcia",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 4
+},
+{
+"clave": "13g(hp)",
+"descripcion": "Zona extensions de la Vila de Gràcia. Habitatge protegit",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "13hs",
+"descripcion": "Densificació Urbana Semiintensiva per Habitatge Social",
+"plan": "PERI del sector del Campus Audiovisual de la MPGM per a la renovació de les àrees industrials del Poblenou 'Districte d'Activitats 22@bcn,s.a'",
+"ambitos": 9
+},
+{
+"clave": "13v",
+"descripcion": "Zona en densificació urbana especial Vapor Vell",
+"plan": "PE del Vapor Vell. Concreció de les alineacions del carrer Joan Güell i ordenació dels sòls qualificats pel PGM de zones 14b, 14a i 12 entre les places de Can Mantega i de Sants",
+"ambitos": 1
+},
+{
+"clave": "14",
+"descripcion": "Zona de remodelació física:Subzona remodelació privada específica",
+"plan": "ED de concreció volumètrica de l'illa delimitada pels carrers del Taulat, Provençals, Ramón Turró i Selva de Mar",
+"ambitos": 5
+},
+{
+"clave": "14.1",
+"descripcion": "Zona de remodelació amb ús exclusiu de terciari",
+"plan": "PMU per a l'ordenacio de l'ambit de la unitat d'actuacio nº 4 del pla especial de reforma interior del front maritim del Poblenou",
+"ambitos": 1
+},
+{
+"clave": "14/p1",
+"descripcion": "Subzona de remodelació i d'edificació existent - Portell",
+"plan": "MPGM per a la remodelació i millora de l'àmbit del Portell al barri del Coll",
+"ambitos": 4
+},
+{
+"clave": "14/p2",
+"descripcion": "Subzona de remodelació i d'edificació existent - Portell",
+"plan": "MPGM per a la remodelació i millora de l'àmbit del Portell al barri del Coll",
+"ambitos": 1
+},
+{
+"clave": "14a",
+"descripcion": "Zona de remodelació pública",
+"plan": "MPGM en el sector de La Trinitat Nova",
+"ambitos": 4
+},
+{
+"clave": "14a*",
+"descripcion": "Zona de remodelació pública",
+"plan": "PERI. Sector limitado por las calles de Juan Cortada, José Millán González, Ctra. del Carmelo, sin nombre, Alberto Llanas, R. Casellas, T. Baró y modificación de alineaciones y rasantes de J. Cortada y J. Millan G",
+"ambitos": 1
+},
+{
+"clave": "14b",
+"descripcion": "Zona de remodelació privada",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "14b*",
+"descripcion": "Zona de remodelació",
+"plan": "PMU per al transvassament d'edificabilitat entre les parcel·les del carrer de Robrenyo 53 i del carrer de Bejar 32-34 i Consell de Cent 51-53",
+"ambitos": 6
+},
+{
+"clave": "14b.1",
+"descripcion": "Zona de remodelació en alineació de vial",
+"plan": "PERI per les zones de remodelació a l'entorn dels carrers de Lanzarote i de la Residència",
+"ambitos": 1
+},
+{
+"clave": "14b.2",
+"descripcion": "Zona de remodelació en volumetria específica",
+"plan": "PERI per les zones de remodelació a l'entorn dels carrers de Lanzarote i de la Residència",
+"ambitos": 2
+},
+{
+"clave": "14b.3",
+"descripcion": "Zona de remodelació en edificació consolidada",
+"plan": "PERI per les zones de remodelació a l'entorn dels carrers de Lanzarote i de la Residència",
+"ambitos": 1
+},
+{
+"clave": "14b1",
+"descripcion": "Zona d'habitatge plurifamiliar",
+"plan": "MPERI número 3 del Poblenou, a les illes compreses entre els carrers de Bac de Roda, de Llull, de Provençals i de Ramon Turró",
+"ambitos": 1
+},
+{
+"clave": "14b2",
+"descripcion": "Zona d'habitatge unifamiliar",
+"plan": "MPERI número 3 del Poblenou, a les illes compreses entre els carrers de Bac de Roda, de Llull, de Provençals i de Ramon Turró",
+"ambitos": 1
+},
+{
+"clave": "14bB",
+"descripcion": "Zona de remodelació privada Berenguer de Palou",
+"plan": "MED del subàmbit 1 del sector XI (Berenguer de Palou) de la MPGM al sector Sant Andreu - Sagrera, carrers Berengeur de Palou, Camp del Ferro i Sèquia Comtal",
+"ambitos": 1
+},
+{
+"clave": "14ba",
+"descripcion": "Zona de remodelació en alineació de vial",
+"plan": "PERI per les zones de remodelació a l'entorn del passeig d'Enric Sanchís",
+"ambitos": 1
+},
+{
+"clave": "14bss",
+"descripcion": "Zona de remodelació privada en subsòl amb espai lliure en superfície",
+"plan": "PMU del Sector 1: COLORANTES-RENFE, Subambit 2",
+"ambitos": 1
+},
+{
+"clave": "14bv",
+"descripcion": "Zona de remodelació privada segons el tipus de volumetria específica",
+"plan": "PERI del sector X Can Portabella de la MPGM de Sant Andreu - Sagrera",
+"ambitos": 2
+},
+{
+"clave": "14cp",
+"descripcion": "Zona de manteniment de l'edificació Can Peguera",
+"plan": "MPGM al barri de Can Peguera",
+"ambitos": 2
+},
+{
+"clave": "14sc1",
+"descripcion": "Zona consolidada d'aliniació de vial Pg Santa Coloma",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "14sc2",
+"descripcion": "Zona de volumetria específica Av Meridiana",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "14sc3",
+"descripcion": "Zona de volumetria específica Av. Meridiana Pg Santa Coloma",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "14sc4",
+"descripcion": "Zona de volumetria específica Ctra. de Ribes",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "14sc5",
+"descripcion": "Zona d'alineació a vial de Pg Santa Coloma i Ctra. de Ribes",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "14sc6",
+"descripcion": "Zona d'alineació a vial de Pg Santa Coloma i Pg Torras i Bages",
+"plan": "PERI del sector delimitat pel passeig de Santa Coloma, avinguda Meridiana, ronda de Dalt i plaça de la Modernitat",
+"ambitos": 1
+},
+{
+"clave": "15",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 70
+},
+{
+"clave": "15 Clota1",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "PMU de la zona d'actuació La Clota-Conservació",
+"ambitos": 1
+},
+{
+"clave": "15 Clota2",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "PMU de la zona d'actuació La Clota-Conservació",
+"ambitos": 1
+},
+{
+"clave": "15 Clota3",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "PMU de la zona d'actuació La Clota-Conservació",
+"ambitos": 1
+},
+{
+"clave": "15 Sentencia",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "15(p)",
+"descripcion": "Conservació de l'estructura urbana i edificatòria protegida",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 36
+},
+{
+"clave": "15(p) Sentencia",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "15(p)**",
+"descripcion": "Conservació de l'estructura urbana i edificatòria, conjunt plaça Mercadal. Protegit.",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 1
+},
+{
+"clave": "15*",
+"descripcion": "Zona de conservació de l'estructura urbana",
+"plan": "PE del Clot de la Mel<br/><br/>Veure SM374A i SM374B",
+"ambitos": 1
+},
+{
+"clave": "15-hp",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria destinada a ús d'habitatge de protecció",
+"plan": "Modificació del Pla General Metropolità a l'entorn del Turó de la Font de la Guatlla.",
+"ambitos": 3
+},
+{
+"clave": "15-pu",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria Plus Ultra",
+"plan": "MPGM per a la concreció volumètrica i alineacions en l'àmbit delimitat pels carrers de Ferrocarrils Catalans, Foneria, Mare de Deu del Port i Alts Forns BARRI PLUS ULTRA",
+"ambitos": 2
+},
+{
+"clave": "15.1",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria (carrer Fontflorida 5 i 17 i carrer Guatlla 22)",
+"plan": "MPGM en el sector de La Font de la Guatlla<br/><br/>Veure Sentència 616-2007 del TSJC (SENTEN008)",
+"ambitos": 1
+},
+{
+"clave": "15.2",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria (carrer Fontflorida  19)",
+"plan": "MPGM en el sector de La Font de la Guatlla<br/><br/>Veure Sentència 616-2007 del TSJC (SENTEN008)",
+"ambitos": 1
+},
+{
+"clave": "15@(p)",
+"descripcion": "Zona de conservació de l'edificació protegida del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "15@(p) - Ca l'Illa",
+"descripcion": "Zona de conservació de l'edificació protegida del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "15@h",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria d'habitatge del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "15@h(p)",
+"descripcion": "Subzona de conservació de l'edificació protegida d'habitatge del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "15GR",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria (per a c. Garriga i Roca)",
+"plan": "MPGM a l'illa delimitada pels carrers de Garriga i Roca, Sales i Ferré i Ercilla",
+"ambitos": 1
+},
+{
+"clave": "15T",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria",
+"plan": "MPGM a l'illa delimitada pels carrers del Danubi, del Pintor Tapiró, del Cardenal Reig i la Travessera de les Corts i entorns",
+"ambitos": 1
+},
+{
+"clave": "15T(p)",
+"descripcion": "Zona de conservació de l'estructura urbana edificatòria, protegit",
+"plan": "MPGM a l'illa delimitada pels carrers del Danubi, del Pintor Tapiró, del Cardenal Reig i la Travessera de les Corts i entorns",
+"ambitos": 1
+},
+{
+"clave": "15_SA1",
+"descripcion": "",
+"plan": "MPGM a l'àmbit delimitat pels carrers de l'Argentera, 5 a 11 i 10 a 18, de Cambrils, 12 i de la Farigola, 31 a 47 al districte de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "15_SA2",
+"descripcion": "",
+"plan": "MPGM a l'àmbit delimitat pels carrers de l'Argentera, 5 a 11 i 10 a 18, de Cambrils, 12 i de la Farigola, 31 a 47 al districte de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "15b",
+"descripcion": "Zona de conservació del centre històric",
+"plan": "PERI del Sector Oriental del centre històric de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "15bta",
+"descripcion": "Conservació de l'estructura urbana i de l'edificació de la Barceloneta",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "15c",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria. El Camp de l'Arpa i El Clot.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "15g",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de Gràcia",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "15p",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria (amb proteccó)",
+"plan": "MPGM en el sector de La Font de la Guatlla<br/><br/>Veure Sentència 616-2007 del TSJC (SENTEN008)",
+"ambitos": 2
+},
+{
+"clave": "15s(p) Sentencia",
+"descripcion": "Conjunt protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "15sat",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria",
+"plan": "MPGM a l'àmbit de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "15satA",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de la Satalia, habitatge plurifamiliar i entre mitgeres",
+"plan": "PMU del barri de la Satalia en l'àmbit delimitat a la MPGM de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "15satA-HP",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de la Satalia, habitatge protegit plurifamiliar i entre mitgeres",
+"plan": "PMU del barri de la Satalia en l'àmbit delimitat a la MPGM de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "15satB",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de la Satalia, habitatge unifamiliar en fronts continus",
+"plan": "PMU del barri de la Satalia en l'àmbit delimitat a la MPGM de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "15satC",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de la Satalia, habitatge unifamiliar flexible",
+"plan": "PMU del barri de la Satalia en l'àmbit delimitat a la MPGM de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "15satJ",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria de la Satalia, verd privat",
+"plan": "PMU del barri de la Satalia en l'àmbit delimitat a la MPGM de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "16",
+"descripcion": "Zona de renovacio urbana: rehabilitació",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 2
+},
+{
+"clave": "16/18",
+"descripcion": "Zona en sòl urbà de reordenació volumètrica",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16A",
+"descripcion": "Zona en sòl urbà d'actuació pública",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 2
+},
+{
+"clave": "16B",
+"descripcion": "Zona en sòl urbà aïllada unifamiliar",
+"plan": "MPGM del sector 1 i de l'equipament annex de Torre Baró",
+"ambitos": 2
+},
+{
+"clave": "16C",
+"descripcion": "Zona en sòl urbà discontínua amb accés rodat",
+"plan": "MPGM del sector 1 i de l'equipament annex de Torre Baró",
+"ambitos": 2
+},
+{
+"clave": "16C*",
+"descripcion": "Zona en sòl urbà discontínua amb accés rodat sector 3",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16D",
+"descripcion": "Zona en sòl urbà discontínua amb accés no rodat",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16D*",
+"descripcion": "Zona en sòl urbà discontínua amb accés no rodat sector 3",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16E",
+"descripcion": "Zona en sòl urbà contínua amb accés rodat",
+"plan": "MPGM del sector 1 i de l'equipament annex de Torre Baró",
+"ambitos": 3
+},
+{
+"clave": "16E*",
+"descripcion": "Zona en sòl urbà contínua amb accés rodat sector 3",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16F",
+"descripcion": "Zona en sòl urbà contínua amb accés no rodat",
+"plan": "MPGM del sector 1 i de l'equipament annex de Torre Baró",
+"ambitos": 2
+},
+{
+"clave": "16F*",
+"descripcion": "Zona en sòl urbà contínua amb accés no rodat sector 3",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16G/2",
+"descripcion": "Zona en sòl urbà aliniació a vial, actuació privada",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "16sg",
+"descripcion": "Edificis en volumetria específica",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "17-6",
+"descripcion": "Renovació urbana: transformació de l'us existent",
+"plan": "MPGM en els accessos viaris al sector de Sant Andreu - La Sagrera i el nus de la Trintitat",
+"ambitos": 2
+},
+{
+"clave": "17/27",
+"descripcion": "Zona de transformació de l'ús existent a Parc Forestal",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "17/5",
+"descripcion": "Transformació d'us a vial",
+"plan": "MPGM del Centre Històric de Sarrià (casc nucli antic)",
+"ambitos": 7
+},
+{
+"clave": "17/5b",
+"descripcion": "Zona de renovació urbana en transformació de l'ús a sistema viari",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "17/6",
+"descripcion": "Renovació urbana: transformació de l'us existent",
+"plan": "MPGM per a la renovació de les àrees industrials del Poblenou",
+"ambitos": 13
+},
+{
+"clave": "17/6(p)",
+"descripcion": "Zona de renovació urbana en transformació de l'ús a sistema de parc urbà",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "17/7",
+"descripcion": "Transformació de l'us existent (EQUIPAMENT)",
+"plan": "PERI del Sector Oriental del centre històric de Barcelona",
+"ambitos": 13
+},
+{
+"clave": "17/7(p)",
+"descripcion": "Renovació urbana en transformació de l'ús a equipament",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "17/7(p) Sentencia",
+"descripcion": "Zona de renovació urbana en transformació de l'ús a sistema d'equipaments comunitaris, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "17/9",
+"descripcion": "Zona de renovació urbana en transformació de l'ús a protecció de sistemes generals",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "17A/28",
+"descripcion": "Transformació de l'ús a parc forestal de repoblació",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "17A/6",
+"descripcion": "Zona de renovació urbana en transformació de l'ús a sistema de parc urbà",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "18",
+"descripcion": "Zona subjecte a ordenació volumètrica específica",
+"plan": "PMU del Sector entorn Sagrera",
+"ambitos": 418
+},
+{
+"clave": "18(p)",
+"descripcion": "Zona d'ordenació volumètrica específica, protecció de patrimoni",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 6
+},
+{
+"clave": "18*",
+"descripcion": "Zona subjecta a ordenació volumètrica",
+"plan": "MPGM a l'ambit de la unitat d'actuació de Torre Vilana",
+"ambitos": 23
+},
+{
+"clave": "18*(p)",
+"descripcion": "Actuació de Miramar",
+"plan": "PMU per a l'ordenacio dels entorns de Miramar",
+"ambitos": 3
+},
+{
+"clave": "18**",
+"descripcion": "Equipaments públics i privats, hotels i comerços",
+"plan": "ED de l'àrea dels equipaments costaners (Vila Olímpica), promogut per l''Hotel Vila Olímpica S.A.'",
+"ambitos": 1
+},
+{
+"clave": "18*/1",
+"descripcion": "Subjecta anterior ordenació volumètrica subzona I",
+"plan": "ED d'ordenació volumètrica dels edificis ubicats a l'àrea olímpica de la Vall d'Hebron",
+"ambitos": 1
+},
+{
+"clave": "18-18hp",
+"descripcion": "Zona subjecte a ordenació volumètrica de configuració flexible per habitatges de renda lliure, habitatges protegits de preu concertat i altres usos admesos",
+"plan": "Modificació del Pla de Millora Urbana i Pla Especial Urbanístic de l'equipament privat per a la precisió de l'ordenació aprovada al sector de la Modificació del Pla General Metropolità per a la ordenació dels terrenys delimitats pels carrers de Quetzal, de la Riera Blanca i l'Avinguda del Carrilet de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18-7b-7c",
+"descripcion": "Zona d'ordenació volumètrica específica i Equipaments de nova creació local i metropolità",
+"plan": "Pla especial integral i de millora urbana per al desenvolupament de l'àmbit Pavelló del Vestit delimitat per l'MPGM en l'àmbit de la Fira de Barcelona i de La Model i ajust de la fitxa de l'element 104/10 del Pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del Districte Sants-Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "18-7b-7c(p)",
+"descripcion": "Zona d'ordenació volumètrica específica i Equipaments de nova creació local i metropolità, protegit",
+"plan": "Pla especial integral i de millora urbana per al desenvolupament de l'àmbit Pavelló del Vestit delimitat per l'MPGM en l'àmbit de la Fira de Barcelona i de La Model i ajust de la fitxa de l'element 104/10 del Pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del Districte Sants-Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "18-HP",
+"descripcion": "Zona de volumetría específica d'habitatge protegit.",
+"plan": "PMU de regulació de la composició volumètrica de les illes C i D del Sector 10 de la Marina Zona Franca",
+"ambitos": 3
+},
+{
+"clave": "18-HP/18",
+"descripcion": "Zona de volumetría específica d'habitatge protegit i lliure",
+"plan": "PMU de regulació de la composició volumètrica de les illes C i D del Sector 10 de la Marina Zona Franca",
+"ambitos": 1
+},
+{
+"clave": "18-V-D",
+"descripcion": "Zona de blocs de cases",
+"plan": "PERI de Vallbona",
+"ambitos": 1
+},
+{
+"clave": "18-V-D(1)",
+"descripcion": "Zona de blocs de cases",
+"plan": "PERI de Vallbona",
+"ambitos": 1
+},
+{
+"clave": "18-V-D(2)",
+"descripcion": "Zona de blocs de cases",
+"plan": "PERI de Vallbona",
+"ambitos": 1
+},
+{
+"clave": "18-V-D(3)",
+"descripcion": "Zona de blocs de cases",
+"plan": "PE de millores viàries al sector de Torre Baró - Vallbona",
+"ambitos": 2
+},
+{
+"clave": "18-hp",
+"descripcion": "Zona subjecte a ordenació volumètrica específica, habitatge protegit",
+"plan": "PMU en l'àmbit comprès entre els carrers de Guipúscoa, Ca N'Oliva, de Binefar i el límit del terme municipal de Sant Adrià del Besòs",
+"ambitos": 1
+},
+{
+"clave": "18-hs",
+"descripcion": "Zona subjecta a ordenació volumètrica específica-habitatge protegit",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 1
+},
+{
+"clave": "18.1",
+"descripcion": "Zona subjecta a ordenació volumètrica específica, entre mitgeres",
+"plan": "MPGM en l'àmbit de l'avinguda de l'Hospital Militar - Farigola<br/><br/>Veure SENTEN039",
+"ambitos": 2
+},
+{
+"clave": "18.2",
+"descripcion": "Zona subjecte a ordenació volumètrica específica",
+"plan": "Text Refós del PMU per a la reordenació volumètrica de la parcel.la núm.1 del Projecte de reparcel.lació del PMU Porta Firal i del PMU per a la reordenació de les parcel.les núm. 1 i 3 del Projecte de reparcel.lació del PMU Porta FIral",
+"ambitos": 4
+},
+{
+"clave": "18/18HP",
+"descripcion": "Zona subjecta a ordenació volumètrica -Habitatge Protegit-",
+"plan": "Modificació puntual del Pla General Metropolità, La Clota reordenació.",
+"ambitos": 2
+},
+{
+"clave": "18/18hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica amb habitatge de protecció",
+"plan": "Modificació del Pla General Metropolità en l'àmbit del sector Prim",
+"ambitos": 3
+},
+{
+"clave": "18/6",
+"descripcion": "Zona d'ordenació volumètrica específica i Sistema de Parcs urbans",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 3
+},
+{
+"clave": "18/6b",
+"descripcion": "Zona subjecta a ordenació volumètrica amb sistema de parcs i jardins urbans de nova<br/>creació de caràcter local",
+"plan": "Modificació Puntual del Pla de Millora Urbana de la Clota Reordenació",
+"ambitos": 1
+},
+{
+"clave": "18/SA",
+"descripcion": "Zona subjecte a ordenació volumètrica específica vinculada a la transformació de l'àmbit de Sant Adrià del Besòs",
+"plan": "MPGM a l'àmbit comprès entre els carrers de Guipúscoa, de Ca N'Oliva, de Binèfar i el límit del terme municipal amb Sant Adrià del Besòs (Verneda Industrial) (Coca-Cola, Cobega)",
+"ambitos": 1
+},
+{
+"clave": "18/hp",
+"descripcion": "Zona de volumetria específica per a habitatge de protecció",
+"plan": "PMU per a l'ajust de la localització dels habitatges de l'avinguda de l'Estatut / Can Marcet",
+"ambitos": 1
+},
+{
+"clave": "18@h/hp/hpl",
+"descripcion": "Zona i subzones de volumetria específica d'habitatge @",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "18@h/hp/hpl/22@T",
+"descripcion": "Zona i subzones de volumetria específica d'habitatge @ i Zona d'activitat terciària del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "18@hp",
+"descripcion": "Subzona de volumetria específica d'habitatge @",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "18@hp/22@T",
+"descripcion": "Subzona de volumetria específica d'habitatge @ i Zona d'activitat terciària del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "18@hp/hpl",
+"descripcion": "Subzones de volumetria específica d'habitatge de protecció pública",
+"plan": "Pla de millora urbana de l'illa delimitada pels carrers Bolívia, Badajoz, Tànger i Àvila",
+"ambitos": 8
+},
+{
+"clave": "18@hp/hpl-7@/7AD",
+"descripcion": "Subzones de volumetria específica d'habitatge @ i Equipaments comunitaris i allotjament dotacional",
+"plan": "Pla de millora urbana de l'illa delimitada pels carrers Bolívia, Badajoz, Tànger i Àvila",
+"ambitos": 1
+},
+{
+"clave": "18@hp/hpl/7@",
+"descripcion": "Subzones de volumetria específica d'habitatge de protecció pública i Equipaments comunitaris",
+"plan": "Pla de Millora Urbana del subsector 12.P6: Pujades-Ciutat de Granada- Llull-Badajoz",
+"ambitos": 1
+},
+{
+"clave": "18AM1",
+"descripcion": "Zona subjecta a ordenació volumètrica - Activitat econòmica urbana, Mercedes-Indústria i industrial",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18AM2",
+"descripcion": "Zona subjecta a ordenació volumètrica - Activitat econòmica urbana, Mercedes-Indústria i industrial",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18D",
+"descripcion": "Zona ordenació volumètrica específica",
+"plan": "PMU per a l'ordenació dels terrenys situats a la Plaça d'Ernest Lluch nº 5",
+"ambitos": 1
+},
+{
+"clave": "18EL",
+"descripcion": "Subzona d'espais lliures que forma l'espai lliure que se situa entre les edificacions",
+"plan": "MPGM per a l'ordenació de les Vores de la Via Augusta, de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "18HL/HP4",
+"descripcion": "Zona subjecta a ordenació volumètrica - Habitatge",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18HL1",
+"descripcion": "Zona subjecta a ordenació volumètrica - Habitatge",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18HL2",
+"descripcion": "Zona subjecta a ordenació volumètrica - Habitatge",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18HP",
+"descripcion": "Zona subjecta a ordenació volumètrica específica d'habitatge protegit",
+"plan": "Pla de Millora Urbana del sector 6 de la modificació puntual del PGM de la Marina del Prat Vermell, a la Zona Franca",
+"ambitos": 5
+},
+{
+"clave": "18HP5",
+"descripcion": "Zona subjecta a ordenació volumètrica - Habitatge",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18HPO",
+"descripcion": "Zona subjecta a ordenació volumètrica específica, habitatges de protecció",
+"plan": "PMU de la zona d'actuació La Clota-Conservació",
+"ambitos": 1
+},
+{
+"clave": "18HS",
+"descripcion": "Zona subjecte a ordenació volumètrica específica habitatge social",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de Can Batlló - Magòria, d'iniciativa municipal.",
+"ambitos": 8
+},
+{
+"clave": "18LT",
+"descripcion": "Zona ordenació volumètrica específica de Llull-Taulat",
+"plan": "MPGM en el sector del Front Litoral i el marge dret del riu Besòs. Fòrum",
+"ambitos": 1
+},
+{
+"clave": "18LTN",
+"descripcion": "Zona neta d'ordenació volumètrica específica",
+"plan": "PMU per a l'ordenació volumètrica de les finques resultants 2 i 5 del projecte de reparcel·lació de l'àmbit C2 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs",
+"ambitos": 2
+},
+{
+"clave": "18P",
+"descripcion": "Zona ordenació volumètrica específica SECTOR FRONT LITORAL",
+"plan": "PLA ESPECIAL D'ORDENACIÓ DE L'ILLA DELIMITADA PELS CARRERS DE LLULL I D'ALFONS EL MAGNANIM, EL PASSEIG DE TAULAT I LA RAMBLA DE PRIM.",
+"ambitos": 1
+},
+{
+"clave": "18T",
+"descripcion": "Zona subjecte a ordenacio volumètrica específica. Terciari",
+"plan": "PMU de la Zona d'actuació LCR, La Clota-Reordenació",
+"ambitos": 1
+},
+{
+"clave": "18T/6",
+"descripcion": "Zona d'ordenació de l'edificació existent condicionada",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 2
+},
+{
+"clave": "18T/e1",
+"descripcion": "Zona d'ordenació de l'edificació existent, Tres Turons",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 6
+},
+{
+"clave": "18T/e2",
+"descripcion": "Zona d'ordenació de l'edificació existent, Tres Turons",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 8
+},
+{
+"clave": "18T/e3",
+"descripcion": "Zona d'ordenació de l'edificació existent, Tres Turons",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 2
+},
+{
+"clave": "18T/e4",
+"descripcion": "Zona d'ordenació de l'edificació existent, Tres Turons",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 2
+},
+{
+"clave": "18T/p",
+"descripcion": "Zona d'ordenació volumètrica específica amb règim de protecció pública",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 5
+},
+{
+"clave": "18T/r",
+"descripcion": "Zona d'ordenació volumètrica específica per a reallotjament",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 4
+},
+{
+"clave": "18T/r-7b",
+"descripcion": "Zona d'ordenació volumètrica específica per a reallotjament amb equipamnets en planta baixa",
+"plan": "MPGM en l'àmbit dels Tres Turons (Àmbit Tres Turons)",
+"ambitos": 1
+},
+{
+"clave": "18TR",
+"descripcion": "Zona subjecta a ordenació volumètrica - Activitat econòmica urbana / Residencial",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "18a",
+"descripcion": "Residencial plurifamiliar",
+"plan": "ED de les parcel·les 18a(4), 18a(6), 18a(8), de l'illa carrers Foneria, d'Energia, B i C del barri de la Zona Franca. Philips",
+"ambitos": 7
+},
+{
+"clave": "18a(1)",
+"descripcion": "Residencial plurifamiliar",
+"plan": "PMU per a l'ordenació de les illes 18a(1) 18a(2) i 18a(3) incloses a la modificació del PGM de part de l'illa formada pel passeig de la Zona Franca, c. de la Foneria, c. de l'Energia i la ctra del Prat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18a(10)",
+"descripcion": "Residencial plurifamiliar",
+"plan": "PMU per a l'ordenació de les illes 18a(1) 18a(2) i 18a(3) incloses a la modificació del PGM de part de l'illa formada pel passeig de la Zona Franca, c. de la Foneria, c. de l'Energia i la ctra del Prat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18a(11)",
+"descripcion": "Residencial plurifamiliar",
+"plan": "PMU per a l'ordenació de les illes 18a(1) 18a(2) i 18a(3) incloses a la modificació del PGM de part de l'illa formada pel passeig de la Zona Franca, c. de la Foneria, c. de l'Energia i la ctra del Prat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18a(2)",
+"descripcion": "Residencial plurifamiliar",
+"plan": "PMU per a l'ordenació de les illes 18a(1) 18a(2) i 18a(3) incloses a la modificació del PGM de part de l'illa formada pel passeig de la Zona Franca, c. de la Foneria, c. de l'Energia i la ctra del Prat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18a(9)",
+"descripcion": "Residencial plurifamiliar",
+"plan": "PMU per a l'ordenació de les illes 18a(1) 18a(2) i 18a(3) incloses a la modificació del PGM de part de l'illa formada pel passeig de la Zona Franca, c. de la Foneria, c. de l'Energia i la ctra del Prat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "18b",
+"descripcion": "Zona d'ordenació segons volumetria específica - Configuració unívoca VIVENDES GOBERNADOR",
+"plan": "PMU per a la adequació del PERI de les Vivendes del Governador als ajustos derivats de la seva execució",
+"ambitos": 4
+},
+{
+"clave": "18b(f)",
+"descripcion": "Zona d'ordenació volumètrica específica en àrea de remodelatge. Edificació de conservació de la façana",
+"plan": "PE de Modificació de l'ordenació de la prolongació de l'avinguda de Francesc Cambó",
+"ambitos": 1
+},
+{
+"clave": "18b(n)",
+"descripcion": "Ordenació de l'edificació de la zona d'ordenació volumètrica específica en àrea de remodelatge. Edificació de nova planta",
+"plan": "MED de l'àrea central del PERI del Sector Oriental del centre històric de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "18b(r)",
+"descripcion": "Zona d'ordenació volumètrica específica en àrea de remodelatge. Edificació de rehabilitació integral",
+"plan": "PE de Modificació de l'ordenació de la prolongació de l'avinguda de Francesc Cambó",
+"ambitos": 1
+},
+{
+"clave": "18bz",
+"descripcion": "Zona d'ordenació volumètrica específica. Benzinera",
+"plan": "MPGM al sector de Prim. <br/><br/>Anul.lada per Sentència 823-2014 i Sentències 822-2014 i 811-2014 (Veure SENTEN044)",
+"ambitos": 1
+},
+{
+"clave": "18c",
+"descripcion": "Zona subjecta a ordenació volumètrica específica al Carmel",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 8
+},
+{
+"clave": "18c-HP",
+"descripcion": "Zona subjecta a ordenació volumètrica, habitatge protegit",
+"plan": "Modificació puntual del Pla General Metropolità en l'àmbit Llobregós - Can Mateu.",
+"ambitos": 1
+},
+{
+"clave": "18c-p",
+"descripcion": "Subzona d'ordenació específica d'habitatge públic",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "18c-r",
+"descripcion": "Transformació per a habitatge protegit de reallotjament.",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "18d",
+"descripcion": "Zona ordenació volumètrica específica",
+"plan": "MPERI del Raval en el sector 'Drassanes'<br/><br/>Data de publicació del Text Refós 07/08/2003 i 22/03/2022.",
+"ambitos": 14
+},
+{
+"clave": "18e",
+"descripcion": "Zona subjecta a ordenació volumètrica específica destinada a Residencial -Comercial",
+"plan": "MPGM en els terrenys del RCD Espanyol a l'Av. de Sarrià, de l'antic Camp de Tir i maniobres a Montcada i Reixach i del sector Verneda - Can Picas a Sant Adrià del Besòs",
+"ambitos": 1
+},
+{
+"clave": "18ed",
+"descripcion": "Subzona edificable destinada a ser ocupada bàsicament per habitatges",
+"plan": "MPERI del sector de Can Clos",
+"ambitos": 2
+},
+{
+"clave": "18el",
+"descripcion": "Subzona d'espais lliures que forma l'espai lliure que se situa entre les edificacions",
+"plan": "MPERI del sector de Can Clos",
+"ambitos": 1
+},
+{
+"clave": "18g",
+"descripcion": "Zona de transformació per ordenació volumètrica específica (Glories)",
+"plan": "MPGM en l'àmbit de la plaça de les Glòries i el seu entorn",
+"ambitos": 5
+},
+{
+"clave": "18g(hp)",
+"descripcion": "Zona de volumetria específica de Gràcia. Habitatge protegit",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "18h",
+"descripcion": "Subzona ordenació específica 'Hotel' illa diagonal",
+"plan": "Pla especial d'ordenació de l'Illa Diagonal, definida pels carrers d'Entença, Déu i Mata, Numància i Avinguda Diagonal, formulat per 'Inmobiliaria Diagonal Centro S.A.'",
+"ambitos": 1
+},
+{
+"clave": "18hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica - habitatge protegit",
+"plan": "Modificació del Pla General Metropolità en l'àmbit del sector Prim",
+"ambitos": 25
+},
+{
+"clave": "18hp/18",
+"descripcion": "Zona subjecta a ordenació volumètrica específica d'habitatge protegit i habitatge lliure",
+"plan": "Pla de Millora Urbana del Sector 9 de la Modificació del PGM per a l'ajust del Pla de la Marina del Prat Vermell",
+"ambitos": 1
+},
+{
+"clave": "18hp/18*r",
+"descripcion": "Zona subjecta a ordenació volumètrica específica destinada a habitatge de protecció i reallotjament",
+"plan": "Modificació del Pla General Metropolità per a la reordenació dels sectors de la Teixonera i l'entorn de la Llosa de la Vall d'Hebron",
+"ambitos": 1
+},
+{
+"clave": "18hp/18*r/7b",
+"descripcion": "Zona subjecta a ordenació volumètrica específica habitatge de protecció, reallotjament i equipament",
+"plan": "Modificació del Pla General Metropolità per a la reordenació dels sectors de la Teixonera i l'entorn de la Llosa de la Vall d'Hebron",
+"ambitos": 1
+},
+{
+"clave": "18hp/6b",
+"descripcion": "Zona de ordenació volumètrica específica destinada a habitatge de protecció i Parc urbà",
+"plan": "MPGM al barri de Can Peguera",
+"ambitos": 1
+},
+{
+"clave": "18hp/7b",
+"descripcion": "Zona d'ordenació volumètrica específica per habitatges de prot pública i Equipaments de nova creació",
+"plan": "Pla especial urbanístic i de millora urbana per al desenvolupament de l'àmbit Teixit Residencial delimitat per l'MPGM en l'àmbit de la Fira de Barcelona i de La Model",
+"ambitos": 1
+},
+{
+"clave": "18hps",
+"descripcion": "Zona subject a ordenació volumètrica específica, destinat a habitatge protegit i d'ús social",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de la prolongació de la Rambla del Prat.",
+"ambitos": 1
+},
+{
+"clave": "18hs",
+"descripcion": "Zona ordenació volumètrica específica habitage social",
+"plan": "PERI per la remodelació de cinc illes al Turó de la Peira, A, B, P, Q, D.",
+"ambitos": 33
+},
+{
+"clave": "18hs(e)",
+"descripcion": "Zona subjecta a ordenació volumètrica específica destinada a Habitatge Social i Equipament",
+"plan": "PMU per a l'ajust i la modificació puntual de l'ordenació vigent al barri del Polvorí",
+"ambitos": 1
+},
+{
+"clave": "18hs/7",
+"descripcion": "Zona subjecta a ordenació volumètrica específica destinada a Habitatge Social i equipament",
+"plan": "Modificació de PGM per a l'ampliació del Parc de l'Oreneta i la creació de zona d'habitatge de protecció en l'àmbit discontinu situat en els Carrers de Montevideo, 33-53 i Gaspar Cassadó, 21X.",
+"ambitos": 1
+},
+{
+"clave": "18m",
+"descripcion": "Zona d'ordenació volumètrica específica 'La Maquinista'",
+"plan": "MpPGM en el subàmbit 2 del sector IV 'La Maquinista', Barcelona",
+"ambitos": 2
+},
+{
+"clave": "18m-hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica d'habitatge públic 'Potosí'",
+"plan": "Modificació del Pla General Metropolità als àmbits La Maquinista - Potosí al districte de Sant Andreu",
+"ambitos": 1
+},
+{
+"clave": "18m/18m-hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica 'La Maquinista'",
+"plan": "Modificació del Pla General Metropolità als àmbits La Maquinista - Potosí al districte de Sant Andreu",
+"ambitos": 1
+},
+{
+"clave": "18mzf",
+"descripcion": "Zona de transformació per a la ordenació volumètrica específica (Marina de la Zona Franca)",
+"plan": "MPGM per a la transformació urbanística de la Marina de la Zona Franca",
+"ambitos": 2
+},
+{
+"clave": "18p",
+"descripcion": "Zona d'ordenació volumètrica específica d'habitatge públic",
+"plan": "MPGM per a l'ordenació de la plaça de les Glories entre els carrers de Castillejos, Bolívia, Badajoz-Independencia i Consell de Cent.",
+"ambitos": 8
+},
+{
+"clave": "18r",
+"descripcion": "Zona d'ordenació volumètrica específica per a reallotjament",
+"plan": "MPGM a l'illa delimitada pels carrers del Danubi, del Pintor Tapiró, del Cardenal Reig i la Travessera de les Corts i entorns",
+"ambitos": 3
+},
+{
+"clave": "18sa",
+"descripcion": "Zona d'ordenació per volumetria específica en l'àmbit de Sant Agustí",
+"plan": "PMU per a l'ordenació de les finques 2 i 4 de la Plaça de Sant Agustí Vell, i 18-20 del carrer del Pou de la Figuera",
+"ambitos": 1
+},
+{
+"clave": "18t",
+"descripcion": "Correspon a l'illa compresa entre els carrers Palamós, Sa Tuna, Aiguablava, i Garbí",
+"plan": "MPGM en el sector de La Trinitat Nova",
+"ambitos": 1
+},
+{
+"clave": "18t/3",
+"descripcion": "Correspon a l'illa delimitada entre els carrers Aiguablava, Xafarines i Tamariu",
+"plan": "MPGM en el sector de La Trinitat Nova",
+"ambitos": 1
+},
+{
+"clave": "18tHS/1",
+"descripcion": "Ordenació volumétrica específica de Trinitat Nova destinada a habitatge social",
+"plan": "MPGM en el sector de La Trinitat Nova",
+"ambitos": 1
+},
+{
+"clave": "18tHS/2",
+"descripcion": "Ordenació volumétrica específica de Trinitat Nova destinada a habitatge social",
+"plan": "MPGM en el sector de La Trinitat Nova",
+"ambitos": 1
+},
+{
+"clave": "18ths/3",
+"descripcion": "Ordenació volumétrica específica de Trinitat Nova destinada a habitatge social",
+"plan": "PERI sector preestablert de remodelació dels habitatges de la Trinitat Nova",
+"ambitos": 10
+},
+{
+"clave": "1A.31",
+"descripcion": "Zones d'agrupació de l'edificació  arees d'edificació existent o ampliació",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1A.4",
+"descripcion": "Espai de transport telefèric",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1A.5.A",
+"descripcion": "Red viaria bàsica dins del sector portuari",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1A.5.D",
+"descripcion": "Vial portuari",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1A.5C1",
+"descripcion": "Sistema viari en superfície",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1A.6.B",
+"descripcion": "Espai de nova creació",
+"plan": "Modificació ED d'ordenació de l'edificació i les alineacions del Moll de Barcelona<br/><br/>Veure Usos al BA192A.",
+"ambitos": 1
+},
+{
+"clave": "1B",
+"descripcion": "Sistema general portuari: sector de l'entorn portuari",
+"plan": "PERI de la Barceloneta",
+"ambitos": 1
+},
+{
+"clave": "1a",
+"descripcion": "Sistema general portuari: sector del port",
+"plan": "Pla Especial Urbanístic d'Ordenació i d'Usos del Port Olímpic de Barcelona",
+"ambitos": 11
+},
+{
+"clave": "1a.1.1",
+"descripcion": "Moll",
+"plan": "MPE del Port Vell de Barcelona a l'àmbit del Moll d'Espanya",
+"ambitos": 3
+},
+{
+"clave": "1a.31.1",
+"descripcion": "Zones d'edificació anteriors a 1989",
+"plan": "MPE del Port Vell de Barcelona a l'àmbit del Moll d'Espanya",
+"ambitos": 1
+},
+{
+"clave": "1a.31.2",
+"descripcion": "Zones d'edificació subjectes a unitat de projecte desenvolupades amb base al PEVP",
+"plan": "MPE del Port Vell de Barcelona a l'àmbit del Moll d'Espanya",
+"ambitos": 2
+},
+{
+"clave": "1a.5",
+"descripcion": "Subsistema de xarxa viària bàsica en sistema portuari",
+"plan": "Pla director urbanístic de la terminal logística intermodal del Port de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "1a.5a",
+"descripcion": "Xarxa viària bàsica",
+"plan": "MPE del Port Vell de Barcelona a l'àmbit del Moll d'Espanya",
+"ambitos": 3
+},
+{
+"clave": "1a.6a",
+"descripcion": "Espais lliures",
+"plan": "MPE del Port Vell de Barcelona a l'àmbit del Moll d'Espanya",
+"ambitos": 3
+},
+{
+"clave": "1a.7.1(p)",
+"descripcion": "Equipaments en edifici protegit",
+"plan": "PE integral d'usos de l'edifici del Portal de la Pau",
+"ambitos": 1
+},
+{
+"clave": "1a/1.1",
+"descripcion": "Zona contigua i de marge marítim - Moll",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/1.2",
+"descripcion": "Zona contigua i de marge marítim - Moll públic",
+"plan": "Tercera Modificació Puntual del Pla Especial de la Nova Bocana del Port de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "1a/31.1a",
+"descripcion": "Àrea d'edificació existent industrial i portuari",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/31.1b",
+"descripcion": "Àrea d'edificació existent industrial, portuària, oficines, comercial i cultural",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/31.2a",
+"descripcion": "Area d'edificació subjecta a unitat de projecte. Usos portuari, esportiu, comercial, administratiu, restauració i oficines",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "1a/31.2b",
+"descripcion": "Àrea d'edificació subjecta a unitat de projecte. Us hoteler",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/31.2c",
+"descripcion": "Area d'edificació subjecte a unitat de projecte. Usos recreatius, culturals i d'oficines",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/31.3a",
+"descripcion": "Àrea de noves edificacions - Marina",
+"plan": "Tercera Modificació Puntual del Pla Especial de la Nova Bocana del Port de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "1a/31.3b",
+"descripcion": "Àrea de noves edificacions - Edifici Central",
+"plan": "Tercera Modificació Puntual del Pla Especial de la Nova Bocana del Port de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "1a/5a",
+"descripcion": "Xarxa viària bàsica",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/5b",
+"descripcion": "Vies cíviques",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "1a/7",
+"descripcion": "Equipaments",
+"plan": "Modificació puntual del Pla especial de la nova bocana del Port de Barcelona",
+"ambitos": 4
+},
+{
+"clave": "1a/b/c",
+"descripcion": "Sistema portuari - Sector portuari / Sector de l'entorn portuari / Zona marítimo-terrestre",
+"plan": "Pla Especial Urbanístic d'Ordenació i d'Usos del Port Olímpic de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "1a/c",
+"descripcion": "Sistema portuari - Sector portuari / Zona marítimo-terrestre",
+"plan": "Pla Especial Urbanístic d'Ordenació i d'Usos del Port Olímpic de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "1b/c/5",
+"descripcion": "Sistema portuari - Sector de l'entorn portuari / Zona marítimo terrestre / Sistema viari",
+"plan": "Pla Especial Urbanístic d'Ordenació i d'Usos del Port Olímpic de Barcelona",
+"ambitos": 5
+},
+{
+"clave": "1c",
+"descripcion": "Sistema general portuari: sector de la zona marítimo-terrestre",
+"plan": "Pla Especial Urbanístic d'Ordenació i d'Usos del Port Olímpic de Barcelona",
+"ambitos": 8
+},
+{
+"clave": "1cSA",
+"descripcion": "Sistema portuari de Sant Adrià",
+"plan": "MPGM en el sector del Front Litoral i el marge dret del riu Besòs. Fòrum",
+"ambitos": 1
+},
+{
+"clave": "1cm",
+"descripcion": "Subsector de mulladius",
+"plan": "PE del sector A1 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs (Fòrum, Zoo Marí)",
+"ambitos": 1
+},
+{
+"clave": "1cp",
+"descripcion": "Subsector de platja i banys",
+"plan": "PE del sector A1 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs (Fòrum, Zoo Marí)",
+"ambitos": 1
+},
+{
+"clave": "20a*",
+"descripcion": "Zona d'ordenació en edificació aïllada",
+"plan": "MPGM per a l'intercanvi de qualificacions urbanistiques als ambits que inclouen les seguents finques: Infanta Isabel, 7-21 Angli, 50 Vendrell, 4  Cister, 17-19  Pare Miquel de Sarria, 8  Major de Sarria, 117  Vallirana, 61<br/><br/>AMBIT DISCONTINU",
+"ambitos": 1
+},
+{
+"clave": "20a/10",
+"descripcion": "Edificació aïllada, subzona unifamiliar VII",
+"plan": "ED d'ordenació volumètrica de la parcel·la ubicada al carrer de la Marquesa de Vilallonga 3",
+"ambitos": 27
+},
+{
+"clave": "20a/10(p)",
+"descripcion": "Edificació aïllada, subzona unifamiliar VII",
+"plan": "Pla especial integral per a l'ordenació de la 'Casa Baurier i Jardí' situada al carrer d'Iradier 5 bis",
+"ambitos": 1
+},
+{
+"clave": "20a/10(v)",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona unifamiliar (vores)",
+"plan": "MPGM per a la reordenació de l'entorn de la Ronda de Dalt, entre el Parc de l'Oreneta i la plaça d'Alfonso Comín",
+"ambitos": 1
+},
+{
+"clave": "20a/10*",
+"descripcion": "Edificació aïllada, subzona unifamiliar VII",
+"plan": "MPGM per a l'ordenació de les Vores de la Via Augusta, de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "20a/11",
+"descripcion": "Edificació aïllada, subzona unifamiliar VIII",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 28
+},
+{
+"clave": "20a/11 Saumell",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona VIIIb Saumell",
+"plan": "Pla de millora urbana per a l'ordenació de l'àmbit situat a l'entorn del passatge Saumell i el carrer Joan Orpí, al districte de Sarrià-Sant Gervasi",
+"ambitos": 4
+},
+{
+"clave": "20a/11(p)",
+"descripcion": "Edificació aïllada, subzona unifamiliar VIII catalogada",
+"plan": "MPGM per a la reordenació de l'entorn de la ronda de Dalt, entre el Parc Cervantes i el Parc del Castell de l'Oreneta",
+"ambitos": 2
+},
+{
+"clave": "20a/11(p) Sentencia",
+"descripcion": "Edificació aïllada, subzona unifamiliar VIII, protegida de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "20a/11(v)",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona unifamiliar (vores)",
+"plan": "MPGM per a la reordenació de l'entorn de la Ronda de Dalt, entre el Parc de l'Oreneta i la plaça d'Alfonso Comín",
+"ambitos": 2
+},
+{
+"clave": "20a/11*",
+"descripcion": "Edificació aïllada, subzona unifamiliar VIII",
+"plan": "MPGM per a l'adaptació del sistema viari a la topografia del terreny i per a la preservació dels jardins existents als carrers de Finestrelles, avinguda de Pearson, carrer de Joan d'Alós i el Torrent de les Roses",
+"ambitos": 1
+},
+{
+"clave": "20a/12",
+"descripcion": "Edificació aïllada, subzona unifamiliar IX",
+"plan": "MPGM per a la reordenació viària dels sectors de Pedralbes i de l'entorn del Parc de l'Oreneta",
+"ambitos": 4
+},
+{
+"clave": "20a/12*",
+"descripcion": "zona ordenació aïllada unifamiliar subzona IX específica",
+"plan": "MPGM a l'ambit dels sector noroest de Pedralbes i el seu entorn (PAU pedralbes)",
+"ambitos": 2
+},
+{
+"clave": "20a/5",
+"descripcion": "Edificació aïllada, subzona plurifamiliar II",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "20a/8",
+"descripcion": "Edificació aïllada, subzona plurifamiliar V",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 15
+},
+{
+"clave": "20a/9",
+"descripcion": "Edificació aïllada, subzona plurifamiliar IVa",
+"plan": "MPGM en l'àmbit de l'avinguda de l'Hospital Militar - Farigola<br/><br/>Veure SENTEN039",
+"ambitos": 18
+},
+{
+"clave": "20a/9 IV R",
+"descripcion": "Zona d'edificació aïllada subzona IV Roquetes",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 1
+},
+{
+"clave": "20a/9(p)",
+"descripcion": "Edificació aïllada. Subzona plurifamiliar IV inclosos al Catàleg de Patrimoni",
+"plan": "MPGM en l'ambit del passeig de la Font d'en Fargas, en el tram situat entre el passeig de Maragall i el carrer del Doctor Coll",
+"ambitos": 2
+},
+{
+"clave": "20a/9-c",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona IV, plurifamiliar",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 3
+},
+{
+"clave": "20a/9C",
+"descripcion": "Zona d'edificis aïllats",
+"plan": "Correcció errada MPGM Vall Hebron vessant de Collserola",
+"ambitos": 2
+},
+{
+"clave": "20a/9b",
+"descripcion": "Edificació aïllada, subzona plurifamiliar IVb",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 5
+},
+{
+"clave": "20a/9c",
+"descripcion": "Zona d'edificis aïllats",
+"plan": "PMU d'ordenacio de volums i concrecio d'alineacions i rasants als carrers de Fastenrath 43-53 i d'Arenys 50-58",
+"ambitos": 1
+},
+{
+"clave": "20a/9hp",
+"descripcion": "Edificació aïllada, subzona plurifamiliar IVa, habitatge protegit",
+"plan": "MPGM en l'àmbit de l'illa delimitada pel carrer de Canaan, la carretera de Sant Cugat, el carrer de Jericó, el carrer de Samaria i el Passeig de la Vall d'Hebron",
+"ambitos": 1
+},
+{
+"clave": "20a/9u",
+"descripcion": "Edificació aïllada, subzona unifamiliar VI",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 3
+},
+{
+"clave": "20a/9u(p)",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona unifamiliar VI, protegida",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "20a/9u-c",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona VI, unifamiliar - Carmel",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "20a/9u-c(p)",
+"descripcion": "Zona d'ordenació en edificació aïllada, subzona VI, unifamiliar - Carmel, protegida",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "20a9 IV.V",
+"descripcion": "Cases separades",
+"plan": "PERI de Vallbona",
+"ambitos": 1
+},
+{
+"clave": "20asg/1",
+"descripcion": "Zona de blocs alineats",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "20asg/2",
+"descripcion": "Zona de blocs alineats",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "20asg/3",
+"descripcion": "Zona de blocs aïllats en parcel.la",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "20asg/4",
+"descripcion": "Zona de cases unifamiliars aïllada",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "20asg/5",
+"descripcion": "Zona de cases unifamiliars en tapís",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "20g",
+"descripcion": "Zona d'edificació aïllada de Gràcia",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "22",
+"descripcion": "Zona industrial",
+"plan": "ED de les zones clau 18 i 22 del sector IV als terrenys de 'La Maquinista' de la MPGM Sant Andreu - Sagrera<br/><br/>(VEURE SA400)",
+"ambitos": 1
+},
+{
+"clave": "22@",
+"descripcion": "Subzona de la zona indudstrial activitats @",
+"plan": "MPGM per a la renovació de les àrees industrials del Poblenou",
+"ambitos": 15
+},
+{
+"clave": "22@-PMU",
+"descripcion": "Zona industrial subzona d'activitats @ Pendent de PMU",
+"plan": "PMU de l'illa delimitada pels carrers d'Àlaba, del Doctor Trueta, d'Àvila i de l'avinguda d'Icària (inclosa a l'àmbit de la MPGM per a la renovació de les àrees industrials del Poblenou)",
+"ambitos": 1
+},
+{
+"clave": "22@/HS/T",
+"descripcion": "Zona industrial subzona d'activitats @ Habitatge social i Transformat",
+"plan": "PMU de l'illa delimitada pels carrers de Puigcerdà, de Veneçuela, de Pallars i del Maresme",
+"ambitos": 1
+},
+{
+"clave": "22@A/ST",
+"descripcion": "Aparcament i seveis tècnics",
+"plan": "PMU del Subsector 1 del PMU per a la reforma interior del sector Llull-Pujades-Ponent -districte d'activitats 22@ Bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@C",
+"descripcion": "Zona de conservació de l'estructura urbana i edificatòria del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "22@EIC",
+"descripcion": "Zona d'edificis industrials a consolidar i transformar",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "22@FC",
+"descripcion": "Front consolidat d'habitatges",
+"plan": "PMU front consolidat del carrer Veneçuela 65 - 67 - 69 - 71",
+"ambitos": 5
+},
+{
+"clave": "22@HR",
+"descripcion": "Habitatges relocalització afectats",
+"plan": "Modificacio puntual del PERI dels sector Llull Pujades Llevant",
+"ambitos": 1
+},
+{
+"clave": "22@HS",
+"descripcion": "Subzona industrial @ habitatge de protecció",
+"plan": "PMU per a la distribució de sòls de cessió per a habitatge social i equipaments, derivats de diferents instruments de planejament a l'àmbit del 22@, districte d'activitats 22@bcn",
+"ambitos": 28
+},
+{
+"clave": "22@HS/22@T",
+"descripcion": "Subzona industrial @ habitatge de protecció i d'activitats 22@ transformat",
+"plan": "PMU per a l'ajust dels paràmetres urbanístics de les finques FR-3.1, FR-3.2 i HS-2 dins l'àmbit del Campus Audiovisual i altres a l'àmbit del 22@ -districte 22@Barcelona",
+"ambitos": 5
+},
+{
+"clave": "22@HS/22@T Pb",
+"descripcion": "Habitatges social i la planta baixa destinada a activitats",
+"plan": "PMU de l'illa delimitada pel carrer de Cristòfol de Moura, de Josep Pla, de Veneçuela i de Puigcerdà i pel front del carrer de Puigcerdà núms. 63 a 83",
+"ambitos": 1
+},
+{
+"clave": "22@HS/7@",
+"descripcion": "Subzona industrial @ habitatge de protecció/equipament",
+"plan": "PMU per a la redistribució de sòls de cessió per a habitatge social, equipaments i sòl 22@T, derivats de diferents instruments de planejament a l'àmbit del 22@ -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@HS/A/S",
+"descripcion": "Zona industrial subzona d'activitats @ Habitatge social",
+"plan": "PERI del sector Llull - Pujades (Llevant) de la MPGM per a la renovació de les àrees industrials del Poblenou 'districte d'activitats 22@bcn'",
+"ambitos": 2
+},
+{
+"clave": "22@HS/ST",
+"descripcion": "Zona d'habitatge de protecció i serveis tècnics",
+"plan": "PERI de l'eix Llacuna, dins la MPGM per a la renovació de les àrees industrials del Poblenou Districte d'activitats 22@BCN<br/><br/>Veure Sentències SENTEN042 i SENTEN043.",
+"ambitos": 2
+},
+{
+"clave": "22@P",
+"descripcion": "Subzona d'activitats 22@ Protegit",
+"plan": "PMU del Subsector 8 del PMU per a la reforma interior del Sector Llull-Pujades.",
+"ambitos": 1
+},
+{
+"clave": "22@ST",
+"descripcion": "Serveis tècnics",
+"plan": "PEU de redistribució dels sols de cessió per a habitatge 22@hs, equipament 7@ i zona verda, en la unitat d'actuació núm. 1 del Pla especial de reforma interior del Campus Audiovisual, dins la MPGM per a la renovació de les àrees industrials del Poblenou",
+"ambitos": 2
+},
+{
+"clave": "22@T",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "Pla de millora urbana de l'illa delimitada pels carrers Bolívia, Badajoz, Tànger i Àvila",
+"ambitos": 105
+},
+{
+"clave": "22@T(FC)",
+"descripcion": "Front consolidat transformat",
+"plan": "PMU del front consolidat d'habitatges situats al carrer de Tànger, núms. 44, 46, 48 i 50 -Districte d'Activitats 22@Bcn-",
+"ambitos": 6
+},
+{
+"clave": "22@T(p)",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "Pla de Millora Urbana de les parcel·les Badajoz, 29 i 31-33 en el districte 22@",
+"ambitos": 1
+},
+{
+"clave": "22@T-7@",
+"descripcion": "Subàmbit de la MPPERI",
+"plan": "Modificacio puntual del PERI dels sector Llull Pujades Llevant",
+"ambitos": 1
+},
+{
+"clave": "22@T-H",
+"descripcion": "Subzona d'activitats 22@ transformat per a usos @, activitats @ i ús habitatges tipològicament no convencionals",
+"plan": "PMU de les illes delimitades pels carrers de Bolívia, de la Ciutat de Granada, de Sancho d'Àvila i de Badajoz -districte d'activitats 22@bcn-<br/><br/>Illes Can Tiana i Fabrica Pons",
+"ambitos": 1
+},
+{
+"clave": "22@T-R",
+"descripcion": "Subzona d'activitats 22@ transformat per a usos @, activitats @ i ús residencial",
+"plan": "PMU de les illes delimitades pels carrers de Bolívia, de la Ciutat de Granada, de Sancho d'Àvila i de Badajoz -districte d'activitats 22@bcn-<br/><br/>Illes Can Tiana i Fabrica Pons",
+"ambitos": 1
+},
+{
+"clave": "22@T-hpl",
+"descripcion": "Subzona d'activitat terciària i habitatge de protecció",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "22@T/22@HS",
+"descripcion": "Subzona d'activitats 22@ transformat / Habitatge social",
+"plan": "PMU de l'illa delimitada pels carrers Pere IV, Treball, Selva de Mar, Marroc i Treball i de la parcel.la del carrer Marroc nº 98-108",
+"ambitos": 1
+},
+{
+"clave": "22@T/6b",
+"descripcion": "Passos lliures d'edificació situats en Planta Baixa i amb edificació/aprofitament al vol i subsòl",
+"plan": "PERI del sector Perú - Pere IV de la MPGM per a la renovació de les àrees industrials del Poblenou -districte d'activitats 22@BCN-",
+"ambitos": 4
+},
+{
+"clave": "22@T/7@/6b",
+"descripcion": "Zona industrial subzona d'activitats @ transformat i Sistemes de Parc urbans i Equipaments",
+"plan": "PERI del sector Perú - Pere IV de la MPGM per a la renovació de les àrees industrials del Poblenou -districte d'activitats 22@BCN-",
+"ambitos": 2
+},
+{
+"clave": "22@T/HAUS",
+"descripcion": "Subzona d'activitats 22@ transformat per reallotjament",
+"plan": "PMU del Subsector 4 del Pla de Millora Urbana de Llull-Pujades (Ponent)-districte 22@Barcelona",
+"ambitos": 3
+},
+{
+"clave": "22@T/HS",
+"descripcion": "Subzona d'activitats 22@ transformat / Habitatge social",
+"plan": "Pla de Millora Urbana del Subsector 2 del Pla de Millora Urbana per a la reforma interior del Sector Perú-PereIV, districte d'activitats 22@bcn",
+"ambitos": 1
+},
+{
+"clave": "22@T/HS/6b",
+"descripcion": "22@ transformat",
+"plan": "PMU per a l'ordenació del sector Llull-Pujades (Ponent), dins de la MPGM per a la renovació de les àrees industrials del Poblenou, districte d'activitats 22@BCN<br/><br/>Veure Sentència 654-2007 (SENTEN019) pel Subsector 10.",
+"ambitos": 2
+},
+{
+"clave": "22@T/HS/ST/7@",
+"descripcion": "Zona industrial subzona d'activitats @ Transformat, Habitatge social, Serveis Tècnics i Sistema d'equipaments",
+"plan": "PERI del sector Perú - Pere IV de la MPGM per a la renovació de les àrees industrials del Poblenou -districte d'activitats 22@BCN-",
+"ambitos": 1
+},
+{
+"clave": "22@T1",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "PERI del sector del Campus Audiovisual de la MPGM per a la renovació de les àrees industrials del Poblenou 'Districte d'Activitats 22@bcn,s.a'",
+"ambitos": 27
+},
+{
+"clave": "22@T1/22@HAUS",
+"descripcion": "Subzona d'activitats 22@ reallotjament / transformat residencial vinculat a l'activitat",
+"plan": "PMU de l'illa delimitada pels carrers Pere IV, Treball, Selva de Mar, Marroc i Treball i de la parcel.la del carrer Marroc nº 98-108",
+"ambitos": 1
+},
+{
+"clave": "22@T1/6b",
+"descripcion": "Zona industrial subzona d'activitats @ Transformat i Sistema de Parcs urbans",
+"plan": "PMU de l'illa delimitada pels carrers de Bolívia, Bac de Roda, Perú i prolongació virtual del carrer Provençals",
+"ambitos": 1
+},
+{
+"clave": "22@T1R",
+"descripcion": "Volumetria específica configuració unívoca (relocalització)",
+"plan": "PMU del subsector 6 del PERI Perú-Pere IV a l'illa delimitada pels carrers del Marroc, de Josep Pla, de Cristóbal de Moura i de Puigcerdà",
+"ambitos": 2
+},
+{
+"clave": "22@T1r",
+"descripcion": "Subzona d'activitats 22@ transformat  (per a relocalització de residents)",
+"plan": "Modificació del Pla de Millora Urbana del Subsector 11 del PMU per a la Reforma interior del Sector Llull-Pujades (Ponent)",
+"ambitos": 1
+},
+{
+"clave": "22@T2",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "PERI a l'illa delimitada pels carrers de Pere IV, de Roc Boronat, Pallars i Ciutat de Granada, dins la MPGM per les àrees industrials del Poblenou",
+"ambitos": 15
+},
+{
+"clave": "22@T3",
+"descripcion": "Zona industrial subzona d'activitats @ transformat",
+"plan": "PMU de l'edifici de l'antiga seu de la Joventut Democratica Radical Instructiva 'Edifici la Republica' d'una propietat al carrer de Badajoz, num. 79-79bis i al carrer Pujades nums. 120-122 del districte d'activitats 22@bcn",
+"ambitos": 6
+},
+{
+"clave": "22@T4",
+"descripcion": "Zona industrial subzona d'activitats @ transformat",
+"plan": "PMU de les illes delimitades pels carrers de Cristobal de Moura, de Pallars, de l'Agricultura i del Treball -districte d'activitats 22@-",
+"ambitos": 1
+},
+{
+"clave": "22@TA",
+"descripcion": "Subzona d'usos @ i activitats @ del subsector 3",
+"plan": "PMU per a l'ordenació del Subsector 3 corresponent a l'illa delimitada pel carrers de Pere IV, Maresme, Bolívia i Puigcerdà, derivat del PMU per a la reforma interior del sector Perú-Pere IV -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@TB",
+"descripcion": "Subzona de relocalitzacions del subsector 3",
+"plan": "PMU per a l'ordenació del Subsector 3 corresponent a l'illa delimitada pel carrers de Pere IV, Maresme, Bolívia i Puigcerdà, derivat del PMU per a la reforma interior del sector Perú-Pere IV -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@TC",
+"descripcion": "Subzona d'activitats 22@ transformat catalogat",
+"plan": "PMU de l'illa delimitada pels carrers de Sancho d'Àvila, d'Àlaba, d'Almogàvers i de Pamplona",
+"ambitos": 1
+},
+{
+"clave": "22@T_ _",
+"descripcion": "",
+"plan": "PERI de l'eix Llacuna, dins la MPGM per a la renovació de les àrees industrials del Poblenou Districte d'activitats 22@BCN<br/><br/>Veure Sentències SENTEN042 i SENTEN043.",
+"ambitos": 1
+},
+{
+"clave": "22@T_DT",
+"descripcion": "",
+"plan": "PERI de l'eix Llacuna, dins la MPGM per a la renovació de les àrees industrials del Poblenou Districte d'activitats 22@BCN<br/><br/>Veure Sentències SENTEN042 i SENTEN043.",
+"ambitos": 1
+},
+{
+"clave": "22@Tc",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "Modificació del Pla de Millora Urbana del Subsector 11 del PMU per a la Reforma interior del Sector Llull-Pujades (Ponent)",
+"ambitos": 3
+},
+{
+"clave": "22@Tp",
+"descripcion": "Subzona d'activitats 22@ transformat",
+"plan": "PMU del Subsector 11 del PMU per a la reforma interior del Sector Llull-Pujades (Ponent)",
+"ambitos": 1
+},
+{
+"clave": "22@ah",
+"descripcion": "Zona d'activitat @ i habitatge",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "22@ah'",
+"descripcion": "Subzona d'activitat @ i habitatge en passatges",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "22@ah(*)",
+"descripcion": "Zona d'activitat @ i habitatge",
+"plan": "Pla de millora urbana per a la regulació de la parcel·la situada al carrer Àvila 149-155",
+"ambitos": 1
+},
+{
+"clave": "22@ah/5b",
+"descripcion": "Zona d'activitat @ i habitatge i vies cíviques",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "22@hs",
+"descripcion": "Subzona industrial @ habitatge de protecció",
+"plan": "PMU de la UA11 del PERI Diagonal-Poblenou inclosa en la MPGM 22@",
+"ambitos": 1
+},
+{
+"clave": "22@hs/22@t",
+"descripcion": "Sòl destinat a habitatge públic protegit i activitats.",
+"plan": "PMU de les parcel.les dels carrers de Perú i de Bolívia amb front al carrer de Selva de Mar -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@t",
+"descripcion": "Sòl destinat a activitats.",
+"plan": "PMU de les parcel.les dels carrers de Perú i de Bolívia amb front al carrer de Selva de Mar -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "22@t1",
+"descripcion": "Zona d'aprofitament privat amb usos admesos en operacions de transformació",
+"plan": "PMU de la UA11 del PERI Diagonal-Poblenou inclosa en la MPGM 22@",
+"ambitos": 3
+},
+{
+"clave": "22@t2",
+"descripcion": "Zona d'aprofitament privat amb usos admesos en operacions de transformació i habitatge no convencional en reutilització de l'edifici industrial existent",
+"plan": "PMU de la UA11 del PERI Diagonal-Poblenou inclosa en la MPGM 22@",
+"ambitos": 2
+},
+{
+"clave": "22AL",
+"descripcion": "Zona industrial alimentària",
+"plan": "Modificació Puntual del PGM per ajustar les determinacions urbanístiques i d'ordenació de la subzona 22AL, a la Zona Franca de Barcelona.",
+"ambitos": 2
+},
+{
+"clave": "22LT",
+"descripcion": "Zona d'activitat econòmica de Llull-Taulat",
+"plan": "PMU en el sector C4 (Taulat-Ronda) de la MPGM en el sector del Front Litoral i marge dret del riu Besos CAMPUS INTERUNIVERSITARI DEL BESOS",
+"ambitos": 1
+},
+{
+"clave": "22LT/7c",
+"descripcion": "Zona d'activitat econòmica de Llull-Taulat i sistema d'equipament i dotacions comunitàries de nova creació a nivell metropolità",
+"plan": "PEU i de millora urbana per a l'ordenació de les finques situades a la plaça d'Ernest Lluch, núms. 7, 8 i 9x de Barcelona i l'Avinguda d'Eduard de Maristany, núms. 2-4 de Sant Adrià de Besòs",
+"ambitos": 1
+},
+{
+"clave": "22a",
+"descripcion": "Zona industrial",
+"plan": "Modificació del Pla de Millora Urbana del Sector BZ i estructuració de la vialitat interior de l'illa de l'emplaçament, al polígon de la Zona Franca.",
+"ambitos": 26
+},
+{
+"clave": "22a sectors A,B i E",
+"descripcion": "",
+"plan": "PP de ordenación del Polígono industrial del Consorcio Zona Franca",
+"ambitos": 1
+},
+{
+"clave": "22a*",
+"descripcion": "Zona Industrial",
+"plan": "Modificació de PGM en tres peces discontinues de la Zona Franca per a l'emplaçament de l'Equipament Penitenciari a Barcelona",
+"ambitos": 1
+},
+{
+"clave": "22a-AN",
+"descripcion": "Zona industrial Akzo Nobel",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu delimitat pel carrer de la Feixa Llarga, núm. 14-20, i els carrers K i 50, de la Zona Franca, factoria Akzo Nobel.",
+"ambitos": 1
+},
+{
+"clave": "22a/t",
+"descripcion": "Zona industrial en transformació",
+"plan": "MPGM a l'àmbit comprès entre els carrers de Guipúscoa, de Ca N'Oliva, de Binèfar i el límit del terme municipal amb Sant Adrià del Besòs (Verneda Industrial) (Coca-Cola, Cobega)",
+"ambitos": 1
+},
+{
+"clave": "22a1",
+"descripcion": "Subzona subjecta a ordenació volumètrica",
+"plan": "PE de la façana de la Ronda Litoral del Parc Logístic de la Zona Franca",
+"ambitos": 1
+},
+{
+"clave": "22a2",
+"descripcion": "Zona industrial Subzona industrial logística",
+"plan": "PE de la façana de la Ronda Litoral del Parc Logístic de la Zona Franca",
+"ambitos": 1
+},
+{
+"clave": "22c",
+"descripcion": "Zona industrial",
+"plan": "MED de la zona 22 del sector IV 'La Maquinista' de la MPGM de Sant Andreu - Sagrera",
+"ambitos": 2
+},
+{
+"clave": "22g",
+"descripcion": "Benzinera i usos associatas",
+"plan": "MPGM de les qualificacions urbanístiques, de la regulació d'usos i l'ordenació volumètrica de la parcel.la situada a l'avinguda d'Esplugues 103b",
+"ambitos": 1
+},
+{
+"clave": "23",
+"descripcion": "Zona destinada a ús d'habitatge en la modalitat de promocions sotmeses a qualsevol règim de protecció pública",
+"plan": "MPGM als terrenys de propietat pública, vores de la Ronda de Dalt, entre el Nus de la Trinitat i el de Collserola 1a fase de Barcelona",
+"ambitos": 14
+},
+{
+"clave": "25",
+"descripcion": "Cementiris comarcals",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "27",
+"descripcion": "Parcs forestal de conservació",
+"plan": "PE de la Torre de Telecomunicacions de Collserola",
+"ambitos": 35
+},
+{
+"clave": "27(3)",
+"descripcion": "Parc forestal de conservació amb traçat de ferrocarril",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 1
+},
+{
+"clave": "27(p)",
+"descripcion": "Parc forestal protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "27(p) Sentencia",
+"descripcion": "Elements protegits en zona forestal",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "27V",
+"descripcion": "Sistema parc forestal de tractament específic del entorn vial",
+"plan": "MPGM per a l'adaptació del sistema viari a la topografia del terreny i per a la preservació dels jardins existents als carrers de Finestrelles, avinguda de Pearson, carrer de Joan d'Alós i el Torrent de les Roses",
+"ambitos": 1
+},
+{
+"clave": "28",
+"descripcion": "Sistema de Parc Forestal de repoblació",
+"plan": "MPGM en l'àmbit del Sector Nord-Oest de Pedralbes",
+"ambitos": 2
+},
+{
+"clave": "29",
+"descripcion": "Parc forestal",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "29co",
+"descripcion": "Parcs forestal de Collserola",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit del Parc Natural de la Serra de Collserola (MPGMCo)",
+"ambitos": 1
+},
+{
+"clave": "3",
+"descripcion": "Sistema ferroviari",
+"plan": "MPGM al barri de Can Tunis Nou",
+"ambitos": 21
+},
+{
+"clave": "3/10/18",
+"descripcion": "Ordenació tridimensional subtipus malla infraestructural",
+"plan": "Pla especial urbanístic en l'àmbit de l'estació de Sants",
+"ambitos": 2
+},
+{
+"clave": "3/18",
+"descripcion": "Sistema ferroviari i zona de volumetria específica",
+"plan": "PMU per a l'ordenació de la parcel·la situada entre els carrers del Cardenal Sentmenat, Vergós i Via Augusta",
+"ambitos": 2
+},
+{
+"clave": "3/5",
+"descripcion": "Sistema ferroviari cobert amb sistema viari en superfície",
+"plan": "PMU sector triangle ferroviari estacio de la Sagrera",
+"ambitos": 4
+},
+{
+"clave": "3/6",
+"descripcion": "Sistema ferroviari cobert amb espai lliure en superfície",
+"plan": "MPGM a l'estació de Sants i el seu entorn",
+"ambitos": 9
+},
+{
+"clave": "3/7",
+"descripcion": "Sistema ferroviari i equipament",
+"plan": "MPGM per a l'ordenació dels terrenys de l'Estació de Rodalies i l'Avinguda de Circumval·lació",
+"ambitos": 1
+},
+{
+"clave": "3/7b",
+"descripcion": "Sistema ferroviari cobert amb equipament comunitari",
+"plan": "PMU del Sector entorn Sagrera",
+"ambitos": 2
+},
+{
+"clave": "31.1",
+"descripcion": "Àrea d'edificació existent i/o ampliació d'aquesta en el sistema portuari",
+"plan": "Modificació del Pla especial del Port Vell de Barcelona per ajustar els paràmetres d'ordenació del Moll dels Pescadors (àmbit X), promoguda per l'Autoritat Portuaria de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "31.2",
+"descripcion": "Àrea d'edificació subjecta a unitat de projecte",
+"plan": "Modificació del Pla especial del Port Vell de Barcelona per ajustar els paràmetres d'ordenació del Moll dels Pescadors (àmbit X), promoguda per l'Autoritat Portuaria de Barcelona",
+"ambitos": 5
+},
+{
+"clave": "4",
+"descripcion": "Sistema de serveis tècnics",
+"plan": "MPGM per l'ajust de sòls d'equipament, zones verdes i serveis tècnics al sector del Parc Central del Poblenou",
+"ambitos": 42
+},
+{
+"clave": "4/7",
+"descripcion": "Serveis tècnics / Equipaments",
+"plan": "MPGM al sector de Prim. <br/><br/>Anul.lada per Sentència 823-2014 i Sentències 822-2014 i 811-2014 (Veure SENTEN044)",
+"ambitos": 1
+},
+{
+"clave": "4/7a",
+"descripcion": "Serveis tècnics / Equipaments existents",
+"plan": "Modificació del Pla General Metropolità en l'àmbit del sector Prim",
+"ambitos": 1
+},
+{
+"clave": "4/9",
+"descripcion": "Sistema de serveis tècnics",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 1
+},
+{
+"clave": "4a",
+"descripcion": "Sistema de serveis tècnics",
+"plan": "MPGM en el sector del Front Litoral i el marge dret del riu Besòs. Fòrum",
+"ambitos": 3
+},
+{
+"clave": "5",
+"descripcion": "Xarxa viària bàsica",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 56
+},
+{
+"clave": "5(p)",
+"descripcion": "Vies amb element protegit",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 4
+},
+{
+"clave": "5-6b-7b-18hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica Equipaments, Parcs i jardins i Xarxa viària bàsica",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de la Model i la Fira de Barcelona als districtes de Sants-Montjuïc i de l'Eixample",
+"ambitos": 1
+},
+{
+"clave": "5/12",
+"descripcion": "Vials amb aparcament sota rasant",
+"plan": "PMU per a la modificació del Pla especial d'ordenació de l'àmbit delimitat pels carrers de Salvador Mundi, de la Via Augusta i de l'Hort de la Vila",
+"ambitos": 1
+},
+{
+"clave": "5/12g",
+"descripcion": "Zona de nucli de la Vila de Gràcia. Pas en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "5/18",
+"descripcion": "Sistema viari i d'estacionament amb aprifitament privat del subsòl",
+"plan": "MPGM al sector de Prim. <br/><br/>Anul.lada per Sentència 823-2014 i Sentències 822-2014 i 811-2014 (Veure SENTEN044)",
+"ambitos": 1
+},
+{
+"clave": "5/3",
+"descripcion": "Xarxa viària bàsica i sistema ferroviari en subsòl",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "5/4",
+"descripcion": "Sistema de serveis tècnics en subsol",
+"plan": "PEU d'ordenació del subsòl del carrer Menéndez Pelayo",
+"ambitos": 1
+},
+{
+"clave": "5/6b",
+"descripcion": "Sistema d'espais lliures públics en superfície sobre sistema viari cobert",
+"plan": "Modificació del Pla General Metropolità a l'àmbit de l'estació de Sant Andreu Comtal",
+"ambitos": 1
+},
+{
+"clave": "5/7",
+"descripcion": "",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a l'ampliació de l'escola La Mar Bella situada a la plaça Sant Bernat Calbó al districte de Sant Martí.",
+"ambitos": 1
+},
+{
+"clave": "5/7a",
+"descripcion": "Sistema viari i equipament existent",
+"plan": "Pla Especial Urbanístic per a la regulació de la connexió entre els edificis que conformen l'institut-escola Trinitat Nova",
+"ambitos": 1
+},
+{
+"clave": "5/7b",
+"descripcion": "Sistema viari i equipaments comunitaris i dotacions de nova creació de caràcter local",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 5
+},
+{
+"clave": "5a",
+"descripcion": "Sistema viari bàsic",
+"plan": "PEU d'ordenació volumètrica del Club de tennis Barcino",
+"ambitos": 3
+},
+{
+"clave": "5b",
+"descripcion": "Vies cíviques",
+"plan": "MPMU del sector 8 de la Marina de la Zona Franca",
+"ambitos": 117
+},
+{
+"clave": "5b Sentencia",
+"descripcion": "Vies cíviques",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "5b(p) Sentencia",
+"descripcion": "Vies cíviques, protegdes de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "5b*",
+"descripcion": "Sistema viari cívic",
+"plan": "MPMU dels terrenys de l'Estació de renfe-Rodalies, en l'àmbit delimitat pels carrers del Doctor Aiguader, la plaça de Pau Vila, el carrer de la Marquesa i l'Estació de França",
+"ambitos": 1
+},
+{
+"clave": "5b/12h",
+"descripcion": "Pas de titularitat pública en planta baixa zona 12h",
+"plan": "Modificació del Pla General Metropolità de l'àmbit del Nucli Antic d'Horta, de la Plaça de Bacardí, dels carrers de Campoamor i de Salses, i dels àmbits discontinus de les cases de Periodistes.",
+"ambitos": 1
+},
+{
+"clave": "5b/18",
+"descripcion": "Viari susceptible d'aparcament en subsòl",
+"plan": "MPMU del sector 8 de la Marina de la Zona Franca",
+"ambitos": 6
+},
+{
+"clave": "5b/18LTN",
+"descripcion": "Qualificació mixta via civica zona neta d'ordenació volumètrica específica",
+"plan": "PMU per a l'ordenació volumètrica de les finques resultants 2 i 5 del projecte de reparcel·lació de l'àmbit C2 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs",
+"ambitos": 1
+},
+{
+"clave": "5b/3",
+"descripcion": "Vies cíviques i sistema ferroviari en subsòl",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "5b/6@",
+"descripcion": "Xarxa bàsica d'eixos verds ambientals del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "5b/6@/3",
+"descripcion": "Vies cíviques, espais lliures urbans de transformació del 22@ i sistema ferroviari en subsòl",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "5b/7@(p)",
+"descripcion": "Vies cíviques / Equipaments comunitaris i dotacions sobre viari (Edifici Catalogat)",
+"plan": "Pla Especial Integral per la regulació de l'Equipament Campus de les Arts a Can Ricart. Districte d'activitats 22@bcn.",
+"ambitos": 1
+},
+{
+"clave": "5b/7b",
+"descripcion": "Vial / Equipament en subsòl",
+"plan": "PMU d'ordenació de l'equipament 7 (parcel·la F) de la MPGM dels sector de Casernes de Sant Andreu",
+"ambitos": 2
+},
+{
+"clave": "5c",
+"descripcion": "Sistema de la xarxa de connexió local",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 6
+},
+{
+"clave": "5c.1",
+"descripcion": "Aparcament",
+"plan": "PE del Port Vell de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "5d",
+"descripcion": "Via portuària",
+"plan": "PE del Port Vell de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "5e",
+"descripcion": "Sistema d'eixos d'activitat",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 2
+},
+{
+"clave": "5r",
+"descripcion": "Sistema de carrers residencials",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 3
+},
+{
+"clave": "5r/13g",
+"descripcion": "Zona extensions de la Vila de Gràcia. Pas en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "5r/7AD",
+"descripcion": "Equipaments comunitaris d'allotjament dotacional. Pas en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "5s",
+"descripcion": "Sistema viari, xarxa viària soterrada",
+"plan": "MPGM per a la reordenació de l'entorn de la ronda de Dalt, entre el Parc Cervantes i el Parc del Castell de l'Oreneta",
+"ambitos": 1
+},
+{
+"clave": "5v",
+"descripcion": "Xarxa viària per a vianants",
+"plan": "PE del Cim del Tibidabo, promogut pel Parque de Atracciones Tibidabo S.A.",
+"ambitos": 1
+},
+{
+"clave": "6",
+"descripcion": "Sistema d'espais lliures",
+"plan": "PMU del Passatge Mas de Roda, 5-13 i 6-14",
+"ambitos": 42
+},
+{
+"clave": "6(p)",
+"descripcion": "Parcs i jardins actuals",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "6*a",
+"descripcion": "Parcs i jardins actuals de caràcter local amb subsol ocupat per equipament",
+"plan": "MPERI del Raval per a l'ordenació de la Plaça de Salvador Seguí",
+"ambitos": 2
+},
+{
+"clave": "6*b",
+"descripcion": "Parcs i jardins de nova creació de caràcter local amb subsol ocupat per equipament",
+"plan": "MPERI del Raval per a l'ordenació de la Plaça de Salvador Seguí",
+"ambitos": 1
+},
+{
+"clave": "6/18",
+"descripcion": "Parcs i jardins amb el subsòl destinat a aparcament privat de clau 18",
+"plan": "MPMU dels terrenys de l'Estació de renfe-Rodalies, en l'àmbit delimitat pels carrers del Doctor Aiguader, la plaça de Pau Vila, el carrer de la Marquesa i l'Estació de França",
+"ambitos": 3
+},
+{
+"clave": "6/18c",
+"descripcion": "Sistema d'Espai lliure públic sobre rasant susceptible d'aprofitament privatiu en el subsòl per a aparcament.",
+"plan": "PMU d'ordenació i definició volumetrica d'edificació del sector S.05 'Bransi' inclós a la Modificacio Puntual del PGM en l'àmbit del barri del Carmel i entorns",
+"ambitos": 1
+},
+{
+"clave": "6/18hs",
+"descripcion": "Sistema de Parcs i jardins amb el subsòl com aparcament i clau 18hs",
+"plan": "PMU a l'àmbit del Carrer del Doctor Aiguader",
+"ambitos": 1
+},
+{
+"clave": "6/18st",
+"descripcion": "Sistema d'espais lliures / Zona de transformació per a ordenació volumètrica específica, serveis tècnics i magatzem en subsòl",
+"plan": "MPMU del sector 10 de la Marina de la Zona Franca",
+"ambitos": 1
+},
+{
+"clave": "6/4",
+"descripcion": "Sistema de Parc urbà i Serveis Tècnics en subsòl",
+"plan": "PEU d'ordenació del subsòl del Sector 2 de Magòria",
+"ambitos": 2
+},
+{
+"clave": "6/7",
+"descripcion": "Sistema de Parcs i jardins i d'equipaments",
+"plan": "MPGM als àmbits del Barri de les Roquetes, de terrenys limítrofs situats en els barris de Trinitat Nova i de Canyelles i de les finques situades al carrer del Caçador 18-24 i al carrer d'Isard 29-35<br/><br/>Veure Sentència 757-2007 del TSJC (SENTEN017)<br/><br/>Veure Sentència 242-2008 del TSJC (del Recurs contenciós administratiu 364-2004) (SENTEN018)",
+"ambitos": 7
+},
+{
+"clave": "6/7a",
+"descripcion": "Sistema de Parc urbà i equipament sota rasant",
+"plan": "MPGM per a la remodelació i millora de l'àmbit del Portell al barri del Coll",
+"ambitos": 1
+},
+{
+"clave": "6/7b",
+"descripcion": "Sistema de Parc urbà i equipament sota rasant",
+"plan": "MPGM per a la remodelació i millora de l'àmbit del Portell al barri del Coll",
+"ambitos": 1
+},
+{
+"clave": "6@",
+"descripcion": "Sistema d'espais lliures urbans de remodelació del 22@",
+"plan": "Pla especial urbanístic i de millora urbana per a la regulació dels Eixos Verds del 22@, al districte de Sant Martí",
+"ambitos": 8
+},
+{
+"clave": "6A",
+"descripcion": "Sistema de Parc urbà",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "6B*",
+"descripcion": "Jardí privat",
+"plan": "PE del Clot de la Mel<br/><br/>Veure SM374A i SM374B",
+"ambitos": 1
+},
+{
+"clave": "6E",
+"descripcion": "Parcs i jardins de nova creació de caràcter local",
+"plan": "MPGM en l'illa compresa per l'avinguda Vilanova, els carrers de Roger de Flor i d'Ali Bei i el passeig de Sant Joan",
+"ambitos": 16
+},
+{
+"clave": "6F",
+"descripcion": "Parc urbà-forestal",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "6a",
+"descripcion": "Parcs i jardins actuals de caràcter local",
+"plan": "MPGM en l'ambit dels terrenys del FC Barcelona al Districte de Les Corts",
+"ambitos": 221
+},
+{
+"clave": "6a Sentencia",
+"descripcion": "Parcs i jardins actuals de caràcter local",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "6a(p)",
+"descripcion": "Sistema de Parc urbà protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 5
+},
+{
+"clave": "6a(p) Sentencia",
+"descripcion": "Parcs i jardins actuals de caràcter local, protegits de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "6a*",
+"descripcion": "Sistema de Parcs urbans",
+"plan": "PMU ordenació volumètrica carrers de la Costa 79 i Ferran Puig 84<br/><br/>APROVACIÓ DEFINITIVA: 18/03/2005 MANCA PUBLICACIÓ",
+"ambitos": 3
+},
+{
+"clave": "6a/3",
+"descripcion": "Parcs i jardins existents i Sistema ferroviari en subsòl",
+"plan": "Modificació del Pla General Metropolità per a la reordenació dels sòls situats al costat nord del Pont de Marina i l'ajust viari del carrer Ribes entre els carrers de Roger de Flor i Sardenya",
+"ambitos": 2
+},
+{
+"clave": "6a/5",
+"descripcion": "Parcs i jardins urbans en vol sobre la xarxa viària bàsica",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a la regulació del subsòl per a l'aparcament i dipòsit municipal soterrat al carrer de Thous",
+"ambitos": 1
+},
+{
+"clave": "6a/7",
+"descripcion": "Parcs i jardins urbans amb equipament al subsòl",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a la regulació del subsòl per a l'aparcament i dipòsit municipal soterrat al carrer de Thous",
+"ambitos": 1
+},
+{
+"clave": "6a/7a",
+"descripcion": "Equipaments actuals",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 2
+},
+{
+"clave": "6a/7b",
+"descripcion": "Parcs i jardins urbans actuals i equipaments comunitaris i dotacions de nova creació",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a la regulació de l'illa de La Model i concreció de la fitxa de l'element 254 del Pla especial de protecció del patrimoni arquitectònic i catàleg del Districte de l'Eixample",
+"ambitos": 2
+},
+{
+"clave": "6b",
+"descripcion": "Parcs i jardins de nova creació de caràcter local",
+"plan": "PERI de l'eix Llacuna, dins la MPGM per a la renovació de les àrees industrials del Poblenou Districte d'activitats 22@BCN<br/><br/>Veure Sentències SENTEN042 i SENTEN043.",
+"ambitos": 425
+},
+{
+"clave": "6b(ST)",
+"descripcion": "Cessió de sòl amb destí espai lliure",
+"plan": "PMU pel desenvolupament del subsector 2 del PMU Llull-Pujades-Ponent Districte Activitats 22@-BCN",
+"ambitos": 2
+},
+{
+"clave": "6b(p)",
+"descripcion": "Parcs i jardins de nova creació de caràcter local protegits",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 10
+},
+{
+"clave": "6b(p) Sentencia",
+"descripcion": "Parcs i jardins urbans de nova creació, protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "6b*",
+"descripcion": "Sistema de Parc urbà",
+"plan": "PEUMU de l'entorn dels Jardins de Màlaga",
+"ambitos": 2
+},
+{
+"clave": "6b-1",
+"descripcion": "Sistema d'espais lliures de cessió obligatoria",
+"plan": "PMU per a la precisió de l'ordenació del sector de la MPGM per a l'ordenació dels terrenys delimitats pels carrers de Quetzal, de la Riera Blanca i l'Av. del Carrilet",
+"ambitos": 2
+},
+{
+"clave": "6b-18-7b",
+"descripcion": "Parcs i jardins i Equipaments de nova cració i Zona subjecte a ordenació volumètrica específica",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de la Model i la Fira de Barcelona als districtes de Sants-Montjuïc i de l'Eixample",
+"ambitos": 1
+},
+{
+"clave": "6b-2",
+"descripcion": "Sistema d'espais lliures de cessió voluntària",
+"plan": "PMU per a la precisió de l'ordenació del sector de la MPGM per a l'ordenació dels terrenys delimitats pels carrers de Quetzal, de la Riera Blanca i l'Av. del Carrilet",
+"ambitos": 2
+},
+{
+"clave": "6b-7b-7AD",
+"descripcion": "Equipaments d'allotjament dotacional, Equipaments i Parcs i jardins de nova cració de caràcter local",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "6b-7b-7c",
+"descripcion": "Parcs i jardins i equipaments de nova cració de caràcter local i equipaments a nivell metropolità",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de la Model i la Fira de Barcelona als districtes de Sants-Montjuïc i de l'Eixample",
+"ambitos": 1
+},
+{
+"clave": "6b/12PNa(s)",
+"descripcion": "Subzona de Poblenou-antic",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "6b/18",
+"descripcion": "Sistema de Parc urbà i aparcament sota rasant",
+"plan": "MPGM al carrer de Joan Sada i el seu entorn",
+"ambitos": 4
+},
+{
+"clave": "6b/18LTN",
+"descripcion": "Espai lliure / Ordenació volumètrica Llull-Taulat",
+"plan": "MPGM als àmbits discontinus: a) Illa delimitada pels carrers Taulat, d'Anaïs Nin, de Pierre Vilar i de Francesc Borja Moll; b) Terrenys situats a l'Avinguda de la Meridiana, núm. 236 i el carrer de Bofarull, núm. 27; c) Edifici de Fabra i Coats al carrer Gran de sant Andreu, núms. 196-200",
+"ambitos": 1
+},
+{
+"clave": "6b/22@T",
+"descripcion": "Espais lliures d'edificació amb aprofitament privat en subsòl",
+"plan": "Pla de millora urbana del Subsector 6 del PERI Llull-Pujades-Ponent (PMU SS-6), Illa delimitada pels carrers Àvila, Pujades, Llull i Àlaba",
+"ambitos": 6
+},
+{
+"clave": "6b/3",
+"descripcion": "Espai lliure i sistema ferroviari en subsòl",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 3
+},
+{
+"clave": "6b/4",
+"descripcion": "Parcs i jardins urbans de nova creació de caràcter local i serveis tècnics",
+"plan": "MPGM en els Jardins del Príncep de Girona i en les finques núm. 368-378 del carrer de Sardenya (vegis B020169)",
+"ambitos": 1
+},
+{
+"clave": "6b/5",
+"descripcion": "Sistema de Parc urbà",
+"plan": "MPGM en l'àmbit de la plaça de les Glòries i el seu entorn",
+"ambitos": 1
+},
+{
+"clave": "6b/5b",
+"descripcion": "Parcs i jardins de nova creació de caràcter local / vies cíviques",
+"plan": "MPMU UA1 Sector Parc Central Preservació del recinte Can Ricart",
+"ambitos": 2
+},
+{
+"clave": "6b/7",
+"descripcion": "Parcs i jardins urbans / Equipaments",
+"plan": "MPGM als terrenys ocupats pel Centre Penitenciari de Trinitat Vella i els seus entorns",
+"ambitos": 2
+},
+{
+"clave": "6b/7@",
+"descripcion": "Sistema d'espais lliures i equipaments @",
+"plan": "MPGM i de les condicions del subsector 2 del PMU del carrer del Perú-Pere IV",
+"ambitos": 2
+},
+{
+"clave": "6b/7@(p)",
+"descripcion": "Parcs i jardins de nova creació de caràcter local / Equipaments comunitaris i dotacions sobre viari",
+"plan": "Pla Especial Integral per la regulació de l'Equipament Campus de les Arts a Can Ricart. Districte d'activitats 22@bcn.",
+"ambitos": 1
+},
+{
+"clave": "6b/7a",
+"descripcion": "Jardí urbà en superfície i equipament en subsòl",
+"plan": "PEU i de millora urbana de la finca situada al carrer de Cinca, núms. 24-30 (Clínica Sant Jordi)",
+"ambitos": 1
+},
+{
+"clave": "6b/7b",
+"descripcion": "Sistema d'equipaments comunitaris i zones verdes",
+"plan": "PEI i de millora urbana del Mas Guinardó i entorns",
+"ambitos": 6
+},
+{
+"clave": "6b/7c",
+"descripcion": "Parcs i jardins i equipaments actuals i de nova cració de caràcter metropolità",
+"plan": "Pla especial urbanístic i de millora urbana de l'illa d'equipament de l'Hospital del Mar i del Parc de Recerca Biomèdica, al districte de Ciutat Vella de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "6b/7subsòl",
+"descripcion": "Sistema de Parc urbà i Equipament sota rasant",
+"plan": "PMU de l'illa delimitada pels carrers de Lope De Vega, de Bilbao, del Passeig de Taulat i de Garcia Faria<br/><br/>Rectificació d'errada material referent al percentatge d'ocupació... Ap. Def. 29/2/8 BOP 1/4/08",
+"ambitos": 1
+},
+{
+"clave": "6b/P",
+"descripcion": "Sistema de Parc urbà",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "6b/e",
+"descripcion": "Parcs urbans equipats de nova creació i d'interès municipal",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 3
+},
+{
+"clave": "6c",
+"descripcion": "Parcs i jardins actuals i de nova creació a nivell metropolità",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 31
+},
+{
+"clave": "6c(p)",
+"descripcion": "Espais lliures",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "6c(p) Sentencia",
+"descripcion": "Parc i jardí urbà de caràcter metropolità, protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "6c/18",
+"descripcion": "Sistema de parcs i jardins urbans / zona subjecte a ordenació volumètrica específica",
+"plan": "PMU de la Unitat d'Actuació 2 de la MPGM en l'àmbit de la plaça de les Glòries-Meridiana Sud",
+"ambitos": 1
+},
+{
+"clave": "6c/7b",
+"descripcion": "Sistema de parcs i jardins urbans de nivell metropolità / sistema d'equipaments i dotacions comunitàries.",
+"plan": "PMU de la Unitat d'Actuació 2 de la MPGM en l'àmbit de la plaça de les Glòries-Meridiana Sud",
+"ambitos": 1
+},
+{
+"clave": "6c/mj C",
+"descripcion": "Subsistema de parc clàssic",
+"plan": "MPGM a l'àmbit de la muntanya de Montjuïc",
+"ambitos": 3
+},
+{
+"clave": "6c/mj E",
+"descripcion": "Subsistema de parc esportiu",
+"plan": "Pla Especial Urbanístic d'assignació d'usos a l'equipament esportiu E/E-12 Club Natació Montjuic - Fundació Damm.",
+"ambitos": 3
+},
+{
+"clave": "6c/mj N",
+"descripcion": "Subsistema de parc d'interès natural",
+"plan": "MPGM a l'àmbit de la muntanya de Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "6c/mj T",
+"descripcion": "Subsistema de parc transformat",
+"plan": "MPGM a l'àmbit de la muntanya de Montjuïc",
+"ambitos": 2
+},
+{
+"clave": "6co",
+"descripcion": "Parcs i jardins urbans de Collserola",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit del Parc Natural de la Serra de Collserola (MPGMCo)",
+"ambitos": 1
+},
+{
+"clave": "6f",
+"descripcion": "Parc urbà de transició forestal",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 1
+},
+{
+"clave": "6z",
+"descripcion": "Parc zoològic marí",
+"plan": "PE del sector A1 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs (Fòrum, Zoo Marí)",
+"ambitos": 1
+},
+{
+"clave": "7",
+"descripcion": "SISTEMA - Equipament",
+"plan": "MPGM per a l'ordenació dels terrenys de l'estacio de rodalies i avinguda de Circumval·lació",
+"ambitos": 19
+},
+{
+"clave": "7(p)",
+"descripcion": "Equipament protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 23
+},
+{
+"clave": "7(p) Sentencia",
+"descripcion": "Equipament protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7*",
+"descripcion": "Equipament comunitari",
+"plan": "Plan Especial de Reforma Interior de ordenación volumétrica de la manzana delimitada por la Avenida de José Antonio Primo de Rivera, calle de Farell, carretera de la Bordeta y calle de San Roque.",
+"ambitos": 1
+},
+{
+"clave": "7.1",
+"descripcion": "Equipaments actuals que es mantenen",
+"plan": "PE del Port Vell de Barcelona",
+"ambitos": 3
+},
+{
+"clave": "7.2",
+"descripcion": "Equipament actual que es modifica",
+"plan": "PE del Port Vell de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7/18D",
+"descripcion": "SISTEMA - Equipament hoteler",
+"plan": "PE d'ordenació de l'àrea principal del Fòrum 2004",
+"ambitos": 1
+},
+{
+"clave": "7/6b",
+"descripcion": "Equipaments i parcs i jardins de craeció futura",
+"plan": "MPGM en l'àmbit de la plaça de les Glòries i el seu entorn",
+"ambitos": 2
+},
+{
+"clave": "7/A5",
+"descripcion": "Equipament esportiu-recreatiu RACC",
+"plan": "Pla especial urbanistic per a l'ampliacio de les instal.lacions situades al carrer d'Albert Bastardes nº 33. Edifici RACC",
+"ambitos": 2
+},
+{
+"clave": "7/A5*",
+"descripcion": "Espai verd privat d'ús públic",
+"plan": "Pla especial urbanistic per a l'ampliacio de les instal.lacions situades al carrer d'Albert Bastardes nº 33. Edifici RACC",
+"ambitos": 1
+},
+{
+"clave": "7/E",
+"descripcion": "Equipament Esportiu i Recreatiu",
+"plan": "PE d'ampliació del Port de Barcelona. Zona d'Activitats Logístiques (ZAL)",
+"ambitos": 1
+},
+{
+"clave": "7@",
+"descripcion": "SISTEMA - Equipaments relacionats amb la formació i divulgació de les activitats @",
+"plan": "Pla Especial Urbanístic i de Millora Urbana dels equipaments situats a l'illa delimitada pel carrer Sancho de Ávila i carrer de la Llacuna.",
+"ambitos": 67
+},
+{
+"clave": "7@(p)",
+"descripcion": "Equipaments comunitaris i dotacions de l'edificació protegida del 22@",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 4
+},
+{
+"clave": "7@-1",
+"descripcion": "Centre Audiovisual",
+"plan": "PE de concreció d'usos de l'equipament 7@ i ordenació dels sòls 22@T1 i de l'illa de Ca l'Aranyó de la UA1 del PERI del Campus Audiovisual",
+"ambitos": 1
+},
+{
+"clave": "7@-2",
+"descripcion": "Universitat Pompeu Fabra",
+"plan": "PE de concreció d'usos de l'equipament 7@ i ordenació dels sòls 22@T1 i de l'illa de Ca l'Aranyó de la UA1 del PERI del Campus Audiovisual",
+"ambitos": 1
+},
+{
+"clave": "7@/22@HS/22@T1",
+"descripcion": "Habitatge sotmès a algun tipus de protecció, equipament 7@ i 22@T1",
+"plan": "MPMU de l'illa delimitada pels carrer dels Almogàvers, de Pamplona, de Pallars i de Zamora (illa ZAPP)",
+"ambitos": 1
+},
+{
+"clave": "7@/22@ST",
+"descripcion": "Zona industrial subzona d'activitats @ Sistema d'equipament i Serveis Tècnics",
+"plan": "MPMU del subsector 6 del PERI Perú-Pere IV a l'illa delimitada pels carrers del Marroc, de Josep Pla, de Cristóbal de Moura i de Puigcerdà, inclosa en la MPGM per a la renovació de les àrees industrials del Poblenou",
+"ambitos": 2
+},
+{
+"clave": "7@/22@hs",
+"descripcion": "Equipament activitats @/Habitatge de proteció",
+"plan": "PMU de l'illa delimitada pels carrers de Pere IV, de Fluvia, de Bolivia i de la Selva de Mar -districte d'activitats 22@- LA ESCOCESA",
+"ambitos": 1
+},
+{
+"clave": "7@/4",
+"descripcion": "Equipaments comunitaris i serveis tècnics",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 1
+},
+{
+"clave": "7@/5b",
+"descripcion": "SISTEMA - Equipaments relacionats amb la formació i divulgació de les activitats @ i vies cíviques",
+"plan": "PEU per a la concreció dels usos i condicions edificatòries de l'equipament 'Casa de les Llengües' a Can Ricart -districte d'activitats 22@bcn-",
+"ambitos": 1
+},
+{
+"clave": "7@/6b",
+"descripcion": "Equipaments comunitaris i dotacions del 22@ i espais lliures de parcs i jardins urbans",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 2
+},
+{
+"clave": "7@/7AD",
+"descripcion": "Equipaments comunitaris i allotjament dotacional",
+"plan": "Modificació puntual del Pla General Metropolità per un 22@ més sostenible i inclusiu",
+"ambitos": 9
+},
+{
+"clave": "7@/cuc",
+"descripcion": "Equipament comunitari de nova creació compatible amb usos complementaris de l'ús d'habitatge no convencional",
+"plan": "PE integral de preservacio i reutilitzacio com a habitatge no convencional de l'edifici industrial Vapor Llull 133, situat al carrer de Llull num. 133 dins la modificacio del PGM per a la renovacio de les arees industrials del Poblenou districte d'activitats 22@bcn",
+"ambitos": 2
+},
+{
+"clave": "7@1",
+"descripcion": "Equipament @",
+"plan": "PEU per a la concreció dels paràmetres edificatòris i el destí com a equipament docent i assistencial del sòl 7@ situat al carrer de Llacuna, núms. 72-80 -districte d'activitats 22@-",
+"ambitos": 3
+},
+{
+"clave": "7@2",
+"descripcion": "Edifici Històric",
+"plan": "PEU per a la concreció dels paràmetres edificatòris i el destí com a equipament docent i assistencial del sòl 7@ situat al carrer de Llacuna, núms. 72-80 -districte d'activitats 22@-",
+"ambitos": 3
+},
+{
+"clave": "7@3",
+"descripcion": "Equipament Docent - Assistencial",
+"plan": "PEU per a la concreció dels paràmetres edificatòris i el destí com a equipament docent i assistencial del sòl 7@ situat al carrer de Llacuna, núms. 72-80 -districte d'activitats 22@-",
+"ambitos": 2
+},
+{
+"clave": "7AD",
+"descripcion": "Equipaments comunitaris d'allotjament dotacional",
+"plan": "Pla Especial Integral per a la regulació de l'equipament situat a l'Avinguda Meridiana 339-347",
+"ambitos": 11
+},
+{
+"clave": "7AD(p)/7b(p)",
+"descripcion": "Equipaments comunitaris d'allotjament dotacional i equipament comunitari de nova creació. Protegits",
+"plan": "Modificació de PGM per a la concreció de l'ús d'equipament dotacional i assistencial de l'antic Hotel Buenos Aires",
+"ambitos": 1
+},
+{
+"clave": "7AD-7b",
+"descripcion": "Sistema d'equipaments d'allotjament dotacional. Equipament en planta baixa i/o primera.",
+"plan": "Modificació del Pla general metropolità per a la millora urbanística i ambiental dels barris d'El Camp de l'Arpa i el Clot",
+"ambitos": 1
+},
+{
+"clave": "7AD/7@",
+"descripcion": "Equipaments comunitaris en l'àmbit 22@ d'allotjament dotacional",
+"plan": "Pla especial urbanístic per a la regulació dels equipaments d'allotjament dotacional situats al Carrer del Marroc 199 i de Veneçuela 148.",
+"ambitos": 1
+},
+{
+"clave": "7AD/7b",
+"descripcion": "Equipaments d'allotjament dotacional i equipaments de nova creació de caràcter local",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a la regulació de l'illa de La Model i concreció de la fitxa de l'element 254 del Pla especial de protecció del patrimoni arquitectònic i catàleg del Districte de l'Eixample",
+"ambitos": 5
+},
+{
+"clave": "7AD/7b(p)",
+"descripcion": "Allotjament dotacional i equipaments comunitaris i dotacions nova creació de caràcter local protegit",
+"plan": "Pla Especial Urbanístic i de Millora Urbana per a la regulació de l'illa de La Model i concreció de la fitxa de l'element 254 del Pla especial de protecció del patrimoni arquitectònic i catàleg del Districte de l'Eixample",
+"ambitos": 2
+},
+{
+"clave": "7BR",
+"descripcion": "SISTEMA - Bars berenadors restaurants",
+"plan": "PE del Cim del Tibidabo, promogut pel Parque de Atracciones Tibidabo S.A.",
+"ambitos": 1
+},
+{
+"clave": "7D",
+"descripcion": "SISTEMA - Equipament comunitari sector balneari de St Sebastià",
+"plan": "PE d'ampliació de la piscina municipal Sant Sebastià",
+"ambitos": 2
+},
+{
+"clave": "7EC",
+"descripcion": "SISTEMA - Sòls ocupats per edificació amb ús residencial a catalogar",
+"plan": "PE del Cim del Tibidabo, promogut pel Parque de Atracciones Tibidabo S.A.",
+"ambitos": 1
+},
+{
+"clave": "7EC*",
+"descripcion": "SISTEMA - Sòls ocupats per edificació amb ús residencial a catalogar",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 1
+},
+{
+"clave": "7EE",
+"descripcion": "SISTEMA - Altres equipaments existents",
+"plan": "MPPE del Cim del Tibidabo en l'àmbit de l'Hotel Florida",
+"ambitos": 2
+},
+{
+"clave": "7EE_PP",
+"descripcion": "Sistema",
+"plan": "PE del Cim del Tibidabo, promogut pel Parque de Atracciones Tibidabo S.A.",
+"ambitos": 1
+},
+{
+"clave": "7EE_RESIDENCIA",
+"descripcion": "",
+"plan": "PE del Cim del Tibidabo, promogut pel Parque de Atracciones Tibidabo S.A.",
+"ambitos": 1
+},
+{
+"clave": "7PA",
+"descripcion": "SISTEMA - Equipament comunitari destinat a Parc d'atraccions",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 1
+},
+{
+"clave": "7PA*",
+"descripcion": "SISTEMA - Parc atraccions, mantenint els usos existents",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 1
+},
+{
+"clave": "7R",
+"descripcion": "SISTEMA - Equipament religiós",
+"plan": "MPGM Cim del Tibidabo",
+"ambitos": 1
+},
+{
+"clave": "7SE",
+"descripcion": "SISTEMA - Sense edificació",
+"plan": "Pla Especial Urbanístic per a la construcció d'una residència d'estada limitada a la carretera del Tibidabo a Vallvidrera, núm. 98",
+"ambitos": 2
+},
+{
+"clave": "7a",
+"descripcion": "Equipaments actuals",
+"plan": "MPGM Per a la regulació del desenvolupament dels sols d'equipament en la zona d'influència del Parc de Collserola",
+"ambitos": 662
+},
+{
+"clave": "7a docent",
+"descripcion": "Equipament",
+"plan": "Modificació del pla especial de l'àrea de Ciutadella de la Universitat Pompeu Fabra",
+"ambitos": 1
+},
+{
+"clave": "7a privat",
+"descripcion": "Equipament comunitari i dotacions actuals, privats",
+"plan": "MPGM del sector discontinu format per les parcel.les dels carrers de Bertran, núms. 10-12-14, d'Elisa, núms. 23-25, i del Bisbe Català, núms. 21-27",
+"ambitos": 1
+},
+{
+"clave": "7a(p)",
+"descripcion": "Equipaments actuals protegits",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 33
+},
+{
+"clave": "7a(p) Sentencia",
+"descripcion": "Equipament actual protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7a(p)*",
+"descripcion": "Sistema d'equipament protegit",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 1
+},
+{
+"clave": "7a(p)**",
+"descripcion": "Equipaments comunitaris. Conjunt plaça Mercadal. Protegit.",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 2
+},
+{
+"clave": "7a(p)-HD/7(p)",
+"descripcion": "Habitatge dotacional públic",
+"plan": "Modificació del Pla General Metropolità per a la incorporació al sistema d'habitatges dotacionals dels sòls situats als emplaçaments carrer Ciutat 3, Via Laietana 8-10, Gran Via de les Corts Catalanes 724-726 i Nàpols 132-134, Avinguda Paral·lel 100 i 102B, carrer Sant Isidre 1-5, carrer Alzina 6-8, Avinguda Santuari Sant Josep de la Muntanya 31-35 i Passeig de la Vall d'Hebron 138-160",
+"ambitos": 1
+},
+{
+"clave": "7a(p)B",
+"descripcion": "Sistema d'equipament protegit amb nivell B",
+"plan": "MPGM del sector comprès entre el passeig de Fabra i Puig, passatge Grau, carrer d'Inca i carrer Sant Iscle",
+"ambitos": 1
+},
+{
+"clave": "7a(p)C",
+"descripcion": "Sistema d'equipament protegit",
+"plan": "MPGM del sector comprès entre el passeig de Fabra i Puig, passatge Grau, carrer d'Inca i carrer Sant Iscle",
+"ambitos": 1
+},
+{
+"clave": "7a*",
+"descripcion": "Equipament privat d'ús públic",
+"plan": "Pla Especial Urbanístic de regulació del subsòl dels subàmbits 'A' i 'C' de la Modificació del Pla General Metropolità en l'àmbit dels terrenys del FC Barcelona",
+"ambitos": 3
+},
+{
+"clave": "7a**",
+"descripcion": "Equipaments comunitaris. Conjunt plaça Mercadal.",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 2
+},
+{
+"clave": "7a-1",
+"descripcion": "Equipaments actuals",
+"plan": "PEUMU per a la regulació d'escoles bressol municipals, als següents emplaçaments del terme municipal de Barcelona: Av. Roma, 98-106; c/ de Melcior de Palau, 134-136; c/ Joan Güell, 114-126; c/ del Reis Catòlics, 38; Av. de Vallcarca, 227-229; c/ de Nou Barris, 14; c/ de Vesuvi, 35; c/ de Ciutat d'Elx, 17; c/ de Fluvià, 253; c/ de Perú, 135; Rambla Prim, 215 i c/ del Concili de Trento, 249",
+"ambitos": 7
+},
+{
+"clave": "7a-1/2",
+"descripcion": "SISTEMA - Equipament docent, socio cultural religiós - actual",
+"plan": "PE de Reequipament i Millora del barri de la Prosperitat",
+"ambitos": 1
+},
+{
+"clave": "7a-2",
+"descripcion": "SISTEMA - Equipament socio cultural religiós - actual",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 2
+},
+{
+"clave": "7a-3",
+"descripcion": "SISTEMA - Equipament esportiu i recreatiu - actual",
+"plan": "PEU per a l'ampliacio dels equipaments esportius i la construccio d'un aparcament al sector situat entre la Via Favencia, els carrers d'Artesania, i d'Antonio Machado, i la carretera de la Guineueta Vella<br/><br/>VEURE TAMBÉ B080365",
+"ambitos": 7
+},
+{
+"clave": "7a-4",
+"descripcion": "SISTEMA - Equipament cultural",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 2
+},
+{
+"clave": "7a-5",
+"descripcion": "SISTEMA - Equipament docent esportiu",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "7a-7",
+"descripcion": "SISTEMA - Equipament docent",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "7a-8",
+"descripcion": "SISTEMA - Equipament esportiu",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "7a-ES",
+"descripcion": "Sistema d'equipament esportiu",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "7a-s",
+"descripcion": "Sistema d'equipament sanitari",
+"plan": "PEUMU a l'àmbit delimitat pels carrers de Vilana, Marquesa de Vilallonga, Planella i Horaci (Torre Vilana)",
+"ambitos": 2
+},
+{
+"clave": "7a-s/d",
+"descripcion": "Sistema d'equipaments sanitari-docent.",
+"plan": "PEUMU a l'àmbit delimitat pels carrers de Vilana, Marquesa de Vilallonga, Planella i Horaci (Torre Vilana)",
+"ambitos": 2
+},
+{
+"clave": "7a/12g",
+"descripcion": "Zona de nucli de la Vila de Gràcia. Equipament en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "7a/7AD",
+"descripcion": "Equipaments comunitaris d'allotjament dotacional. Equipament en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 1
+},
+{
+"clave": "7a/E",
+"descripcion": "Sistema d'equipaments comunitaris de tipus docent",
+"plan": "PEU d'adequació per a equipament docent de l'edifici situat al carrer de Joaquim Costa 22 interior (PLAÇA DE LES CARAMELLES), i assignació del tipus d'equipament esportiu a la finca del carrer del Peu de la Creu 1",
+"ambitos": 1
+},
+{
+"clave": "7a/R",
+"descripcion": "Sistema d'equipaments comunitaris de tipus esportiu",
+"plan": "PEU d'adequació per a equipament docent de l'edifici situat al carrer de Joaquim Costa 22 interior (PLAÇA DE LES CARAMELLES), i assignació del tipus d'equipament esportiu a la finca del carrer del Peu de la Creu 1",
+"ambitos": 1
+},
+{
+"clave": "7a/ad/c/d",
+"descripcion": "Equipament administraitiu / cultural / docent",
+"plan": "PEU per a la concreció dels usos dels nous equipaments (7a) i l'ordenació de les edificacions i volumetries en l'àmbit del recinte de la Fundació Privada de l'Hospital de la Santa Creu i Sant Pau",
+"ambitos": 2
+},
+{
+"clave": "7a/s/d",
+"descripcion": "Equipament sanitari-assistencial / docent",
+"plan": "PEU per a la concreció dels usos dels nous equipaments (7a) i l'ordenació de les edificacions i volumetries en l'àmbit del recinte de la Fundació Privada de l'Hospital de la Santa Creu i Sant Pau",
+"ambitos": 3
+},
+{
+"clave": "7a1",
+"descripcion": "Zona d'equipaments administratius",
+"plan": "PE ordenació i concreció dels usos d'equipaments a l'illa limitada per la confluència dels carrers 60 i 62 del polígon industrial de la Zona Franca de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "7a1(p)",
+"descripcion": "Equipament existent, de tipus docent",
+"plan": "Modificació del PGM a les finques nº 13B-17 del Carrer Sant Pere Més Alt, nº 2-8 del Carrer Amadeu Vives i nº 1 del Carrer Ciutat per deixar sense efectes l'MPGM Aprovada Definitivament al mateix Àmbit el 22 de Juliol de 2009",
+"ambitos": 1
+},
+{
+"clave": "7a2",
+"descripcion": "Zona d'equipaments complementaris",
+"plan": "PE ordenació i concreció dels usos d'equipaments a l'illa limitada per la confluència dels carrers 60 i 62 del polígon industrial de la Zona Franca de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7a2-6",
+"descripcion": "SISTEMA - Equipament sanitari assistencial i administratiu",
+"plan": "PE d'adequació a nou equipament administratiu de la finca ubicada al Pg. de Lluís Companys, núm. 7 (SINDIC DE GREUGES)",
+"ambitos": 1
+},
+{
+"clave": "7a3",
+"descripcion": "SISTEMA - Equipament cultural religiós",
+"plan": "PEU per a concretar les condicions d'edificació de l'ampliació del Museu Picasso, en el carrer de Flassaders",
+"ambitos": 4
+},
+{
+"clave": "7a3(p)",
+"descripcion": "Sistema d'Equipament cultural religiós protegit",
+"plan": "PEU Creacio equipament carrer Princesa nº 21",
+"ambitos": 1
+},
+{
+"clave": "7ad",
+"descripcion": "Equipament docent",
+"plan": "PEUMU de definició i concreció dels paràmetres edificatòris dels sòls d'equipament situats en l'illa delimitada pes carrers Sancho d'Àvila, Zamora, Almogàvers i Joan d'Austria",
+"ambitos": 1
+},
+{
+"clave": "7ar",
+"descripcion": "Equipament sanitari-assistencial/ tècnic administratiu/ residència universitària",
+"plan": "PEUMU de definició i concreció dels paràmetres edificatòris dels sòls d'equipament situats en l'illa delimitada pes carrers Sancho d'Àvila, Zamora, Almogàvers i Joan d'Austria",
+"ambitos": 1
+},
+{
+"clave": "7at",
+"descripcion": "Equipament sanitari - assistencial - tanatori",
+"plan": "PEUMU de definició i concreció dels paràmetres edificatòris dels sòls d'equipament situats en l'illa delimitada pes carrers Sancho d'Àvila, Zamora, Almogàvers i Joan d'Austria",
+"ambitos": 1
+},
+{
+"clave": "7b",
+"descripcion": "Equipaments de nova creació de caràcter local",
+"plan": "Modificació del Pla General Metropolità en l'àmbit de Can Batlló - Magòria, d'iniciativa municipal.",
+"ambitos": 520
+},
+{
+"clave": "7b (p)",
+"descripcion": "Equipament de nova creació de caràcter local catalogat",
+"plan": "MPGM per a la regulació de l'equipament situat al carrer dels Comtes de Bell-lloc, núms. 192-200, per ubicar una biblioteca de districte<br/>SUBSTITUIT PEL B1302",
+"ambitos": 1
+},
+{
+"clave": "7b(1)",
+"descripcion": "Sistema d'equipaments",
+"plan": "MPGM per a la dotació d'un nou equipament escolar carrers Marina, 193-195 i 197, Diputació 439I, i d'un interior d'illa al carrer de València, 302<br/><br/>AMBI DISCONTINU",
+"ambitos": 1
+},
+{
+"clave": "7b(2)",
+"descripcion": "Sistema d'equipaments",
+"plan": "PE de concreció del tipus d'equipament i de condicions d'edificació del solar del carrer Marina 193-197 i carrer Sardenya 254",
+"ambitos": 1
+},
+{
+"clave": "7b(p)",
+"descripcion": "Equipaments comunitaris i dotacions de nova creació de caràcter local. Protegit",
+"plan": "MPGM en l'àmbit discontinu Batlló-Magòria i les parcel.les situades a Via Laietana 2, Via Laietana 8-10, Pau Claris 158-160, Girona 20, Carrera 12<br/><br/>AMBIT DISCONTINU",
+"ambitos": 46
+},
+{
+"clave": "7b(p) Sentencia",
+"descripcion": "Equipament de nova creació protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7b*",
+"descripcion": "Equipaments de nova creació de caràcter local a desenvolupar mitjantçant un PEU",
+"plan": "PMU sector triangle ferroviari estacio de la Sagrera",
+"ambitos": 2
+},
+{
+"clave": "7b-1",
+"descripcion": "SISTEMA - Equipament de nova creació d'interès metropolità amb especificació docent esportiu recreatiu",
+"plan": "Pla de millora urbana i especial d'assignació d'usos i d'ordenació volumètrica d'equipaments privats en l'àmbit comprès entre els carrers de Josep Maria Jujol, Vallpar, i Adrià Gual",
+"ambitos": 10
+},
+{
+"clave": "7b-1-3",
+"descripcion": "Equipament docent i esportiu",
+"plan": "PEU per a l'ordenació del Centre Esportiu Municipal Via Favència",
+"ambitos": 1
+},
+{
+"clave": "7b-1/4",
+"descripcion": "SISTEMA - Equipament docent de nova creació de caràcter local ( guarderia)",
+"plan": "PE de Reequipament i Millora del barri de la Prosperitat",
+"ambitos": 1
+},
+{
+"clave": "7b-2",
+"descripcion": "SISTEMA - Equipament comunitari d'àmbit local",
+"plan": "Pla de millora urbana i especial d'assignació d'usos i d'ordenació volumètrica d'equipaments privats en l'àmbit comprès entre els carrers de Josep Maria Jujol, Vallpar, i Adrià Gual",
+"ambitos": 6
+},
+{
+"clave": "7b-2/3",
+"descripcion": "SISTEMA - Equipament socio cultural religiós - esportiu i recreatiu - de nova creació de caràcter local BARRI ROQUETES",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 2
+},
+{
+"clave": "7b-2/4",
+"descripcion": "SISTEMA - Equipament sanitari assistencial - de nova creació de caràcter local (casal i residència d'avis)",
+"plan": "PE de Reequipament i Millora del barri de la Prosperitat",
+"ambitos": 1
+},
+{
+"clave": "7b-3",
+"descripcion": "SISTEMA - Equipament comunitari d'àmbit local",
+"plan": "Pla de millora urbana i especial d'assignació d'usos i d'ordenació volumètrica d'equipaments privats en l'àmbit comprès entre els carrers de Josep Maria Jujol, Vallpar, i Adrià Gual",
+"ambitos": 3
+},
+{
+"clave": "7b-3/18HP3",
+"descripcion": "Zona subjecta a ordenació volumètrica específica - habitatge protegit. Equipament en planta baixa",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "7b-4",
+"descripcion": "SISTEMA - Equipament sanitari assistencial - de nova creació de caràcter local  BARRI PROSPERITAT",
+"plan": "PEU i de millora urbana per a l'ordenació dels sòls dotacionals situats a la Via Favència, núms. 348-362B",
+"ambitos": 3
+},
+{
+"clave": "7b-4-3",
+"descripcion": "Equipament Sanitari Asistencial i Esportiu",
+"plan": "PEU i de millora urbana per a l'ordenació dels sòls dotacionals situats a la Via Favència, núms. 348-362B",
+"ambitos": 2
+},
+{
+"clave": "7b-5/2",
+"descripcion": "SISTEMA - Equipament sanitari assistencial  socio cultural i religiós de nova creació de caràcter local",
+"plan": "PERI i Millora dels accessos del barri de Roquetes",
+"ambitos": 1
+},
+{
+"clave": "7b-6",
+"descripcion": "SISTEMA - Equipament esportiu cultural de nova creació",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "7b-6b",
+"descripcion": "Sistema d'equipaments",
+"plan": "MPGM en l'àmbit del Casc Antic del Poblenou (nucli centre històric)",
+"ambitos": 1
+},
+{
+"clave": "7b-9",
+"descripcion": "Sistema equipament sanitari assistencial de nova creació",
+"plan": "PE de rehabilitació del sector de Sant Genís dels Agudells",
+"ambitos": 1
+},
+{
+"clave": "7b-ES",
+"descripcion": "Sistema d'equipament esportiu",
+"plan": "MPGM en l'àmbit del Barri del Carmel i entorns<br/><br/>VEURE SENTEN050 per a ptge. Capdevila 13 - carrer de Dante Alighieri 51",
+"ambitos": 1
+},
+{
+"clave": "7b-PE",
+"descripcion": "Equipaments comunitaris",
+"plan": "Pla Especial Urbanístic per a la regulació del nou equipament cultural de les cases barates del Bon Pastor, situades a l'illa compresa pels Carrers de Barnola, Tàrrega, Bellmunt i Claramunt, al Barri del Bon Pastor.",
+"ambitos": 3
+},
+{
+"clave": "7b-pv",
+"descripcion": "Equipaments comunitaris i dotacions de nova creació de caràcter local",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "7b/1",
+"descripcion": "SISTEMA - Equipaments comunitaris i dotacions - de nova creació de caràcter local - Especial Vilapiscina - Torre de l'aigua",
+"plan": "PERI de Vilapicina Torre de l'Aigua. Sector delimitat pels carrers Cartellà, Petrarca, Santiago Russinyol i Duero",
+"ambitos": 1
+},
+{
+"clave": "7b/12g",
+"descripcion": "Zona de nucli de la Vila de Gràcia. Equipament en planta baixa",
+"plan": "Modificació del PGM per a la millora urbanística i ambiental dels barris de Gràcia",
+"ambitos": 2
+},
+{
+"clave": "7b/13E*-hs",
+"descripcion": "Equipament i Zona de densificació urbana destinada a Habitatge Social",
+"plan": "MPGM per a l'ordenació de l'àmbit discontinu: A-Illa Londres-Villarroel-París-Comte d'Urgell; B-Illa París-Casanova-Còrsega-Villarroel",
+"ambitos": 1
+},
+{
+"clave": "7b/18HP",
+"descripcion": "Zona subjecta a ordenació volumètrica específica - habitatge protegit. Equipament en planta baixa",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "7b/18HP3",
+"descripcion": "Zona subjecta a ordenació volumètrica específica - habitatge protegit. Equipament en planta baixa",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit discontinu de l'antiga fàbrica Mercedes Benz i l'antic camp de futbol del Molinet",
+"ambitos": 1
+},
+{
+"clave": "7b/18hp",
+"descripcion": "Zona subjecta a ordenació volumètrica específica - habitatge protegit. Equipament en planta baixa",
+"plan": "Modificació del Pla General Metropolità en l'àmbit del sector Prim",
+"ambitos": 1
+},
+{
+"clave": "7b/18hs",
+"descripcion": "Equipaments comunitaris de nova creació sobre rasant i usos admesos en<br/>zona 18hs sota rasant.",
+"plan": "Modificació de PGM per a la creació i regulació d'un equipament situat en el front del carrer de Besiberri en l'illa Q del Turó de la Peira delimitada pels carrers d'Aneto, d'Inca, del Montsant i de Besiberri.",
+"ambitos": 2
+},
+{
+"clave": "7b/2",
+"descripcion": "SISTEMA - Equipaments comunitaris i dotacions - de nova creació de caràcter local - Especial Vilapiscina - Torre de l'aigua",
+"plan": "PERI de Vilapicina Torre de l'Aigua. Sector delimitat pels carrers Cartellà, Petrarca, Santiago Russinyol i Duero",
+"ambitos": 1
+},
+{
+"clave": "7b/5",
+"descripcion": "Equipaments Comunitaris i Dotacions de Nova Creació",
+"plan": "Modificació del Pla General Metropolità per a l'ajust de la qualificació en el tram del carrer Provença corresponent a l'illa del Temple de la Sagrada Familia.",
+"ambitos": 1
+},
+{
+"clave": "7b/6a",
+"descripcion": "Sist. d'equip. comunitaris i dot. de nova creació caràcter local. Parcs i jardins actuals car. local",
+"plan": "Pla especial urbanístic i de millora urbana per a la regulació de l'equipament situat al Passeig de la Vall d'Hebron núms. 138-150",
+"ambitos": 1
+},
+{
+"clave": "7b/6b(p)",
+"descripcion": "Equipaments comunitaris i dotacions i parcs i jardins urbans de nova creació, protegit",
+"plan": "Pla especial integral i de millora urbana per al desenvolupament de l'àmbit Pavelló del Vestit delimitat per l'MPGM en l'àmbit de la Fira de Barcelona i de La Model i ajust de la fitxa de l'element 104/10 del Pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del Districte Sants-Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "7b/6b/5b",
+"descripcion": "Equipaments de nova creació de caràcter local, Parc urbà i Via cívica",
+"plan": "MPGM al barri de Can Peguera",
+"ambitos": 1
+},
+{
+"clave": "7b/7AD",
+"descripcion": "Sistema d'equipaments comunitaris i allotjament dotacional",
+"plan": "Pla especial urbanístic per a la regulació de l'equipament situat al carrer de Veneçuela 30-50",
+"ambitos": 3
+},
+{
+"clave": "7b/7c",
+"descripcion": "Equipaments comunitaris i dotacions de nova creació de caràcter local/metropolità",
+"plan": "Modificació del Pla General Metropolità per a la reordenació dels sectors de la Teixonera i l'entorn de la Llosa de la Vall d'Hebron",
+"ambitos": 1
+},
+{
+"clave": "7b/HD7-j/g",
+"descripcion": "Equipaments de nova creació de caràcter local amb habitatges dotacionals per a gent jove i per a la gent gran",
+"plan": "MPGM en l'àmbit discontinu Batlló-Magòria i les parcel.les situades a Via Laietana 2, Via Laietana 8-10, Pau Claris 158-160, Girona 20, Carrera 12<br/><br/>AMBIT DISCONTINU",
+"ambitos": 2
+},
+{
+"clave": "7b/p",
+"descripcion": "Equipaments comunitaris de nova creació protegits",
+"plan": "MPGM a l'àmbit de Torre Baró",
+"ambitos": 1
+},
+{
+"clave": "7b1",
+"descripcion": "SISTEMA - Equipament comunitaris",
+"plan": "PERI per les zones de remodelació a l'entorn del passeig d'Enric Sanchís",
+"ambitos": 2
+},
+{
+"clave": "7b1(p)",
+"descripcion": "Equipament de nova creació de caràcter local de tipus docent",
+"plan": "Modificació del PGM a les finques nº 13B-17 del Carrer Sant Pere Més Alt, nº 2-8 del Carrer Amadeu Vives i nº 1 del Carrer Ciutat per deixar sense efectes l'MPGM Aprovada Definitivament al mateix Àmbit el 22 de Juliol de 2009",
+"ambitos": 1
+},
+{
+"clave": "7b1-4",
+"descripcion": "SISTEMA - Equipament docent esportiu recreatiu de nova creació",
+"plan": "Pla especial urbanístic per a l'ordenació d'un equipament docent en el carrer de Tantarantana, núms. 13 - 15 - 17",
+"ambitos": 1
+},
+{
+"clave": "7b1/3",
+"descripcion": "SISTEMA - Equipament docent cultural religiós de nova creació",
+"plan": "Pla Especial d'equipament docent a la part baixa del Barri Gòtic.",
+"ambitos": 1
+},
+{
+"clave": "7b2",
+"descripcion": "SISTEMA - Equipament comunitaris",
+"plan": "PERI per les zones de remodelació a l'entorn del passeig d'Enric Sanchís",
+"ambitos": 1
+},
+{
+"clave": "7b2(p)",
+"descripcion": "Equipaments comunitaris i dotacions de nova creació i caràcter local sanitari-assistencial dins del catàleg de protecció de patrimoni",
+"plan": "MPERI del Sector Oriental del centre històric de Barcelona en relació a les finques nº 4 de carrer dels Vigatans i nº 3 del carrer de Civader.",
+"ambitos": 1
+},
+{
+"clave": "7b3",
+"descripcion": "SISTEMA - Equipament Foc Follet docent sanitari assistencial cultural religiós tècnic administratiu i de seguretat",
+"plan": "Pla especial de la Ciutat de la Justicia de Barcelona i l'Hospitalet de Llobregat",
+"ambitos": 4
+},
+{
+"clave": "7b3-4",
+"descripcion": "Equipaments de nova creació de caràcter local",
+"plan": "MPERI puntual del Sector Oriental del Centre històric, a la parcel·la del carrer Comercial 5, per a la seva annexió a l'antic 'Mercat del Born' com a central d'instal·lacions de la Biblioteca pública de l'Estat",
+"ambitos": 1
+},
+{
+"clave": "7c",
+"descripcion": "Equipaments actuals i de nova creació a nivell metropolità",
+"plan": "Modificació del Pla Especial Urbanístic de reordenació i de Millora Urbana del recinte de Mercabarna.",
+"ambitos": 64
+},
+{
+"clave": "7c(p)",
+"descripcion": "Equipaments comunitaris i dotacions, actuals i de nova creació d'àmbit metropolità protegits",
+"plan": "Pla Especial Integral i de Millora Urbana per a la regulació dels equipaments situats al parc del Palau de Pedralbes de Barcelona",
+"ambitos": 10
+},
+{
+"clave": "7c(p) Sentencia",
+"descripcion": "Equipament actual i de nova creació de caràcter metropolità protegit de patrimoni arquitectònic",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7c(t)",
+"descripcion": "Equipaments actuals i de nova creació a nivell metropolità",
+"plan": "PMU per a la instal.lacio, al Campus Sud de Pedralbes, de moduls prefabricats per als laboratoris del Parc Cientific de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "7c/5",
+"descripcion": "Equipament comunitari actual i de nova creació d'àmbit metropolità / Sistema viari",
+"plan": "PEU per a l'ampliació de l'Edifici de Belles Arts de la Universitat de Barcelona, Illa F, Campus Sud Subàmbit Ponent",
+"ambitos": 1
+},
+{
+"clave": "7c/6b",
+"descripcion": "Sistema d'equipaments comunitaris i dotacions metropolitans i Parcs i jardins urbans de nova creació",
+"plan": "Pla especial integral i de millora urbana per al desenvolupament de l'àmbit Pavellons Firals delimitat per l'MPGM en l'àmbit de la Fira de Barcelona i de La Model i ajust de les fitxes dels elements 104/11 i 104/20 del Pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del Districte Sants-Montjuïc",
+"ambitos": 1
+},
+{
+"clave": "7co",
+"descripcion": "Equipaments de Collserola",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit del Parc Natural de la Serra de Collserola (MPGMCo)",
+"ambitos": 8
+},
+{
+"clave": "7dh-5",
+"descripcion": "SISTEMA - Equipament compatible amb l'habitatge",
+"plan": "ED d'ordenació de volums Mercat de Santa Caterina <br/>Veure B010171B",
+"ambitos": 1
+},
+{
+"clave": "7e",
+"descripcion": "SISTEMA - Equipament cultural recreatiu aparcament",
+"plan": "Pla especial d'ordenació de l'Illa Diagonal, definida pels carrers d'Entença, Déu i Mata, Numància i Avinguda Diagonal, formulat per 'Inmobiliaria Diagonal Centro S.A.'",
+"ambitos": 1
+},
+{
+"clave": "7p",
+"descripcion": "Equipament protegit",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 1
+},
+{
+"clave": "7z",
+"descripcion": "SISTEMA - Equipaments del parc zoològic",
+"plan": "PE del sector A1 de la MPGM en el sector del Front Litoral i marge dret del riu Besòs (Fòrum, Zoo Marí)",
+"ambitos": 1
+},
+{
+"clave": "8",
+"descripcion": "Verd privat d'interès tradicional",
+"plan": "MPGM i delimitació de la Unitat d'Actuació al sector del passatge Isabel",
+"ambitos": 2
+},
+{
+"clave": "8(p)",
+"descripcion": "Verd privat expressament protegit",
+"plan": "MPGM per a la protecció del Patrimoni Arquitectònic Històrico- Artístic de la ciutat de Barcelona",
+"ambitos": 10
+},
+{
+"clave": "8(p) Sentencia",
+"descripcion": "Verd privat expressament protegit",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "8-pu",
+"descripcion": "Zona de pati privat",
+"plan": "MPGM puntual a l'illa de la barriada de Plus Ultra - La Vinya",
+"ambitos": 1
+},
+{
+"clave": "8@T",
+"descripcion": "Subzona Espai Lliure Privat",
+"plan": "PMU Cristóbal de Moura, Maresme, Veneçuela i Puigcerdà",
+"ambitos": 1
+},
+{
+"clave": "8a",
+"descripcion": "Verd privat protegit",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 18
+},
+{
+"clave": "8a(p)",
+"descripcion": "Verd privat protegit, amb protecció de patrimoni",
+"plan": "MPGM a l'àrea del nucli antic del barri de Sant Andreu (casc centre històric)",
+"ambitos": 5
+},
+{
+"clave": "8a(p) Sentencia",
+"descripcion": "Verd privat expressament protegit",
+"plan": "MPGM per a la Protecció del Patrimoni Arquitectònic de la ciutat de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "8a*(p)",
+"descripcion": "Zona de verd privat protegit catalogat",
+"plan": "MPGM per a la reordenació de l'entorn de la ronda de Dalt, entre el Parc Cervantes i el Parc del Castell de l'Oreneta",
+"ambitos": 1
+},
+{
+"clave": "8ap",
+"descripcion": "Verd privat protegit PEPPAC districte 3",
+"plan": "MPGM en el sector de La Font de la Guatlla<br/><br/>Veure Sentència 616-2007 del TSJC (SENTEN008)",
+"ambitos": 1
+},
+{
+"clave": "8b",
+"descripcion": "Zona de verd privat d'interès tradicional",
+"plan": "Pla General Metropolità (PGM)",
+"ambitos": 1
+},
+{
+"clave": "8ca",
+"descripcion": "Subzona de verd privat",
+"plan": "MPGM d'àmbit discontinu per a la redefinició de les alineacions del carrer de Ca l'Alegre, i la creació d'un equipament a l'avinguda de Vallcarca i d'una zona verda en el front del carrer Esteve Terrades<br/><br/>Veure SENTEN046",
+"ambitos": 1
+},
+{
+"clave": "8co",
+"descripcion": "Zona de verd privat d¿interès tradicional de Collserola",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit del Parc Natural de la Serra de Collserola (MPGMCo)",
+"ambitos": 1
+},
+{
+"clave": "8d",
+"descripcion": "Zona verda privada",
+"plan": "ED d'ordenació de volums a l'àmbit de les illes delimitades per l'avinguda Diagonal, carrer de Bac de Roda, camí Antic de València, carrer Bilbao",
+"ambitos": 3
+},
+{
+"clave": "8ff",
+"descripcion": "Subzona de verd privat",
+"plan": "MPGM en l'ambit del passeig de la Font d'en Fargas, en el tram situat entre el passeig de Maragall i el carrer del Doctor Coll",
+"ambitos": 2
+},
+{
+"clave": "8p",
+"descripcion": "Zona de verd privat protegit",
+"plan": "MPGM de la Vall d'Hebron i entorn immediat de la vessant de Collserola",
+"ambitos": 1
+},
+{
+"clave": "9",
+"descripcion": "Protecció de sistemes generals",
+"plan": "PE d'alineacions de la variant del carrer de Joan d'Alós entre els carrers de Joan d'Alós i Torrent de les Roses<br/><br/>Veure Sentència 731-2002 del TSJC (SENTEN023)",
+"ambitos": 45
+},
+{
+"clave": "9/18",
+"descripcion": "Sistema de protecció/zona subjecta a ordenació volumètrica específica",
+"plan": "PMU de la Unitat d'Actuació 3 de la MPGM als entorns de la ronda de Dalt, entre el Parc de l'Oreneta i la plaça Alfons Comín",
+"ambitos": 1
+},
+{
+"clave": "9/4",
+"descripcion": "Protecció de Sistemes/Serveis Tècnics",
+"plan": "PMU Porta de la Trinitat per ubicar una nova benzinera i ITV",
+"ambitos": 1
+},
+{
+"clave": "A",
+"descripcion": "Ordenació en illa tradicional lineal",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "A (p)",
+"descripcion": "Edificacions catalogades",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "A-hs",
+"descripcion": "Habitatge social",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "A1",
+"descripcion": "Edificació aïllada unifamiliar",
+"plan": "PE d'ordenació de la finca situada al camí de la Lliça 13BIS-15",
+"ambitos": 9
+},
+{
+"clave": "A1-hs",
+"descripcion": "Ordenació en illa tradicional: Manteniment, rehabilitació o renovació de l'edificació-habitatge social",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 2
+},
+{
+"clave": "A1BIS",
+"descripcion": "Edificació aïllada unifamiliar de conservació de l'estructura edificatòria actual",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 2
+},
+{
+"clave": "A1F",
+"descripcion": "Ordenació en illa tradicional Manteniment, rehabilitació o renovació de l'edificació en la façana marítima",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 1
+},
+{
+"clave": "A1Fhs",
+"descripcion": "Ordenació en illa tradicional. Manteniment, rehabilitació o renovació de l'edificació en la façana marítima",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 1
+},
+{
+"clave": "A1hs",
+"descripcion": "Ordenació illa tradicional Manteniment, rehabilitació o renovació de l'edificació Habitatge social",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 1
+},
+{
+"clave": "A2",
+"descripcion": "Edificació bifamiliar",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 6
+},
+{
+"clave": "A3",
+"descripcion": "Ordenació en illa tradicional Substitució de l'edificació",
+"plan": "PERI de la Barceloneta",
+"ambitos": 2
+},
+{
+"clave": "A3F",
+"descripcion": "Ordenació en illa tradicional: Substitució de l'edificació a la façana marítima",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 1
+},
+{
+"clave": "ATE",
+"descripcion": "Àrea de transferència de l'edificabilitat",
+"plan": "MPE Port Vell de Barcelona, en els àmbits V i VI (Molls de Barceloneta i del Rellotge) per a regular el seu front",
+"ambitos": 1
+},
+{
+"clave": "B",
+"descripcion": "Ordenació en illa lineal singular",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "B (p)",
+"descripcion": "Edificacions catalogades",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "B1",
+"descripcion": "Sistema d'equipaments i dotacions",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 3
+},
+{
+"clave": "B2",
+"descripcion": "Ordenació en illa lineal i Conservació de l'edificació",
+"plan": "PERI de la Barceloneta",
+"ambitos": 1
+},
+{
+"clave": "C",
+"descripcion": "Parc Urbà",
+"plan": "PMU per a l'adequacio de les alineacions del carrer del General Batet i Avinguda d'Albert Bastardas i ordenacio del sistema de serveis tecnics situat a la confluencia entre aquests dos carrers",
+"ambitos": 3
+},
+{
+"clave": "C(p)",
+"descripcion": "Edificacions catalogades",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "C-hs",
+"descripcion": "Habitatge social",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "C.18.B.A",
+"descripcion": "Zona ordenació volumètrica específica de configuració flexible - Subzones I i II",
+"plan": "PE d'ordenació del carrer d'Oristà al barri de Vallbona",
+"ambitos": 2
+},
+{
+"clave": "C/7b",
+"descripcion": "Zona amb habitatge lliure / Equipament",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "C1",
+"descripcion": "Sistema d'espais lliures",
+"plan": "MPERI puntual de Can Caralleu a l'àmbit de la Unitat d'Actuació núm. 2",
+"ambitos": 7
+},
+{
+"clave": "C2",
+"descripcion": "Illa singular església de Sant Miquel: Conservació de l'edificació",
+"plan": "PERI de la Barceloneta",
+"ambitos": 2
+},
+{
+"clave": "Centre Met",
+"descripcion": "Sistema d'equipaments comunitaris Centre Metrorològic de Catalunya",
+"plan": "PERI de ampliación del límite sud-este del Parque del Putxet y emplazamiento de zona de equipamientos en el mismo (Barcelona) formulat per l'Institut Metereològic de Catalunya",
+"ambitos": 1
+},
+{
+"clave": "D",
+"descripcion": "Equipamientos comunitarios y dotaciones locales",
+"plan": "MPPP d'ordenació del sector de Les Planes, entre els carrers de Júpiter i d'Amarant",
+"ambitos": 6
+},
+{
+"clave": "D (p)",
+"descripcion": "Edificacions catalogades",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "D1",
+"descripcion": "Ordenació en illa tancada: Manteniment, rehabilitació o renovació",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 2
+},
+{
+"clave": "D1*",
+"descripcion": "Ordenació en illa tancada: Manteniment, rehabilitació o renovació (ús habitatge)",
+"plan": "PMU d'ordenació de les finques situades al carrer d'Andrea Dòria, núms. 23 i 25-31",
+"ambitos": 2
+},
+{
+"clave": "D1*/7b",
+"descripcion": "Equipament públic (escola bressol) sobre rasant i aparcament sota rasant.",
+"plan": "PMU d'ordenació de les finques situades al carrer d'Andrea Dòria, núms. 23 i 25-31",
+"ambitos": 2
+},
+{
+"clave": "E",
+"descripcion": "Ordenació en illa tipus Eixample Barceloneta",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 2
+},
+{
+"clave": "E (p)",
+"descripcion": "",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "E-hs",
+"descripcion": "Habitatge social",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "E1",
+"descripcion": "Serveis Tècnics",
+"plan": "MPPMU per a l'adequació de les alineacions del carrer del General Batet i l'avinguda d'Albert Bastardas, i l'ordenació del sistema de serveis tècnics situat a la confluència d'aquests dos carrers, en el sector de Serveis Tècnics d'Aigües de Barcelona",
+"ambitos": 2
+},
+{
+"clave": "E1-hs",
+"descripcion": "Ordenació en illa amb passatge: Manteniment, rehabilitació o renovació - habitatge protegit",
+"plan": "MPGM per a la destinació de finques de Ciutat Vella a Habitatge Social",
+"ambitos": 1
+},
+{
+"clave": "EA",
+"descripcion": "Edificación aislada unifamiliar Subzona las Planas",
+"plan": "MPPP d'ordenació del sector de Les Planes, entre els carrers de Júpiter i d'Amarant",
+"ambitos": 4
+},
+{
+"clave": "EC",
+"descripcion": "Edificació contigua unifamiliar",
+"plan": "Programa de actuación urbanística y PP de ordenación del sector del apeadero de Vallvidrera y de las Planas de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "EnTranscripcio",
+"descripcion": "En Transcripció",
+"plan": "Programa de actuación urbanística y PP de ordenación del sector del apeadero de Vallvidrera y de las Planas de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "F",
+"descripcion": "",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 7
+},
+{
+"clave": "F (p)",
+"descripcion": "",
+"plan": "MPERI de la Barceloneta per a la refosa i actualització del planejament vigent i Modificació puntual del pla especial de protecció del patrimoni arquitectònic de la ciutat de Barcelona en l'àmbit del districte de ciutat vella, per a la inclusió del conjunt especial de la Barceloneta.",
+"ambitos": 1
+},
+{
+"clave": "F1",
+"descripcion": "Ordenació en illa oberta: Manteniment de l'edificació",
+"plan": "PERI de la Barceloneta",
+"ambitos": 1
+},
+{
+"clave": "F4",
+"descripcion": "Ordenació en illa oberta: Edificació de nova planta",
+"plan": "PERI de los terrenos de la Maquinista Barceloneta ordenación resultante de incorporar las modificaciones introducidas como consecuencia de las alegaciones presentadas durante el período de información pública",
+"ambitos": 2
+},
+{
+"clave": "G1",
+"descripcion": "Nova ordenació: Manteniment, rehabilitació o renovació",
+"plan": "MPPERI de la Barceloneta, de les qualificacions i regulacions zonals",
+"ambitos": 1
+},
+{
+"clave": "G4",
+"descripcion": "Nova ordenació: Edificació residencial de nova planta",
+"plan": "PERI del sector nord de la Barceloneta",
+"ambitos": 1
+},
+{
+"clave": "G5",
+"descripcion": "Zona oficines",
+"plan": "MPGM en els àmbits del sector II del Raval i de la zona G5 del PERI del sector nord de la Barceloneta",
+"ambitos": 2
+},
+{
+"clave": "HD/7",
+"descripcion": "Habitatge dotacional públic",
+"plan": "MPGM per a la incorporació al sistema d'habitatges dotacionals dels sòls situats als carrers Infanta Isabel 9-11, Còrsega 363, pg de Valldaura 271-289, Industria 344-346, Pare Manyanet 12-40, Lluís Borrassà 23-25, Josep Pla 180, i Puigcerdà 100-102",
+"ambitos": 43
+},
+{
+"clave": "HD/7(p)",
+"descripcion": "Habitatge dotacional",
+"plan": "MPGM a l'àmbit dels terrenys situats a l'antiga fàbrica de Fabra i Coats i la plaça de Can Fabra",
+"ambitos": 2
+},
+{
+"clave": "HD/7-6b",
+"descripcion": "Equipaments d'allotjament dotacional, Equipaments i Parcs i jardins de nova cració de caràcter local",
+"plan": "Modificació del Pla General Metropolità en l'àmbit del sector Prim",
+"ambitos": 1
+},
+{
+"clave": "HD/7-g",
+"descripcion": "Habitatges dotacionals per a la gent gran",
+"plan": "MPGM creació del sistema d'habitatge dotacional i concreció dels sòls als quals s'assigna aquesta qualificació en l'àmbit del terme municipal de Barcelona",
+"ambitos": 19
+},
+{
+"clave": "HD/7-j",
+"descripcion": "Habitatges dotacionals per a joves",
+"plan": "MPGM creació del sistema d'habitatge dotacional i concreció dels sòls als quals s'assigna aquesta qualificació en l'àmbit del terme municipal de Barcelona",
+"ambitos": 30
+},
+{
+"clave": "HD/7-j-g",
+"descripcion": "Habitatges dotacionals per a joves i per a la gent gran",
+"plan": "MPGM creació del sistema d'habitatge dotacional i concreció dels sòls als quals s'assigna aquesta qualificació en l'àmbit del terme municipal de Barcelona",
+"ambitos": 5
+},
+{
+"clave": "HD/7/7a",
+"descripcion": "Habitatge dotacional",
+"plan": "MPGM per a la incorporació al sistema d'habitatges dotacionals dels sòls situats als carrers Infanta Isabel 9-11, Còrsega 363, pg de Valldaura 271-289, Industria 344-346, Pare Manyanet 12-40, Lluís Borrassà 23-25, Josep Pla 180, i Puigcerdà 100-102",
+"ambitos": 2
+},
+{
+"clave": "HD7",
+"descripcion": "",
+"plan": "MPGM del sector Sant Andreu-Sagrera de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "J",
+"descripcion": "Espai lliure interior d'illa de conservació d'arbrat i enjardinament",
+"plan": "PE de protecció del carrer Coroleu",
+"ambitos": 1
+},
+{
+"clave": "JU",
+"descripcion": "Jardines urbanos",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 3
+},
+{
+"clave": "P",
+"descripcion": "Passatge",
+"plan": "PERI del sector del Raval<br/><br/>VEURE MODIFICACIONS ORDENANCES D'EDIFICACIÓ AL BA188A",
+"ambitos": 1
+},
+{
+"clave": "PAS",
+"descripcion": "Pas a zona verda",
+"plan": "Proyecto de rectificación de alineaciones y ordenación de la edificación de un jardín público en las manzanas limitadas por las calles de Madrazo, Tavern, Párroco Ubach y Lanuza",
+"ambitos": 1
+},
+{
+"clave": "PF",
+"descripcion": "Parque forestal",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 2
+},
+{
+"clave": "PF21",
+"descripcion": "Parque forestal espacios libres Zona 21 PGM",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 2
+},
+{
+"clave": "PF27",
+"descripcion": "Parque forestal",
+"plan": "Programa de actuación urbanística y PP de ordenación del sector del apeadero de Vallvidrera y de las Planas de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "PF28",
+"descripcion": "Parque forestal",
+"plan": "Programa de actuación urbanística y PP de ordenación del sector del apeadero de Vallvidrera y de las Planas de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "PRUT",
+"descripcion": "Perímetro en régimen urbanístico transitorio",
+"plan": "Programa de actuación urbanística y PP de ordenación del sector del apeadero de Vallvidrera y de las Planas de Barcelona",
+"ambitos": 1
+},
+{
+"clave": "PS",
+"descripcion": "Protecció sistemes generals",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 2
+},
+{
+"clave": "Poliesportiu",
+"descripcion": "Sistema d'equipaments",
+"plan": "PERI de ampliación del límite sud-este del Parque del Putxet y emplazamiento de zona de equipamientos en el mismo (Barcelona) formulat per l'Institut Metereològic de Catalunya",
+"ambitos": 1
+},
+{
+"clave": "R",
+"descripcion": "Zona de Regeneració urbana",
+"plan": "MPGM per a la reordenació de l'entorn de la ronda de Dalt, entre el Parc Cervantes i el Parc del Castell de l'Oreneta",
+"ambitos": 1
+},
+{
+"clave": "RV",
+"descripcion": "Red viária básica y vias cívicas",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 2
+},
+{
+"clave": "SF",
+"descripcion": "Sistema ferroviario",
+"plan": "MPGM a l'àmbit del tunel de Vallvidrera al sector de Collserola",
+"ambitos": 1
+},
+{
+"clave": "SH",
+"descripcion": "Sistema hidrogràfic de Collserola",
+"plan": "Modificació puntual del Pla general metropolità en l'àmbit del Parc Natural de la Serra de Collserola (MPGMCo)",
+"ambitos": 1
+},
+{
+"clave": "SP",
+"descripcion": "Sòl privat",
+"plan": "MPE de la Paperera del Poblenou en l'àmbit de la UA2 i ampliació de l'àmbit del PE a la finca de Llull 206-216",
+"ambitos": 5
+},
+{
+"clave": "STM",
+"descripcion": "Sostre total màxim",
+"plan": "MPPE d'ordenació de la façana al mar de Barcelona en el sector del passeig de Carles I i de l'avinguda d'Icària (Polígon d'Actuació 2) (Vila Olímpica)",
+"ambitos": 1
+},
+{
+"clave": "VP",
+"descripcion": "Verd públic",
+"plan": "MPPERI del sector Bacardi, Travessera de les Corts, carrer Benavent",
+"ambitos": 50
+},
+{
+"clave": "Vpr",
+"descripcion": "Verd privat",
+"plan": "Plan Especial de Reforma Interior de ordenación volumétrica de la manzana delimitada por la Avenida de José Antonio Primo de Rivera, calle de Farell, carretera de la Bordeta y calle de San Roque.",
+"ambitos": 4
+},
+{
+"clave": "Z",
+"descripcion": "Zona terciària i administrativa",
+"plan": "Pla de millora urbana de la unitat d'actuació 'C' del PERI del c/Tarragona, àmbit delimitat pels carrers Tarragona, Béjar, Sant Nicolau i consell de cent, districte de Sants-Montjuïc.",
+"ambitos": 3
+},
+{
+"clave": "ZL",
+"descripcion": "Zona logística",
+"plan": "PE d'ampliació del Port de Barcelona. Zona d'Activitats Logístiques (ZAL)",
+"ambitos": 1
+},
+{
+"clave": "ZL*",
+"descripcion": "Zona Logística",
+"plan": "PE d'ampliació del Port de Barcelona. Zona d'Activitats Logístiques (ZAL)",
+"ambitos": 1
+},
+{
+"clave": "ZS",
+"descripcion": "Zona de Serveis Generals",
+"plan": "PE d'ampliació del Port de Barcelona. Zona d'Activitats Logístiques (ZAL)",
+"ambitos": 1
+},
+{
+"clave": "ZSG1",
+"descripcion": "Zona de serveis generals 1",
+"plan": "MPE d'ampliació del Port de Barcelona (Zona d'Activitats Logístiques- ZAL) a la Zona de serveis Generals 1 (ZSG1)",
+"ambitos": 1
+},
+{
+"clave": "[1bSA/6/7]",
+"descripcion": "Sistema portuari de Sant Adrià",
+"plan": "MPGM en el sector del Front Litoral i el marge dret del riu Besòs. Fòrum",
+"ambitos": 1
+},
+{
+"clave": "eix-estructurant",
+"descripcion": "Eix estructurant",
+"plan": "Àmbit auxiliar per al MUC",
+"ambitos": 1
+},
+{
+"clave": "espai lliure",
+"descripcion": "Espai lliure",
+"plan": "PE de ordenación volumétrica de la zona de equipamiento del Hospital de la Cruz Roja",
+"ambitos": 1
+},
+{
+"clave": "vial",
+"descripcion": "Xarxa viària",
+"plan": "PEU d'ordenació del subsòl a la finca del carrer Cristófol de Moura entre els carrers d'Alfons el Magnànim i de Perpinyà",
+"ambitos": 7
+},
+{
+"clave": "vpr",
+"descripcion": "Verd privat",
+"plan": "MPGM a les finques de Sant Pere Abanto 3-19 Moianès 26-28 i d'Homer 2-10",
+"ambitos": 13
+}
+]

@@ -91,10 +91,10 @@ def test_depende_del_modulo(mock):
 
 def test_no_por_calificacion(mock):
     mock["cat"] = finca([("BJ", "Comercial", 500), ("01", "Residencial", 100)])
-    mock["piu"] = piu_json(["12g"])
+    mock["piu"] = piu_json(["7a"])
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["veredicto"]["estado"] == "no"
-    assert "12g" in r["veredicto"]["motivos"][0]
+    assert "7a" in r["veredicto"]["motivos"][0]
 
 
 def test_no_por_densidad(mock):
@@ -175,3 +175,38 @@ def test_reintenta_si_el_catastro_corta(mock, monkeypatch):
     assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 4
     analisis.analizar("7410908DF2871A")
     assert calls["n"] == 4  # segunda consulta: desde la caché
+
+
+def test_criterio_calificaciones():
+    from app.calificaciones import evaluar, tabla
+    si = ["13a", "13b", "13E", "12", "12c", "12g", "15", "13a(p)", "18a", "18a(1)", "18e"]
+    revisar = ["(12c)", "13hs", "12n-hs", "18", "18h", "14b", "17", "22@T", "20a", "A1", "13@", "12/7", "15s(p) Sentencia"]
+    no = ["7a", "7b", "6a", "6b", "5b", "22a", "4", "3", "8a", "HD/7-j", "18el", "12ht", "1a"]
+    for k in si:
+        assert evaluar(k)["resultado"] == "si", k
+    for k in revisar:
+        assert evaluar(k)["resultado"] == "revisar", k
+    for k in no:
+        assert evaluar(k)["resultado"] == "no", k
+    t = tabla()
+    assert len(t) == 796 and {r["resultado"] for r in t} == {"si", "revisar", "no"}
+
+
+def test_calificacion_a_revisar(mock):
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    mock["piu"] = piu_json(["18"])
+    r = analisis.analizar("7410908DF2871A")
+    assert r["piu"]["resultado"] == "revisar" and r["veredicto"]["estado"] == "revisar"
+
+
+def test_casco_antiguo_si(mock):
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    mock["piu"] = piu_json(["12c"])
+    r = analisis.analizar("7410908DF2871A")
+    assert r["veredicto"]["estado"] == "si"
+
+
+def test_pagina_calificaciones():
+    c = TestClient(app)
+    assert "Calificaciones urbanísticas" in c.get("/calificaciones").text
+    assert len(c.get("/api/calificaciones").json()) == 796

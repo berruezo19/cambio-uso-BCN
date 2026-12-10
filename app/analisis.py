@@ -4,7 +4,7 @@ Regla de densidad (criterio del estudio):
   superficie construida sobre rasante de toda la finca (suma de los inmuebles del Catastro, planta baja incluida,
   sin sótanos ni semisótanos) / módulo (80, 85 y 100 m²) = número máximo de viviendas.
   Cabe si viviendas actuales + 1 <= máximo.
-Calificación: la parcela tiene que ser 13a o 13b en el PIU.
+Calificación: según calificaciones.py (zonas residenciales del PGM: sí; planes concretos: revisar; sistemas: no).
 """
 from __future__ import annotations
 
@@ -53,25 +53,29 @@ def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None) -> dic
     if piu_res is None:
         estado = "incompleto"
         motivos.append("No se ha podido comprobar la calificación urbanística en el PIU.")
-    elif not piu_res["cumple"]:
-        estado = "no"
-        motivos.append(f"Calificación {', '.join(piu_res['claves']) or 'desconocida'}: no es 13a ni 13b.")
-        if any(c.upper().startswith("13E") for c in piu_res["claves"]):
-            avisos.append("La finca es 13E (Eixample), con régimen propio: revísalo aparte.")
     else:
-        motivos.append(f"Calificación {', '.join(c for c in piu_res['claves'] if c.lower() in piu.CLAVES_VALIDAS)}: correcta.")
+        for c in piu_res["calificaciones"]:
+            icono = {"si": "admite vivienda", "revisar": "a revisar", "no": "no admite vivienda"}[c["resultado"]]
+            motivos.append(f"Calificación {c['clave']} ({icono}): {c['motivo']}")
+        if not piu_res["calificaciones"]:
+            motivos.append("El PIU no da ninguna calificación para la parcela.")
+        if piu_res["resultado"] == "no":
+            estado = "no"
+        elif piu_res["resultado"] == "revisar":
+            estado = "revisar"
         if piu_res["parcial"]:
             avisos.append(f"La parcela tiene varias calificaciones ({', '.join(piu_res['claves'])}). "
                           "Comprueba en el PIU cuál afecta al local.")
 
     if dens is None:
-        if estado == "si":
+        if estado in ("si", "revisar"):
             estado = "incompleto"
         motivos.append("No se ha podido calcular la densidad (faltan los datos del Catastro).")
     else:
         cabe = [m["modulo"] for m in dens["modulos"] if m["cabe"]]
         if not cabe:
-            estado = "no"
+            if estado != "incompleto":
+                estado = "no"
             motivos.append(f"Densidad: con {dens['viviendas_actuales']} viviendas actuales no cabe una más "
                            "con ninguno de los tres módulos.")
         elif len(cabe) < len(MODULOS):
@@ -89,7 +93,8 @@ def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None) -> dic
     if piu_res and piu_res.get("suspensiones"):
         avisos.append(f"Hay {piu_res['suspensiones']} suspensión(es) de licencias que afectan a la parcela: revísalas.")
     titulos = {"si": "Sí se puede hacer el cambio de uso", "no": "No se puede hacer el cambio de uso",
-               "depende": "Depende del módulo aplicable", "incompleto": "Faltan datos para decidir"}
+               "depende": "Depende del módulo aplicable", "incompleto": "Faltan datos para decidir",
+               "revisar": "Hay que revisar el plan urbanístico"}
     return {"estado": estado, "titulo": titulos[estado], "motivos": motivos, "avisos": avisos}
 
 
