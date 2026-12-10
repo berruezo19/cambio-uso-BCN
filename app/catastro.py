@@ -169,6 +169,36 @@ def desglose(client: httpx.Client, inm: dict) -> list[dict]:
     return out
 
 
+def coordenadas(client: httpx.Client, rc14: str) -> dict:
+    """Centro de la parcela en ETRS89 UTM 31N (EPSG:25831) y dirección con el municipio."""
+    data = _get(client, "COVCCoordenadas.svc/json/Consulta_CPMRC", {"SRS": "EPSG:25831", "RefCat": rc14})
+    coords = ((data.get("Consulta_CPMRCResult") or {}).get("coordenadas") or {}).get("coord") or []
+    if isinstance(coords, dict):
+        coords = [coords]
+    if not coords:
+        raise CatastroError("Catastro: no hay coordenadas para esa referencia.")
+    c = coords[0]
+    geo = c.get("geo") or {}
+    ldt = (c.get("ldt") or "").strip()
+    m = re.search(r"\s([A-ZÀ-Ü' .-]+?)\s*\(([A-ZÀ-Ü ]+)\)\s*$", ldt)
+    def coord(v):  # aquí el punto es decimal ("441079.96"), no separador de miles
+        try:
+            return float(str(v).strip())
+        except (TypeError, ValueError):
+            return None
+    return {"x": coord(geo.get("xcen")), "y": coord(geo.get("ycen")), "direccion": ldt,
+            "municipio": m.group(1).strip() if m else ""}
+
+
+def municipio(nombre: str) -> str:
+    n = (nombre or "").upper()
+    if "GRANOLLERS" in n:
+        return "granollers"
+    if "BARCELONA" in n:
+        return "barcelona"
+    return ""
+
+
 def url_sede(rc14: str) -> str:
     return SEDE.format(pc1=rc14[:7], pc2=rc14[7:14])
 

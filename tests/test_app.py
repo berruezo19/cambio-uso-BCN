@@ -222,3 +222,102 @@ def test_aviso_registro_si_ya_es_residencial(mock):
     catastro._cache.clear()
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["aviso_registro"] is False
+
+
+# ---------- Granollers ----------
+
+@pytest.fixture
+def mock_gra(monkeypatch):
+    state = {"cat": None, "muc": [], "muc_cerca": [], "piu_llamado": False}
+
+    def handler(req: httpx.Request):
+        if "catastro" in req.url.host:
+            if "Consulta_CPMRC" in req.url.path:
+                return httpx.Response(200, json={"Consulta_CPMRCResult": {"coordenadas": {"coord": [{
+                    "geo": {"xcen": "441079.96", "ycen": "4606998.12", "srs": "EPSG:25831"},
+                    "ldt": "CL TETUAN 115 GRANOLLERS (BARCELONA)"}]}}})
+            return httpx.Response(200, json=state["cat"]) if state["cat"] else httpx.Response(503)
+        if "diba.cat" in req.url.host:
+            assert req.url.params["geometry"] == "441079.96,4606998.12"
+            feats = state["muc_cerca"] if "distance" in req.url.params else state["muc"]
+            return httpx.Response(200, json={"features": [{"attributes": {"C_QUAL_MUC": c, "D_QUAL_AJT": d, "CODI_INE": "08096"}}
+                                                          for c, d in feats]})
+        state["piu_llamado"] = True
+        return httpx.Response(200, json={"pa": {}, "qu": {"elements": []}})
+
+    real = httpx.Client
+    monkeypatch.setattr(analisis.httpx, "Client", lambda **k: real(transport=httpx.MockTransport(handler), **k))
+    monkeypatch.setattr(catastro.time, "sleep", lambda s: None)
+    catastro._cache.clear()
+    return state
+
+
+def finca_gra(units):
+    d = finca(units)
+    for it in d["consulta_dnprcResult"]["lrcdnp"]["rcdnp"]:
+        it["dt"]["nm"] = "GRANOLLERS"
+    return d
+
+
+def test_granollers_1b_cabe_con_redondeo_del_poum(mock_gra):
+    # 100 + 2 x 110 = 320 m2 -> 320/85 = 3,76 -> 4 viviendas (fracción >= 0,50 sube). 2 actuales + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    mock_gra["muc"] = [("R2", "Zona residencial en illa tancada façana ampla")]
+    r = analisis.analizar("7410908DF2871A0001XY")
+    assert r["municipio"] == "Granollers"
+    assert r["piu"]["claves"] == ["1B"] and r["piu"]["resultado"] == "si"
+    d = r["densidad"]
+    assert [m["modulo"] for m in d["modulos"]] == [85] and d["modulos"][0]["maximo"] == 4 and d["redondeo"] == "medio"
+    assert r["veredicto"]["estado"] == "si"
+    assert any("módulo de 85" in m for m in r["veredicto"]["motivos"])
+
+
+def test_granollers_redondeo_hacia_abajo_y_no_cabe(mock_gra):
+    # 290/85 = 3,41 -> 3 viviendas; ya hay 3 -> no cabe
+    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 50), ("01", "Residencial", 80), ("02", "Residencial", 80), ("03", "Residencial", 80)])
+    mock_gra["muc"] = [("R2", "Zona residencial en illa tancada, façana estreta")]
+    r = analisis.analizar("7410908DF2871A0001XY")
+    assert r["piu"]["claves"] == ["1A"] and r["densidad"]["modulos"][0]["maximo"] == 3
+    assert r["veredicto"]["estado"] == "no"
+
+
+def test_granollers_industrial_no(mock_gra):
+    mock_gra["cat"] = finca_gra([("BJ", "Industrial", 300)])
+    mock_gra["muc"] = [("A1", "Zona industrial")]
+    r = analisis.analizar("7410908DF2871A")
+    assert r["piu"]["resultado"] == "no" and r["veredicto"]["estado"] == "no"
+
+
+def test_granollers_punto_sin_zona_usa_la_mas_cercana(mock_gra):
+    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 100)])
+    mock_gra["muc"] = []
+    mock_gra["muc_cerca"] = [("SX2", "Sistema viari. Altre viari sòl urbà"), ("R3", "Zona residencial plurifamiliar alineada a vial: antic PE-14a")]
+    r = analisis.analizar("7410908DF2871A")
+    assert r["piu"]["aproximada"] and r["piu"]["claves"] == ["1C"]
+    assert any("más cercana" in a for a in r["veredicto"]["avisos"])
+
+
+def test_granollers_sin_catastro_detecta_municipio_por_coordenadas(mock_gra):
+    mock_gra["muc"] = [("R2", "Zona residencial en illa tancada façana ampla")]
+    r = analisis.analizar("1172313DG4017E")
+    assert r["municipio"] == "Granollers" and r["piu"]["claves"] == ["1B"]
+    assert r["veredicto"]["estado"] == "incompleto"
+
+
+def test_otro_municipio_no_soportado(mock):
+    d = finca([("BJ", "Comercial", 100)])
+    d["consulta_dnprcResult"]["lrcdnp"]["rcdnp"][0]["dt"]["nm"] = "SABADELL"
+    mock["cat"] = d
+    mock["piu"] = piu_json([])
+    r = analisis.analizar("7410908DF2871A")
+    assert r["piu"] is None and "Sabadell" in r["piu_error"] and r["veredicto"]["estado"] == "incompleto"
+
+
+def test_criterio_granollers():
+    from app import granollers as g
+    assert g.evaluar("R2", "Zona residencial en illa tancada façana ampla amb habitatge protegit")["resultado"] == "revisar"
+    assert g.evaluar("R6", "Zona residencial unifamiliar aïllada: terra alta subzona A")["resultado"] == "no"
+    assert g.evaluar("ST", "Sistema de serveis tècnics")["resultado"] == "no"
+    assert g.evaluar("M3", "Ordenació específica, antic sector Z-1: hoteler")["resultado"] == "no"
+    rows = TestClient(app).get("/api/calificaciones?municipio=granollers").json()
+    assert len(rows) == 113 and sum(r["resultado"] == "si" for r in rows) == 13

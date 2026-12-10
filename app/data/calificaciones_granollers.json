@@ -1,0 +1,454 @@
+[
+{
+"codigo": "A1",
+"descripcion": "Zona industrial edificació aïllada: clau IV del PGO, antiga UA48"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial en filera: de la clau IV del PGO antic sector F"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial i/o comercial (cond. especials): Antiga UA60"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona de transformació opcional de l'ús industrial"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial edificació aïllada: tipus I dels antics sectors F, G i V1"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial i/o comercial en condicions especials: IA de l'antic sector G3"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial i/o comercial (cond. especials): illa principal PERI Benckiser"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial i/o comercial (cond. especials): Temoinsa, Av. St. Julià"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial: zona d'establiment especial de l'antic sector S"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial en filera: Tipus II dels antics sectors G, sector F i sector V1"
+},
+{
+"codigo": "A1",
+"descripcion": "Zona industrial en filera: zona de règim especial de l'antic PERI Benckiser"
+},
+{
+"codigo": "A2",
+"descripcion": "Ordenació específica, antic sector K: equipament privat"
+},
+{
+"codigo": "A2",
+"descripcion": "Ordenació específica, antic sector Z-1: comercial"
+},
+{
+"codigo": "A2",
+"descripcion": "Ordenació específica, antic sector Z-1: terciari en bloc aïllat amb comercial"
+},
+{
+"codigo": "A2",
+"descripcion": "Zona de serveis del sector Torre Pardalera sobre aparcament. PDU Circuit"
+},
+{
+"codigo": "D1",
+"descripcion": "Ordenació específica del sector X amb PPU aprovat"
+},
+{
+"codigo": "D1",
+"descripcion": "Zones d'ordenació específica del sector X amb PPU aprovat"
+},
+{
+"codigo": "D1",
+"descripcion": "Ordenació específica del sector U amb PPU aprovat"
+},
+{
+"codigo": "D1",
+"descripcion": "Desenvolupament residencial"
+},
+{
+"codigo": "D2",
+"descripcion": "Zona de serveis 2 del sector Can Riba-Can Ninou. PDU Circuit"
+},
+{
+"codigo": "D2",
+"descripcion": "Sistema de protecció de sistema urbanístics generals en SUD"
+},
+{
+"codigo": "D2",
+"descripcion": "Sistema viari no estructural per a vianants i bicicletes en SUrb. PDU Circuit"
+},
+{
+"codigo": "D2",
+"descripcion": "Zona de serveis 1 del sector Can Riba-Can Ninou. PDU Circuit"
+},
+{
+"codigo": "D2",
+"descripcion": "Zona de serveis 3 del sector Can Riba-Can Ninou. PDU Circuit"
+},
+{
+"codigo": "D2",
+"descripcion": "Desenvolupament activitat econòmica. PDU Circuit"
+},
+{
+"codigo": "D5",
+"descripcion": "Urbanitzable no delimitat"
+},
+{
+"codigo": "M1",
+"descripcion": "Zona de transformació"
+},
+{
+"codigo": "M2",
+"descripcion": "Zona de conservació"
+},
+{
+"codigo": "M2",
+"descripcion": "Zona de conservació de polígons residencials"
+},
+{
+"codigo": "M3",
+"descripcion": "Ordenació específica, antic sector Z-1: hoteler"
+},
+{
+"codigo": "N1",
+"descripcion": "Sòl no urbanitzable de l'àmbit de Palou"
+},
+{
+"codigo": "N2",
+"descripcion": "Sistema de protecció de sistema urbanístics generals en SNU, protecció local"
+},
+{
+"codigo": "N2",
+"descripcion": "Sòl no urbanitzable amb protecció del paisatge"
+},
+{
+"codigo": "N2",
+"descripcion": "Zona de tprotecció local"
+},
+{
+"codigo": "N3",
+"descripcion": "Sòl no urbanitzable del sòl connector"
+},
+{
+"codigo": "N3",
+"descripcion": "Zona de protecció reglada"
+},
+{
+"codigo": "R2",
+"descripcion": "Zona residencial en illa tancada façana ampla amb habitatge protegit"
+},
+{
+"codigo": "R2",
+"descripcion": "Zona residencial en illa tancada, façana estreta"
+},
+{
+"codigo": "R2",
+"descripcion": "Zona residencial en illa tancada façana ampla"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antic sector ( Font Verda)"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: procedent de l'antic PE-27"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial en illa tancada. Antic sector PMU 14B aprovat"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antigues UA  6A i UA 6B"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: ED d'ordenació de volums"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antic ED11"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: edifici central antiga UA-30"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: procedent de l'antiga UA-56"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antic PE-15"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antic Pla Parcial Sector C"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antic PE-14a"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial en illa tancada: descripció d'origen: planejament de Canovelle"
+},
+{
+"codigo": "R3",
+"descripcion": "Zona residencial plurifamiliar alineada a vial: antiga UA23-1B"
+},
+{
+"codigo": "R4",
+"descripcion": "Ordenació específica, antic sector Z-1: plurifam. en bloc amb habitatge en PB"
+},
+{
+"codigo": "R4",
+"descripcion": "Ordenació específica, antic sector Z-1: volumetria específica"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: modificació puntual PGO de la UA-45"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: alineació a línia oficial de carrer: antics ED13-"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: Costat llevant del c.Brasil entre C.Riba i J.Carner"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: de nova creació"
+},
+{
+"codigo": "R4",
+"descripcion": "Ordenació específica, antic sector Z-1: plurifam. en bloc aïllat amb comercia"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: blocs existents al c. Girona antic ED-31"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: correspon antiga UA23 (1A)"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: correspon antiga UA-57"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: c. Argentina al costat nord del Ptge. de la Torreta"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: bloc existent al final c/Joan Maragall"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: correspon a l'antiga UA-23-2"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: correspon a l'Hotel Granollers"
+},
+{
+"codigo": "R4",
+"descripcion": "Ordenació específica, antic sector Z-1: plurifam. en bloc amb comercial en PB"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: antic PE 26"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: antic PE-16 clau UA-53"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: antic sector 3 Torres clau UA-53"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: Illa Cingles de Bertí, Veneçuela, Uruguai i Brasi"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: planejaments de Tres Torres i PE 4.1 i 4.2"
+},
+{
+"codigo": "R4",
+"descripcion": "Ordenació específica, antic sector Z-1: plurifam. en bloc amb edificat existen"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona d'edificació en bloc aïllat: blocs residencials en sector dels nous jutja"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: Illa c.Argentina / c.Equador / Ptge.de la Torreta"
+},
+{
+"codigo": "R4",
+"descripcion": "Zona unifamiliar en fileres: Illes entre J.Carner, Veneçuela, C.Bertí, etc."
+},
+{
+"codigo": "R5",
+"descripcion": "Ordenació específica, antic sector Z-1: unifam. en filera, parcel. col·lectiv"
+},
+{
+"codigo": "R5",
+"descripcion": "Ordenació específica, antic sector Z-1: unifam. en filera, parcel. individual"
+},
+{
+"codigo": "R6",
+"descripcion": "Ordenació específica, antic sector K: residencial. Ciutat jardí intensiva"
+},
+{
+"codigo": "R6",
+"descripcion": "Zona residencial unifamiliar aïllada: finca \"ca la Núria\", situada N152a"
+},
+{
+"codigo": "R6",
+"descripcion": "Zona residencial unifamiliar aïllada: carretera de Mataró i c. De la Torreta"
+},
+{
+"codigo": "R6",
+"descripcion": "Zona residencial unifamiliar aïllada: terra alta subzona B"
+},
+{
+"codigo": "R6",
+"descripcion": "Ordenació específica, antic sector Z-1: bifamiliar existent"
+},
+{
+"codigo": "R6",
+"descripcion": "Zona residencial unifamiliar aïllada: línia FFCC Barcelona-Vic-Puigcerdà"
+},
+{
+"codigo": "R6",
+"descripcion": "Zona residencial unifamiliar aïllada: terra alta subzona A"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: cementeri"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: Cultura"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: socio-sanitari"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: transports"
+},
+{
+"codigo": "SE",
+"descripcion": "Terciari i comercial/Equipament"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'Equipaments Esportius. PDU Circuit"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: educatiu"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: esportiu"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: religiós"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: abastament"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: administratiu"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'equipaments: recreatiu"
+},
+{
+"codigo": "SE",
+"descripcion": "Sistema d'Equipaments Palou Sud. PDU Circuit"
+},
+{
+"codigo": "SF",
+"descripcion": "Sistema ferroviari"
+},
+{
+"codigo": "SH",
+"descripcion": "Sistema hidrològic"
+},
+{
+"codigo": "ST",
+"descripcion": "Sistema de serveis tècnics"
+},
+{
+"codigo": "ST",
+"descripcion": "Sistema d'infraestructures de serveis tècnics"
+},
+{
+"codigo": "SV",
+"descripcion": "Sistema d'espais lliures"
+},
+{
+"codigo": "SX1",
+"descripcion": "Sistema viari. Eixos estructurants"
+},
+{
+"codigo": "SX2",
+"descripcion": "Sistema de comunicacions per l¿intercanvi modal"
+},
+{
+"codigo": "SX2",
+"descripcion": "Sistema viari no estructural per a vianants i bicicletes. PDU Circuit"
+},
+{
+"codigo": "SX2",
+"descripcion": "Sistema viari. Altre viari sòl urbà"
+},
+{
+"codigo": "SX2",
+"descripcion": "Sistema de protecció de sistema urbanístics generals en SUC"
+},
+{
+"codigo": "SX3",
+"descripcion": "Sistema de protecció de sistema urbanístics generals en SNU"
+},
+{
+"codigo": "SX3",
+"descripcion": "Sistema viari. Altre viari sòl no urbanitzable"
+},
+{
+"codigo": "SX3",
+"descripcion": "Sistema viari no estructural per a vianants i bicicletes. PDU Circuit"
+}
+]

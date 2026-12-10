@@ -13,13 +13,15 @@ from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 
-from . import catastro, piu
+from . import catastro, granollers, piu
 
 MODULOS = (80, 85, 100)
+# Granollers (POUM, art. 192 y 195): 1 vivienda / 85 m²; la fracción igual o superior a 0,50 se redondea hacia arriba
+MODULOS_GRANOLLERS = (granollers.MODULO,)
 
 
 
-def densidad(inmuebles: list[dict]) -> dict:
+def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str = "abajo") -> dict:
     sobre = [i for i in inmuebles if i["sobre_rasante"] is not False]
     dudosos = [i for i in inmuebles if i["sobre_rasante"] is None]
     sin_m2 = [i for i in sobre if i["m2"] is None]
@@ -27,9 +29,9 @@ def densidad(inmuebles: list[dict]) -> dict:
     viviendas = len({(i["rc"], i["escalera"], i["planta"], i["puerta"]) if i.get("desglose") else (i["rc"],)
                      for i in inmuebles if catastro.es_vivienda(i["uso"])})
     modulos = []
-    for m in MODULOS:
+    for m in modulos_m2:
         exacto = total / m if m else 0
-        maximo = math.floor(exacto + 1e-9)
+        maximo = math.floor(exacto + 0.5) if redondeo == "medio" else math.floor(exacto + 1e-9)
         modulos.append({
             "modulo": m, "exacto": round(exacto, 2), "maximo": maximo,
             "libres": maximo - viviendas, "cabe": viviendas + 1 <= maximo,
@@ -40,6 +42,7 @@ def densidad(inmuebles: list[dict]) -> dict:
         "viviendas_actuales": viviendas,
         "inmuebles": len(inmuebles),
         "modulos": modulos,
+        "redondeo": redondeo,
         "avisos": (
             ([f"{len(dudosos)} inmueble(s) con planta no reconocida se han contado como sobre rasante: "
               + ", ".join(f"{i['planta'] or '¿?'} {i['puerta']}".strip() for i in dudosos[:6])] if dudosos else [])
@@ -48,44 +51,51 @@ def densidad(inmuebles: list[dict]) -> dict:
     }
 
 
-def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None) -> dict:
+def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None, fuente: str = "el PIU") -> dict:
     motivos, avisos = [], []
     estado = "si"
     if piu_res is None:
         estado = "incompleto"
-        motivos.append("No se ha podido comprobar la calificación urbanística en el PIU.")
+        motivos.append(f"No se ha podido comprobar la calificación urbanística en {fuente}.")
     else:
         for c in piu_res["calificaciones"]:
             icono = {"si": "admite vivienda", "revisar": "a revisar", "no": "no admite vivienda"}[c["resultado"]]
             motivos.append(f"Calificación {c['clave']} ({icono}): {c['motivo']}")
         if not piu_res["calificaciones"]:
-            motivos.append("El PIU no da ninguna calificación para la parcela.")
+            motivos.append(f"{fuente[0].upper() + fuente[1:]} no da ninguna calificación para la parcela.")
         if piu_res["resultado"] == "no":
             estado = "no"
         elif piu_res["resultado"] == "revisar":
             estado = "revisar"
         if piu_res["parcial"]:
             avisos.append(f"La parcela tiene varias calificaciones ({', '.join(piu_res['claves'])}). "
-                          "Comprueba en el PIU cuál afecta al local.")
+                          f"Comprueba en {fuente} cuál afecta al local.")
+        if piu_res.get("aproximada"):
+            avisos.append("El centro de la parcela no cae dentro de ninguna zona del mapa urbanístico: la calificación "
+                          "se ha tomado de la zona más cercana. Compruébala en el plano del POUM.")
 
     if dens is None:
         if estado in ("si", "revisar"):
             estado = "incompleto"
         motivos.append("No se ha podido calcular la densidad (faltan los datos del Catastro).")
     else:
-        cabe = [m["modulo"] for m in dens["modulos"] if m["cabe"]]
+        todos = [m["modulo"] for m in dens["modulos"]]
+        cabe = [m for m in todos if any(x["modulo"] == m and x["cabe"] for x in dens["modulos"])]
+        varios = len(todos) > 1
         if not cabe:
             if estado != "incompleto":
                 estado = "no"
             motivos.append(f"Densidad: con {dens['viviendas_actuales']} viviendas actuales no cabe una más "
-                           "con ninguno de los tres módulos.")
-        elif len(cabe) < len(MODULOS):
+                           + ("con ninguno de los módulos." if varios else f"con el módulo de {todos[0]} m²."))
+        elif len(cabe) < len(todos):
             if estado == "si":
                 estado = "depende"
             motivos.append(f"Densidad: cabe una vivienda más con el módulo de {' y '.join(map(str, cabe))} m², "
-                           f"no con {' ni '.join(str(m) for m in MODULOS if m not in cabe)} m².")
+                           f"no con {' ni '.join(str(m) for m in todos if m not in cabe)} m².")
         else:
-            motivos.append("Densidad: cabe una vivienda más con los tres módulos (80, 85 y 100 m²).")
+            motivos.append("Densidad: cabe una vivienda más con " + (
+                f"los módulos de {', '.join(map(str, todos[:-1]))} y {todos[-1]} m²." if varios
+                else f"el módulo de {todos[0]} m²."))
 
     if piu_res and piu_res.get("patrimonio"):
         avisos.append(f"La finca tiene {piu_res['patrimonio']} elemento(s) en el catálogo de patrimonio.")
@@ -115,6 +125,20 @@ def _desglosar(inmuebles: list[dict], headers: dict, timeout: float) -> list[dic
     return out
 
 
+def _muc(rc14: str, headers: dict, timeout: float, coords: dict | None = None) -> tuple[dict | None, str]:
+    """Calificación de una finca de Granollers en el Mapa Urbanístic de Catalunya."""
+    try:
+        with httpx.Client(timeout=timeout, headers=headers, follow_redirects=True) as client:
+            coords = coords or catastro.coordenadas(client, rc14)
+            if coords["x"] is None or coords["y"] is None:
+                return None, "El Catastro no da las coordenadas de la parcela."
+            return granollers.consulta(client, coords["x"], coords["y"], coords["direccion"]), ""
+    except catastro.CatastroError as e:
+        return None, f"No se ha podido situar la parcela en el mapa: {e}"
+    except granollers.MUCError as e:
+        return None, str(e)
+
+
 def analizar(rc: str, timeout: float = 30) -> dict:
     rc = catastro.limpiar_rc(rc)
     if len(rc) not in (14, 18, 20):
@@ -136,14 +160,39 @@ def analizar(rc: str, timeout: float = 30) -> dict:
             except piu.PIUError as e:
                 err_piu = str(e)
 
+    # municipio: el que da el Catastro; si el Catastro falla y el PIU no conoce la finca, por las coordenadas
+    nombre_mun = inmuebles[0]["municipio"] if inmuebles else ""
+    coords = None
+    if not inmuebles and not (piu_res and piu_res["calificaciones"]):
+        try:
+            with httpx.Client(timeout=timeout, headers=headers, follow_redirects=True) as client:
+                coords = catastro.coordenadas(client, rc14)
+            nombre_mun = coords["municipio"]
+        except catastro.CatastroError:
+            pass
+    mun = catastro.municipio(nombre_mun) or ("" if nombre_mun else "barcelona")
+
+    calif, err_calif, fuente = piu_res, err_piu, "el PIU"
+    if mun == "granollers":
+        calif, err_calif = _muc(rc14, headers, timeout, coords)
+        fuente = "el mapa urbanístico (POUM de Granollers)"
+    elif mun != "barcelona":
+        calif, fuente = None, "el planeamiento municipal"
+        err_calif = (f"La finca está en {nombre_mun.title()}. La app solo comprueba la calificación urbanística "
+                     "de Barcelona (PIU) y Granollers (POUM).")
+
     piso = None
     if inmuebles and len(rc) >= 18:
         piso = next((i for i in inmuebles if i["rc"][:18] == rc[:18]), None)
     if inmuebles:
         inmuebles = _desglosar(inmuebles, headers, timeout)
-    dens = densidad(inmuebles) if inmuebles else None
+    if mun == "granollers":
+        dens = densidad(inmuebles, MODULOS_GRANOLLERS, "medio") if inmuebles else None
+    else:
+        dens = densidad(inmuebles) if inmuebles else None
     return {
         "rc": rc, "rc14": rc14,
+        "municipio": {"granollers": "Granollers", "barcelona": "Barcelona"}.get(mun, nombre_mun.title()),
         "piso": piso,
         # el aviso de comprobar el Registro (nota simple) se muestra en la tarjeta del inmueble
         "aviso_registro": bool(piso) and catastro.es_vivienda(piso.get("uso", "")),
@@ -151,7 +200,7 @@ def analizar(rc: str, timeout: float = 30) -> dict:
         "inmuebles": inmuebles or [],
         "catastro_error": err_cat,
         "catastro_url": catastro.url_sede(rc14),
-        "piu": piu_res, "piu_error": err_piu,
+        "piu": calif, "piu_error": err_calif,
         "densidad": dens,
-        "veredicto": veredicto(piu_res, dens, piso),
+        "veredicto": veredicto(calif, dens, piso, fuente),
     }

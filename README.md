@@ -21,3 +21,10 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt pytest
 .venv/bin/uvicorn app.main:app --reload
 .venv/bin/python -m pytest -q
 ```
+
+## Granollers
+
+Si el Catastro sitúa la finca en Granollers, la calificación se toma del Mapa Urbanístic de Catalunya
+(servicio de la Diputació de Barcelona) en el centro de la parcela, y se evalúa con el POUM de Granollers
+(`app/granollers.py`): 1A, 1B y 1C admiten vivienda. La densidad usa un único módulo de 85 m² con el redondeo
+del POUM (fracción ≥ 0,50 hacia arriba). Criterio completo en `/calificaciones?municipio=granollers`.

@@ -30,7 +30,7 @@
 <main class="wrap">
   <div class="hero">
     <h1>Cambio de uso de local a vivienda</h1>
-    <div class="muted small">Barcelona · Consulta el Catastro y el PIU y calcula la densidad de la finca</div>
+    <div class="muted small">Barcelona y Granollers · Consulta el Catastro y la calificación urbanística (PIU o POUM) y calcula la densidad de la finca</div>
   </div>
 
   <div class="panel">
@@ -54,6 +54,7 @@
         <div><label>Planta</label><input id="f_planta" readonly></div>
         <div><label>Puerta</label><input id="f_puerta" readonly></div>
         <div><label>Código postal</label><input id="f_cp" readonly></div>
+        <div><label>Municipio</label><input id="f_mun" readonly></div>
         <div><label>Uso actual</label><input id="f_uso" readonly></div>
         <div><label>Superficie construida</label><input id="f_m2" readonly></div>
         <div><label>Año construcción</label><input id="f_anio" readonly></div>
@@ -81,7 +82,7 @@
       </details>
     </div>
 
-    <p class="foot-note">Datos públicos del Catastro (Sede Electrónica del Catastro) y del Portal d'Informació Urbanística del Ajuntament de Barcelona.
+    <p class="foot-note">Datos públicos del Catastro (Sede Electrónica del Catastro) y, según el municipio, del Portal d'Informació Urbanística del Ajuntament de Barcelona o del Mapa Urbanístic de Catalunya con el POUM de Granollers.
       Superficie: m² construidos de cada inmueble según el Catastro (incluye la parte de zonas comunes).</p>
   </div>
 </main>
@@ -105,6 +106,7 @@ function fill(p, r) {
   $("f_m2").value = src.m2 != null ? fmt(src.m2) + " m²" : "";
   $("f_anio").value = src.anio || "";
   $("f_rc14").value = r.rc14;
+  $("f_mun").value = r.municipio || "";
   const res = !!r.aviso_registro;
   $("aviso_registro").classList.toggle("hidden", !res);
   if (res) $("aviso_registro").innerHTML = "<b>Uso residencial en el Catastro.</b> Comprueba en el Registro de la Propiedad " +
@@ -126,14 +128,17 @@ function render(r) {
     (v.avisos.length ? `<ul class="avisos">${v.avisos.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : "");
 
   const p = r.piu;
-  $("piu").innerHTML = p ? `<h2>Calificación urbanística (PIU)</h2>
+  const gra = r.municipio === "Granollers";
+  const tit = gra ? "Calificación urbanística (POUM de Granollers)" : r.municipio && r.municipio !== "Barcelona" ? "Calificación urbanística" : "Calificación urbanística (PIU)";
+  $("piu").innerHTML = p ? `<h2>${tit}</h2>
       <div class="kpis"><div class="stat"><span class="muted small">Clave</span><span class="v">${esc(p.claves.join(", ") || "—")}</span></div>
         <div class="stat"><span class="muted small">¿Admite vivienda?</span><span style="margin-top:8px"><span class="b ${RES[p.resultado][0]}">${RES[p.resultado][1]}</span></span></div></div>
       ${p.calificaciones.map((c) => `<div class="calif"><b>${esc(c.clave)}</b> <span class="b ${RES[c.resultado][0]}">${RES[c.resultado][1]}</span> · ${esc(c.descripcion)}${c.detalle ? " · " + esc(c.detalle) : ""}
         <div class="muted small">${esc(c.motivo)}</div><div class="muted small">${esc(c.plan)}</div></div>`).join("")}
-      <div class="muted small">Parcela: ${esc(p.direccion)} · ${fmt(p.superficie_parcela, 2)} m² de solar</div>
-      <div style="margin-top:10px" class="row"><a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">Ver la ficha en el PIU</a><a class="btn sm ghost" href="/calificaciones">Criterio de calificaciones</a></div>`
-    : `<h2>Calificación urbanística (PIU)</h2><div class="note warn">Sin datos del PIU.</div>`;
+      <div class="muted small">Parcela: ${esc(p.direccion)}${p.superficie_parcela ? " · " + fmt(p.superficie_parcela, 2) + " m² de solar" : ""}</div>
+      ${p.aproximada ? `<div class="note warn" style="margin-top:8px">Calificación tomada de la zona más cercana al centro de la parcela: compruébala en el plano.</div>` : ""}
+      <div style="margin-top:10px" class="row"><a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">${gra ? "Normas del POUM (PDF)" : "Ver la ficha en el PIU"}</a><a class="btn sm ghost" href="/calificaciones${gra ? "?municipio=granollers" : ""}">Criterio de calificaciones</a></div>`
+    : `<h2>${tit}</h2><div class="note warn">Sin datos de calificación urbanística.</div>`;
 
   const d = r.densidad;
   $("dens").innerHTML = d ? `<h2>Densidad de la finca (Catastro)</h2>
@@ -143,6 +148,7 @@ function render(r) {
       ${d.modulos.map((m) => `<tr><td>${m.modulo} m²</td><td class="num">${fmt(m.exacto, 2)}</td><td class="num">${m.maximo}</td><td class="num">${d.viviendas_actuales + 1}</td>
         <td><span class="b ${m.cabe ? "green" : "red"}">${m.cabe ? "Cabe" : "No cabe"}</span></td></tr>`).join("")}
       </tbody></table></div>
+      ${d.redondeo === "medio" ? `<div class="muted small" style="margin-top:8px">POUM de Granollers: 1 vivienda cada 85 m²; la fracción de 0,50 o más se redondea hacia arriba.</div>` : ""}
       ${d.m2_bajo_rasante ? `<div class="muted small" style="margin-top:8px">No suman ${fmt(d.m2_bajo_rasante)} m² bajo rasante (sótanos y semisótanos).</div>` : ""}
       ${d.avisos.map((a) => `<div class="note warn" style="margin-top:8px">${esc(a)}</div>`).join("")}
       <div style="margin-top:10px"><a class="btn sm" href="${esc(r.catastro_url)}" target="_blank" rel="noopener">Ver la finca en el Catastro</a></div>`
