@@ -134,7 +134,7 @@ function fill(p, r) {
   $("f_m2").value = src.m2 != null ? fmt(src.m2) + " m²" : "";
   $("f_anio").value = src.anio || "";
   $("f_rc14").value = r.rc14;
-  const res = p && /^(residencial|vivienda)/i.test(p.uso || "");
+  const res = !!r.aviso_registro;
   $("aviso_registro").classList.toggle("hidden", !res);
   if (res) $("aviso_registro").innerHTML = "<b>Uso residencial en el Catastro.</b> Comprueba en el Registro de la Propiedad " +
     "(nota simple) que también conste como vivienda. Si allí sigue como local, el cambio de uso habrá que tramitarlo igualmente.";

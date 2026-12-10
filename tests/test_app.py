@@ -216,8 +216,9 @@ def test_aviso_registro_si_ya_es_residencial(mock):
     mock["cat"] = finca([("BJ", "Residencial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
     mock["piu"] = piu_json(["13b"])
     r = analisis.analizar("7410908DF2871A0001XY")
-    assert analisis.AVISO_REGISTRO in r["veredicto"]["avisos"]
+    assert r["aviso_registro"] is True
+    assert not any("Registro" in a for a in r["veredicto"]["avisos"])
     mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110)])
     catastro._cache.clear()
     r = analisis.analizar("7410908DF2871A0001XY")
-    assert analisis.AVISO_REGISTRO not in r["veredicto"]["avisos"]
+    assert r["aviso_registro"] is False
