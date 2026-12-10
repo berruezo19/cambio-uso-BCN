@@ -33,9 +33,15 @@ def excluido(uso: str) -> str:
     return next((nombre for nombre, pat in EXCLUIDOS if re.search(pat, u)), "")
 
 
-def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str = "abajo") -> dict:
+def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str = "abajo",
+             local_rc: str = "") -> dict:
+    """local_rc: el local que se quiere convertir (referencia de 20). Suma aunque sea un comercio; los demás
+    comercios de la finca no."""
     for i in inmuebles:
         i["excluido"] = excluido(i["uso"]) if i["sobre_rasante"] is not False else ""
+        i["es_local"] = bool(local_rc) and i["rc"] == local_rc
+        if i["es_local"] and i["excluido"] == "comercios":
+            i["excluido"] = ""
     sobre = [i for i in inmuebles if i["sobre_rasante"] is not False and not i["excluido"]]
     dudosos = [i for i in inmuebles if i["sobre_rasante"] is None]
     sin_m2 = [i for i in sobre if i["m2"] is None]
@@ -212,10 +218,11 @@ def analizar(rc: str, timeout: float = 30) -> dict:
         piso = next((i for i in inmuebles if i["rc"][:18] == rc[:18]), None)
     if inmuebles:
         inmuebles = _detallar(inmuebles, headers, timeout)
+    local_rc = piso["rc"] if piso else ""
     if cfg:
-        dens = densidad(inmuebles, (cfg.modulo,), "medio") if inmuebles else None
+        dens = densidad(inmuebles, (cfg.modulo,), "medio", local_rc) if inmuebles else None
     else:
-        dens = densidad(inmuebles) if inmuebles else None
+        dens = densidad(inmuebles, local_rc=local_rc) if inmuebles else None
     return {
         "rc": rc, "rc14": rc14,
         "municipio_slug": cfg.slug if cfg else mun,

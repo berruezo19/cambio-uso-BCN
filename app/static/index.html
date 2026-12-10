@@ -83,7 +83,7 @@
     </div>
 
     <p class="foot-note">Datos públicos del Catastro (Sede Electrónica del Catastro) y, según el municipio, del Portal d'Informació Urbanística del Ajuntament de Barcelona o del Mapa Urbanístic de Catalunya con el POUM de Granollers o el PGO de les Franqueses del Vallès.
-      Densidad: m² construidos sobre rasante según el detalle del Catastro, sin zonas comunes, terrazas ni comercios.</p>
+      Densidad: m² construidos sobre rasante según el detalle del Catastro, sin zonas comunes, terrazas ni comercios (salvo el local consultado).</p>
   </div>
 </main>
 <footer class="site-foot"><span>© <span id="year"></span> Propia Real Estate</span><span>·</span><a href="https://propiarealestate.es" target="_blank" rel="noopener">propiarealestate.es</a><span>·</span><span>Herramienta interna. Resultado orientativo: no sustituye la consulta urbanística ni el informe técnico.</span></footer>
@@ -161,7 +161,7 @@ function render(r) {
   $("tbody").innerHTML = r.inmuebles.map((i) => `<tr class="${i.rc === selRc ? "sel" : ""} ${i.sobre_rasante === false ? "bajo" : ""}">
       <td>${esc(i.escalera)}</td><td>${esc(i.planta)}</td><td>${esc(i.puerta)}</td><td>${esc(i.uso)}</td><td class="num">${fmt(i.m2)}</td>
       <td>${i.sobre_rasante === false ? "No" : i.sobre_rasante ? "Sí" : '<span class="b amber">¿?</span>'}</td>
-      <td>${i.sobre_rasante === false ? "—" : i.excluido ? `<span class="muted">No (${esc(i.excluido)})</span>` : "Suma"}</td>
+      <td>${i.sobre_rasante === false ? "—" : i.excluido ? `<span class="muted">No (${esc(i.excluido)})</span>` : i.es_local ? "<b>Suma (tu local)</b>" : "Suma"}</td>
       <td class="rc">${esc(i.rc)}</td></tr>`).join("");
 }
 

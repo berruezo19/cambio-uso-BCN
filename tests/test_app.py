@@ -68,15 +68,15 @@ def test_fixture_real_del_catastro():
 
 
 def test_cabe_con_los_tres(mock):
-    # 3 x 135 = 405 m2; el local comercial y el sótano no cuentan. 3 viviendas -> 405/100 = 4 -> cabe
+    # local consultado 100 + 3 x 135 = 505 m2; el sótano no cuenta. 3 viviendas -> 505/100 = 5 -> cabe
     mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 135), ("02", "Residencial", 135),
                          ("03", "Residencial", 135), ("-1", "Almacen-Estacionamiento", 200)])
     mock["piu"] = piu_json(["13b"])
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["piso"]["uso"] == "Comercial" and r["piso"]["planta"] == "BJ"
     d = r["densidad"]
-    assert d["m2_sobre_rasante"] == 405 and d["viviendas_actuales"] == 3 and d["m2_excluidos"]["comercios"] == 100
-    assert [m["maximo"] for m in d["modulos"]] == [5, 4, 4]
+    assert d["m2_sobre_rasante"] == 505 and d["viviendas_actuales"] == 3 and d["m2_excluidos"]["comercios"] == 0
+    assert [m["maximo"] for m in d["modulos"]] == [6, 5, 5]
     assert r["veredicto"]["estado"] == "si"
 
 
@@ -263,8 +263,8 @@ def finca_gra(units):
 
 
 def test_granollers_1b_cabe_con_redondeo_del_poum(mock_gra):
-    # 2 x 150 = 300 m2 (sin el local) -> 300/85 = 3,53 -> 4 viviendas (fracción >= 0,50 sube). 2 + 1 = 3 -> cabe
-    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 100), ("01", "Residencial", 150), ("02", "Residencial", 150)])
+    # local 60 + 2 x 150 = 360 m2 -> 360/85 = 4,24 -> 4 viviendas. 2 actuales + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 60), ("01", "Residencial", 150), ("02", "Residencial", 150)])
     mock_gra["muc"] = [("R2", "Zona residencial en illa tancada façana ampla")]
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["municipio"] == "Granollers"
@@ -336,8 +336,8 @@ def finca_fra(units):
 
 
 def test_franqueses_zona_i_modulo_80(mock_gra):
-    # 2 x 140 = 280 m2 (sin el local) -> 280/80 = 3,5 -> 4 viviendas (entero más próximo). 2 + 1 = 3 -> cabe
-    mock_gra["cat"] = finca_fra([("BJ", "Comercial", 100), ("01", "Residencial", 140), ("02", "Residencial", 140)])
+    # local 40 + 2 x 120 = 280 m2 -> 280/80 = 3,5 -> 4 viviendas (entero más próximo). 2 + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_fra([("BJ", "Comercial", 40), ("01", "Residencial", 120), ("02", "Residencial", 120)])
     mock_gra["muc"] = [("R2", "Zona residencial en illa tancada")]
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["municipio"] == "Les Franqueses del Vallès" and r["municipio_slug"] == "franqueses"
@@ -387,9 +387,22 @@ def test_excluye_zonas_comunes_terrazas_y_comercios(mock, monkeypatch):
         return httpx.Response(200, json={"qu": d["qu"]} if "/ElementsPa/" in req.url.path else {"pa": d["pa"]})
 
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
-    r = analisis.analizar("7410908DF2871A0001XY")
-    d = r["densidad"]
+    # con la referencia de la finca (14): ningún comercio suma
+    d = analisis.analizar("7410908DF2871A")["densidad"]
     assert d["m2_sobre_rasante"] == 200
     assert d["m2_excluidos"] == {"zonas comunes": 81, "terrazas": 12, "comercios": 193}
+    # con la del local (20): suma el local (193), no sus zonas comunes
+    r = analisis.analizar("7410908DF2871A0001XY")
+    d = r["densidad"]
+    assert d["m2_sobre_rasante"] == 393
+    assert d["m2_excluidos"] == {"zonas comunes": 81, "terrazas": 12, "comercios": 0}
     assert d["viviendas_actuales"] == 2 and d["avisos"] == []
     assert r["piso"]["uso"] == "Comercial" and r["piso"]["m2"] == 226
+
+
+def test_solo_suma_el_local_consultado(mock):
+    # dos locales comerciales; se consulta el primero: suma 100, el otro (80) no
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("BJ", "Comercial", 80), ("01", "Residencial", 150)])
+    mock["piu"] = piu_json(["13b"])
+    d = analisis.analizar("7410908DF2871A0001XY")["densidad"]
+    assert d["m2_sobre_rasante"] == 250 and d["m2_excluidos"]["comercios"] == 80
