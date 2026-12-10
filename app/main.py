@@ -5,12 +5,14 @@ from pathlib import Path
 from fastapi import FastAPI, Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .analisis import analizar
 from .calificaciones import tabla
 
 STATIC = Path(__file__).parent / "static"
-app = FastAPI(title="Cambio de uso BCN", docs_url=None, redoc_url=None)
+app = FastAPI(title="Propia · Cambio de uso", docs_url=None, redoc_url=None)
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 @app.get("/")
