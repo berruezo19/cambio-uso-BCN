@@ -29,18 +29,32 @@ def limpiar_rc(rc: str) -> str:
     return re.sub(r"[^0-9A-Za-z]", "", rc or "").upper()
 
 
-def _get(client: httpx.Client, path: str, params: dict, tries: int = 4) -> dict:
+_cache: dict[tuple, tuple[float, dict]] = {}
+CACHE_SEG = 12 * 3600
+
+
+def _get(client: httpx.Client, path: str, params: dict, tries: int = 6) -> dict:
+    """GET al Catastro con reintentos. El servicio corta conexiones a menudo (ReadError, RemoteProtocolError):
+    cada intento abre una conexión nueva (Connection: close) y las respuestas buenas se guardan 12 h."""
+    key = (path, tuple(sorted(params.items())))
+    hit = _cache.get(key)
+    if hit and time.time() - hit[0] < CACHE_SEG:
+        return hit[1]
     last = ""
     for i in range(tries):
         try:
-            r = client.get(f"{BASE}/{path}", params=params)
+            r = client.get(f"{BASE}/{path}", params=params, headers={"Connection": "close"})
             if r.status_code == 200:
-                return r.json()
+                data = r.json()
+                _cache[key] = (time.time(), data)
+                if len(_cache) > 2000:
+                    _cache.pop(next(iter(_cache)))
+                return data
             last = f"HTTP {r.status_code}"
         except (httpx.HTTPError, ValueError) as e:
             last = type(e).__name__
         if i < tries - 1:
-            time.sleep(1.5 * (i + 1))
+            time.sleep(min(1 + i, 4))
     raise CatastroError(f"El Catastro no respondió ({last}). Prueba de nuevo en unos minutos.")
 
 

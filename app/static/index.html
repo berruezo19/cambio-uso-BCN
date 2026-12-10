@@ -53,6 +53,7 @@
   .kpis div span { display: block; font-size: 12px; color: var(--muted); }
   a { color: var(--accent); }
   .hidden { display: none; }
+  button.retry { padding: 4px 12px; font-size: 13px; margin: 0 8px; background: var(--no); }
   .foot { color: var(--muted); font-size: 12px; margin-top: 24px; }
   details summary { cursor: pointer; font-weight: 600; }
 </style>
@@ -135,7 +136,7 @@ function fill(p, r) {
 function render(r) {
   $("out").classList.remove("hidden");
   const errs = [];
-  if (r.catastro_error) errs.push(`${esc(r.catastro_error)} <a href="${esc(r.catastro_url)}" target="_blank" rel="noopener">Abrir en la Sede del Catastro</a>`);
+  if (r.catastro_error) errs.push(`${esc(r.catastro_error)} <button type="button" class="retry" onclick="document.getElementById('f').requestSubmit()">Reintentar</button> <a href="${esc(r.catastro_url)}" target="_blank" rel="noopener">Abrir en la Sede del Catastro</a>`);
   if (r.piu_error) errs.push(esc(r.piu_error));
   if (r.piso_no_encontrado) errs.push("No se encuentra ese inmueble concreto en la finca: se muestran los datos del edificio.");
   $("errors").innerHTML = errs.map((e) => `<div class="err">${e}</div>`).join("");

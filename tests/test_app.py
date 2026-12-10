@@ -49,6 +49,7 @@ def mock(monkeypatch):
     real = httpx.Client
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: real(transport=httpx.MockTransport(handler), **k))
     monkeypatch.setattr(catastro.time, "sleep", lambda s: None)
+    catastro._cache.clear()
     return state
 
 
@@ -152,3 +153,25 @@ _Real = httpx.Client
 
 def _C(handler, **k):
     return _Real(transport=httpx.MockTransport(handler), **k)
+
+
+def test_reintenta_si_el_catastro_corta(mock, monkeypatch):
+    mock["piu"] = piu_json(["13b"])
+    data = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110)])
+    calls = {"n": 0}
+
+    def handler(req):
+        if "catastro" in req.url.host:
+            calls["n"] += 1
+            assert req.headers.get("connection") == "close"
+            if calls["n"] < 4:
+                raise httpx.ReadError("cortado")
+            return httpx.Response(200, json=data)
+        d = mock["piu"]
+        return httpx.Response(200, json={"qu": d["qu"]} if "/ElementsPa/" in req.url.path else {"pa": d["pa"]})
+
+    monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
+    r = analisis.analizar("7410908DF2871A")
+    assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 4
+    analisis.analizar("7410908DF2871A")
+    assert calls["n"] == 4  # segunda consulta: desde la caché
