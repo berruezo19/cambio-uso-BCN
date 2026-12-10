@@ -16,6 +16,9 @@ import httpx
 from . import catastro, piu
 
 MODULOS = (80, 85, 100)
+AVISO_REGISTRO = ("En el Catastro este inmueble ya figura con uso residencial. Comprueba en el Registro de la "
+                  "Propiedad (nota simple) que también conste como vivienda: si allí sigue como local, el cambio de "
+                  "uso habrá que tramitarlo igualmente.")
 
 
 def densidad(inmuebles: list[dict]) -> dict:
@@ -87,7 +90,7 @@ def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None) -> dic
             motivos.append("Densidad: cabe una vivienda más con los tres módulos (80, 85 y 100 m²).")
 
     if piso and catastro.es_vivienda(piso.get("uso", "")):
-        avisos.append("Ese inmueble ya figura en el Catastro con uso residencial.")
+        avisos.append(AVISO_REGISTRO)
     if piu_res and piu_res.get("patrimonio"):
         avisos.append(f"La finca tiene {piu_res['patrimonio']} elemento(s) en el catálogo de patrimonio.")
     if piu_res and piu_res.get("suspensiones"):
