@@ -12,7 +12,7 @@ import httpx
 
 BASE = "https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero"
 UA = "Mozilla/5.0 (compatible; CambioUsoBCN/1.0; consulta de datos catastrales publicos)"
-SEDE = "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?rc1={pc1}&rc2={pc2}"
+SEDE = "https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?{mun}rc1={pc1}&rc2={pc2}"
 
 TIPOS_VIA = {
     "CL": "Calle", "AV": "Avenida", "PZ": "Plaza", "PS": "Paseo", "PJ": "Pasaje", "RB": "Rambla",
@@ -117,6 +117,9 @@ def _inmueble(item: dict) -> dict:
         "puerta": str(li.get("pu") or "").strip(),
         "cp": str(lourb.get("dp") or "").strip(),
         "municipio": (dt.get("nm") or "").strip(),
+        # códigos del Catastro (delegación y municipio) para el enlace a la Sede
+        "cod_del": str((dt.get("loine") or {}).get("cp") or "").strip(),
+        "cod_mun": str(dt.get("cmc") or "").strip(),
         "uso": (debi.get("luso") or "").strip(),
         "m2": _num(debi.get("sfc")),
         "anio": int(debi["ant"]) if str(debi.get("ant", "")).strip().isdigit() else None,
@@ -204,8 +207,9 @@ def municipio(nombre: str) -> str:
     return ""
 
 
-def url_sede(rc14: str) -> str:
-    return SEDE.format(pc1=rc14[:7], pc2=rc14[7:14])
+def url_sede(rc14: str, cod_del: str = "", cod_mun: str = "") -> str:
+    mun = f"del={int(cod_del)}&muni={int(cod_mun)}&" if cod_del.isdigit() and cod_mun.isdigit() else ""
+    return SEDE.format(mun=mun, pc1=rc14[:7], pc2=rc14[7:14])
 
 
 def es_vivienda(uso: str) -> bool:

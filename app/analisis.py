@@ -226,7 +226,7 @@ def analizar(rc: str, timeout: float = 30) -> dict:
         "piso_no_encontrado": bool(inmuebles) and len(rc) >= 18 and piso is None,
         "inmuebles": inmuebles or [],
         "catastro_error": err_cat,
-        "catastro_url": catastro.url_sede(rc14),
+        "catastro_url": catastro.url_sede(rc14, *((inmuebles[0]["cod_del"], inmuebles[0]["cod_mun"]) if inmuebles else ())),
         "piu": calif, "piu_error": err_calif,
         "densidad": dens,
         "veredicto": veredicto(calif, dens, piso, fuente),
