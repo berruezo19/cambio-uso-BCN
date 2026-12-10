@@ -144,27 +144,30 @@ def inmuebles_finca(client: httpx.Client, rc14: str) -> list[dict]:
 
 
 def desglose(client: httpx.Client, inm: dict) -> list[dict]:
-    """Edificio sin división horizontal (un solo inmueble, planta «OD»): el detalle del inmueble trae cada
-    construcción (vivienda, comercio, elementos comunes...) con su planta, puerta y superficie."""
+    """Detalle de un inmueble: cada construcción (vivienda, comercio, elementos comunes, terraza...) con su planta,
+    puerta y superficie. Sirve para separar zonas comunes y terrazas, y para los edificios sin división horizontal
+    (un solo inmueble con planta «OD»), donde cada construcción es una vivienda o local distinto."""
     data = _get(client, "COVCCallejero.svc/json/Consulta_DNPRC", {"RefCat": inm["rc"]})
     lcons = ((data.get("consulta_dnprcResult") or {}).get("bico") or {}).get("lcons") or []
     if isinstance(lcons, dict):
         lcons = [lcons]
+    sin_division = inm["sobre_rasante"] is None
     out = []
     for c in lcons:
         li = ((c.get("dt") or {}).get("lourb") or {}).get("loint") or {}
-        pt = str(li.get("pt") or "").strip()
         lcd = (c.get("lcd") or "").strip()
         comunes = "COMUN" in lcd.upper()
+        pt = str(li.get("pt") or "").strip() or ("" if comunes else inm["planta"])
         out.append({
             **inm,
-            "escalera": str(li.get("es") or "").strip(),
-            "planta": pt, "puerta": str(li.get("pu") or "").strip(),
+            "escalera": str(li.get("es") or "").strip() or inm["escalera"],
+            "planta": pt, "puerta": str(li.get("pu") or "").strip() or ("" if comunes else inm["puerta"]),
             "uso": lcd.capitalize(),
             "m2": _num((c.get("dfcons") or {}).get("stl")),
             # los elementos comunes no indican planta: se cuentan sobre rasante, como en la ficha del inmueble
             "sobre_rasante": True if comunes and not pt else sobre_rasante(pt),
-            "desglose": True,
+            "desglose": sin_division,   # cada vivienda del desglose cuenta como una vivienda
+            "detalle": True,
         })
     return out
 

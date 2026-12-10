@@ -75,7 +75,7 @@
         <summary style="cursor:pointer"><h2 id="lista_t" style="display:inline">Inmuebles de la finca</h2></summary>
         <div class="tbl-wrap" style="margin-top:10px">
           <table>
-            <thead><tr><th>Esc.</th><th>Planta</th><th>Puerta</th><th>Uso</th><th class="num">m²</th><th>Sobre rasante</th><th>Ref. catastral</th></tr></thead>
+            <thead><tr><th>Esc.</th><th>Planta</th><th>Puerta</th><th>Uso</th><th class="num">m²</th><th>Sobre rasante</th><th>Densidad</th><th>Ref. catastral</th></tr></thead>
             <tbody id="tbody"></tbody>
           </table>
         </div>
@@ -83,7 +83,7 @@
     </div>
 
     <p class="foot-note">Datos públicos del Catastro (Sede Electrónica del Catastro) y, según el municipio, del Portal d'Informació Urbanística del Ajuntament de Barcelona o del Mapa Urbanístic de Catalunya con el POUM de Granollers o el PGO de les Franqueses del Vallès.
-      Superficie: m² construidos de cada inmueble según el Catastro (incluye la parte de zonas comunes).</p>
+      Densidad: m² construidos sobre rasante según el detalle del Catastro, sin zonas comunes, terrazas ni comercios.</p>
   </div>
 </main>
 <footer class="site-foot"><span>© <span id="year"></span> Propia Real Estate</span><span>·</span><a href="https://propiarealestate.es" target="_blank" rel="noopener">propiarealestate.es</a><span>·</span><span>Herramienta interna. Resultado orientativo: no sustituye la consulta urbanística ni el informe técnico.</span></footer>
@@ -142,13 +142,14 @@ function render(r) {
 
   const d = r.densidad;
   $("dens").innerHTML = d ? `<h2>Densidad de la finca (Catastro)</h2>
-      <div class="kpis"><div class="stat"><span class="muted small">m² sobre rasante</span><span class="v">${fmt(d.m2_sobre_rasante)}</span></div>
+      <div class="kpis"><div class="stat"><span class="muted small">m² que suman</span><span class="v">${fmt(d.m2_sobre_rasante)}</span></div>
         <div class="stat"><span class="muted small">Viviendas actuales</span><span class="v">${d.viviendas_actuales}</span></div></div>
       <div class="tbl-wrap"><table><thead><tr><th>Módulo</th><th class="num">m² / módulo</th><th class="num">Máx. viviendas</th><th class="num">Actuales + 1</th><th>Resultado</th></tr></thead><tbody>
       ${d.modulos.map((m) => `<tr><td>${m.modulo} m²</td><td class="num">${fmt(m.exacto, 2)}</td><td class="num">${m.maximo}</td><td class="num">${d.viviendas_actuales + 1}</td>
         <td><span class="b ${m.cabe ? "green" : "red"}">${m.cabe ? "Cabe" : "No cabe"}</span></td></tr>`).join("")}
       </tbody></table></div>
       ${d.redondeo === "medio" ? `<div class="muted small" style="margin-top:8px">${esc(p && p.plan_nombre || "Planeamiento municipal")}: 1 vivienda cada ${d.modulos[0].modulo} m²; la fracción de 0,50 o más se redondea hacia arriba.</div>` : ""}
+      ${Object.values(d.m2_excluidos || {}).some((v) => v) ? `<div class="muted small" style="margin-top:8px">No suman: ${Object.entries(d.m2_excluidos).filter(([, v]) => v).map(([k, v]) => `${fmt(v)} m² de ${esc(k)}`).join(", ")}.</div>` : ""}
       ${d.m2_bajo_rasante ? `<div class="muted small" style="margin-top:8px">No suman ${fmt(d.m2_bajo_rasante)} m² bajo rasante (sótanos y semisótanos).</div>` : ""}
       ${d.avisos.map((a) => `<div class="note warn" style="margin-top:8px">${esc(a)}</div>`).join("")}
       <div style="margin-top:10px"><a class="btn sm" href="${esc(r.catastro_url)}" target="_blank" rel="noopener">Ver la finca en el Catastro</a></div>`
@@ -160,6 +161,7 @@ function render(r) {
   $("tbody").innerHTML = r.inmuebles.map((i) => `<tr class="${i.rc === selRc ? "sel" : ""} ${i.sobre_rasante === false ? "bajo" : ""}">
       <td>${esc(i.escalera)}</td><td>${esc(i.planta)}</td><td>${esc(i.puerta)}</td><td>${esc(i.uso)}</td><td class="num">${fmt(i.m2)}</td>
       <td>${i.sobre_rasante === false ? "No" : i.sobre_rasante ? "Sí" : '<span class="b amber">¿?</span>'}</td>
+      <td>${i.sobre_rasante === false ? "—" : i.excluido ? `<span class="muted">No (${esc(i.excluido)})</span>` : "Suma"}</td>
       <td class="rc">${esc(i.rc)}</td></tr>`).join("");
 }
 

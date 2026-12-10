@@ -1,14 +1,16 @@
 """Une Catastro y PIU y decide si cabe el cambio de uso de local a vivienda.
 
 Regla de densidad (criterio del estudio):
-  superficie construida sobre rasante de toda la finca (suma de los inmuebles del Catastro, planta baja incluida,
-  sin sótanos ni semisótanos) / módulo (80, 85 y 100 m²) = número máximo de viviendas.
+  superficie construida sobre rasante de toda la finca (detalle de cada inmueble en el Catastro, planta baja incluida,
+  sin sótanos ni semisótanos, y sin zonas comunes, terrazas ni comercios) / módulo (80, 85 y 100 m²; en Granollers
+  y Les Franqueses, el de su planeamiento) = número máximo de viviendas.
   Cabe si viviendas actuales + 1 <= máximo.
 Calificación: según calificaciones.py (zonas residenciales del PGM: sí; planes concretos: revisar; sistemas: no).
 """
 from __future__ import annotations
 
 import math
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx
@@ -22,11 +24,24 @@ MUNICIPIOS_MUC = {m.slug: m for m in (granollers.MUNICIPIO, franqueses.MUNICIPIO
 
 
 
+# No suman para la densidad aunque estén sobre rasante: zonas comunes, terrazas (y porches) y comercios
+EXCLUIDOS = (("zonas comunes", r"COMUN"), ("terrazas", r"TERRAZA|PORCHE"), ("comercios", r"^COMERCI"))
+
+
+def excluido(uso: str) -> str:
+    u = (uso or "").strip().upper()
+    return next((nombre for nombre, pat in EXCLUIDOS if re.search(pat, u)), "")
+
+
 def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str = "abajo") -> dict:
-    sobre = [i for i in inmuebles if i["sobre_rasante"] is not False]
+    for i in inmuebles:
+        i["excluido"] = excluido(i["uso"]) if i["sobre_rasante"] is not False else ""
+    sobre = [i for i in inmuebles if i["sobre_rasante"] is not False and not i["excluido"]]
     dudosos = [i for i in inmuebles if i["sobre_rasante"] is None]
     sin_m2 = [i for i in sobre if i["m2"] is None]
     total = sum(i["m2"] or 0 for i in sobre)
+    excl = {n: round(sum(i["m2"] or 0 for i in inmuebles if i["excluido"] == n), 2) for n, _ in EXCLUIDOS}
+    sin_detalle = {i["rc"] for i in inmuebles if not i.get("detalle") and not i["excluido"]}
     viviendas = len({(i["rc"], i["escalera"], i["planta"], i["puerta"]) if i.get("desglose") else (i["rc"],)
                      for i in inmuebles if catastro.es_vivienda(i["uso"])})
     modulos = []
@@ -39,6 +54,7 @@ def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str =
         })
     return {
         "m2_sobre_rasante": round(total, 2),
+        "m2_excluidos": excl,
         "m2_bajo_rasante": round(sum(i["m2"] or 0 for i in inmuebles if i["sobre_rasante"] is False), 2),
         "viviendas_actuales": viviendas,
         "inmuebles": len(inmuebles),
@@ -48,6 +64,8 @@ def densidad(inmuebles: list[dict], modulos_m2: tuple = MODULOS, redondeo: str =
             ([f"{len(dudosos)} inmueble(s) con planta no reconocida se han contado como sobre rasante: "
               + ", ".join(f"{i['planta'] or '¿?'} {i['puerta']}".strip() for i in dudosos[:6])] if dudosos else [])
             + ([f"{len(sin_m2)} inmueble(s) sin superficie en el Catastro (no suman)."] if sin_m2 else [])
+            + ([f"{len(sin_detalle)} inmueble(s) sin detalle en el Catastro: sus m² incluyen su parte de zonas "
+                "comunes y terrazas."] if sin_detalle else [])
         ),
     }
 
@@ -114,22 +132,21 @@ def veredicto(piu_res: dict | None, dens: dict | None, piso: dict | None, fuente
     return {"estado": estado, "titulo": titulos[estado], "motivos": motivos, "avisos": avisos}
 
 
-def _desglosar(inmuebles: list[dict], headers: dict, timeout: float) -> list[dict]:
-    """Sustituye los inmuebles con planta no reconocida (edificios sin división horizontal) por su desglose."""
-    dudosos = [i for i in inmuebles if i["sobre_rasante"] is None][:5]
-    if not dudosos:
-        return inmuebles
-    out = []
+def _detallar(inmuebles: list[dict], headers: dict, timeout: float) -> list[dict]:
+    """Sustituye cada inmueble por sus construcciones (vivienda, comercio, elementos comunes, terraza...), para
+    poder excluir de la densidad las zonas comunes, las terrazas y los comercios. Si el Catastro no da el detalle
+    de un inmueble, se queda con su total."""
+    def uno(i):
+        if len(i["rc"]) < 18:
+            return [i]
+        try:
+            return catastro.desglose(client, i) or [i]
+        except catastro.CatastroError:
+            return [i]
     with httpx.Client(timeout=timeout, headers=headers, follow_redirects=True) as client:
-        for i in inmuebles:
-            partes = []
-            if i in dudosos:
-                try:
-                    partes = catastro.desglose(client, i)
-                except catastro.CatastroError:
-                    partes = []
-            out.extend(partes or [i])
-    return out
+        with ThreadPoolExecutor(6) as ex:
+            partes = list(ex.map(uno, inmuebles))
+    return [p for ps in partes for p in ps]
 
 
 def _muc(mun: muc.Municipio, rc14: str, headers: dict, timeout: float,
@@ -194,7 +211,7 @@ def analizar(rc: str, timeout: float = 30) -> dict:
     if inmuebles and len(rc) >= 18:
         piso = next((i for i in inmuebles if i["rc"][:18] == rc[:18]), None)
     if inmuebles:
-        inmuebles = _desglosar(inmuebles, headers, timeout)
+        inmuebles = _detallar(inmuebles, headers, timeout)
     if cfg:
         dens = densidad(inmuebles, (cfg.modulo,), "medio") if inmuebles else None
     else:

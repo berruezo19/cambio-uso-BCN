@@ -68,21 +68,21 @@ def test_fixture_real_del_catastro():
 
 
 def test_cabe_con_los_tres(mock):
-    # 100 (local) + 3 x 110 sobre rasante = 430; sótano no cuenta. 3 viviendas -> 430/100 = 4 -> cabe
-    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110),
-                         ("03", "Residencial", 110), ("-1", "Almacen-Estacionamiento", 200)])
+    # 3 x 135 = 405 m2; el local comercial y el sótano no cuentan. 3 viviendas -> 405/100 = 4 -> cabe
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 135), ("02", "Residencial", 135),
+                         ("03", "Residencial", 135), ("-1", "Almacen-Estacionamiento", 200)])
     mock["piu"] = piu_json(["13b"])
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["piso"]["uso"] == "Comercial" and r["piso"]["planta"] == "BJ"
     d = r["densidad"]
-    assert d["m2_sobre_rasante"] == 430 and d["viviendas_actuales"] == 3
-    assert [m["maximo"] for m in d["modulos"]] == [5, 5, 4]
+    assert d["m2_sobre_rasante"] == 405 and d["viviendas_actuales"] == 3 and d["m2_excluidos"]["comercios"] == 100
+    assert [m["maximo"] for m in d["modulos"]] == [5, 4, 4]
     assert r["veredicto"]["estado"] == "si"
 
 
 def test_depende_del_modulo(mock):
-    # 340 m2, 3 viviendas: /80 = 4 (cabe), /85 = 4 (cabe), /100 = 3 (no)
-    mock["cat"] = finca([("BJ", "Comercial", 70), ("01", "Residencial", 90), ("02", "Residencial", 90), ("03", "Residencial", 90)])
+    # 345 m2 (sin el local), 3 viviendas: /80 = 4 (cabe), /85 = 4 (cabe), /100 = 3 (no)
+    mock["cat"] = finca([("BJ", "Comercial", 70), ("01", "Residencial", 115), ("02", "Residencial", 115), ("03", "Residencial", 115)])
     mock["piu"] = piu_json(["13a"])
     r = analisis.analizar("7410908DF2871A")
     assert [m["cabe"] for m in r["densidad"]["modulos"]] == [True, True, False]
@@ -112,7 +112,7 @@ def test_catastro_caido(mock):
 
 
 def test_api(mock):
-    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110)])
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 210)])
     mock["piu"] = piu_json(["13b"])
     c = TestClient(app)
     assert c.get("/salud").json() == {"ok": True}
@@ -143,9 +143,11 @@ def test_edificio_sin_division_horizontal(mock, monkeypatch):
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
     r = analisis.analizar("7410908DF2871A")
     d = r["densidad"]
-    assert d["m2_sobre_rasante"] == 400 and d["m2_bajo_rasante"] == 200
+    # sin el comercio (150) ni las zonas comunes (50): 90 + 10 + 100 = 200
+    assert d["m2_sobre_rasante"] == 200 and d["m2_bajo_rasante"] == 200
+    assert d["m2_excluidos"] == {"zonas comunes": 50, "terrazas": 0, "comercios": 150}
     assert d["viviendas_actuales"] == 2 and d["avisos"] == []
-    assert [m["maximo"] for m in d["modulos"]] == [5, 4, 4]
+    assert [m["maximo"] for m in d["modulos"]] == [2, 2, 2]
 
 
 _Real = httpx.Client
@@ -157,7 +159,7 @@ def _C(handler, **k):
 
 def test_reintenta_si_el_catastro_corta(mock, monkeypatch):
     mock["piu"] = piu_json(["13b"])
-    data = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110)])
+    data = finca([("BJ", "Comercial", 100), ("01", "Residencial", 210)])
     calls = {"n": 0}
 
     def handler(req):
@@ -172,9 +174,10 @@ def test_reintenta_si_el_catastro_corta(mock, monkeypatch):
 
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
     r = analisis.analizar("7410908DF2871A")
-    assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 4
+    # 3 cortes + la finca + el detalle de sus 2 inmuebles
+    assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 6
     analisis.analizar("7410908DF2871A")
-    assert calls["n"] == 4  # segunda consulta: desde la caché
+    assert calls["n"] == 6  # segunda consulta: desde la caché
 
 
 def test_criterio_calificaciones():
@@ -193,14 +196,14 @@ def test_criterio_calificaciones():
 
 
 def test_calificacion_a_revisar(mock):
-    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 150), ("02", "Residencial", 150)])
     mock["piu"] = piu_json(["18"])
     r = analisis.analizar("7410908DF2871A")
     assert r["piu"]["resultado"] == "revisar" and r["veredicto"]["estado"] == "revisar"
 
 
 def test_casco_antiguo_si(mock):
-    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 150), ("02", "Residencial", 150)])
     mock["piu"] = piu_json(["12c"])
     r = analisis.analizar("7410908DF2871A")
     assert r["veredicto"]["estado"] == "si"
@@ -260,8 +263,8 @@ def finca_gra(units):
 
 
 def test_granollers_1b_cabe_con_redondeo_del_poum(mock_gra):
-    # 100 + 2 x 110 = 320 m2 -> 320/85 = 3,76 -> 4 viviendas (fracción >= 0,50 sube). 2 actuales + 1 = 3 -> cabe
-    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 100), ("01", "Residencial", 110), ("02", "Residencial", 110)])
+    # 2 x 150 = 300 m2 (sin el local) -> 300/85 = 3,53 -> 4 viviendas (fracción >= 0,50 sube). 2 + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_gra([("BJ", "Comercial", 100), ("01", "Residencial", 150), ("02", "Residencial", 150)])
     mock_gra["muc"] = [("R2", "Zona residencial en illa tancada façana ampla")]
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["municipio"] == "Granollers"
@@ -333,8 +336,8 @@ def finca_fra(units):
 
 
 def test_franqueses_zona_i_modulo_80(mock_gra):
-    # 100 + 2 x 90 = 280 m2 -> 280/80 = 3,5 -> 4 viviendas (entero más próximo). 2 actuales + 1 = 3 -> cabe
-    mock_gra["cat"] = finca_fra([("BJ", "Comercial", 100), ("01", "Residencial", 90), ("02", "Residencial", 90)])
+    # 2 x 140 = 280 m2 (sin el local) -> 280/80 = 3,5 -> 4 viviendas (entero más próximo). 2 + 1 = 3 -> cabe
+    mock_gra["cat"] = finca_fra([("BJ", "Comercial", 100), ("01", "Residencial", 140), ("02", "Residencial", 140)])
     mock_gra["muc"] = [("R2", "Zona residencial en illa tancada")]
     r = analisis.analizar("7410908DF2871A0001XY")
     assert r["municipio"] == "Les Franqueses del Vallès" and r["municipio_slug"] == "franqueses"
@@ -360,3 +363,33 @@ def test_solar_sin_superficie_no_es_un_no(mock_gra):
     mock_gra["muc"] = [("R2", "Zona residencial en illa tancada")]
     r = analisis.analizar("7410908DF2871A")
     assert r["veredicto"]["estado"] == "incompleto"
+
+
+def test_excluye_zonas_comunes_terrazas_y_comercios(mock, monkeypatch):
+    """Cada inmueble se sustituye por su detalle: solo suma la vivienda, no su parte de zonas comunes ni terrazas."""
+    mock["piu"] = piu_json(["13b"])
+    fin = finca([("BJ", "Comercial", 226), ("01", "Residencial", 130), ("02", "Residencial", 130)])
+    detalles = {
+        "0001": [("COMERCIO", "0", "193"), ("ELEMENTOS COMUNES", None, "33")],
+        "0002": [("VIVIENDA", "01", "100"), ("TERRAZA", "01", "12"), ("ELEMENTOS COMUNES", None, "18")],
+        "0003": [("VIVIENDA", "02", "100"), ("ELEMENTOS COMUNES", None, "30")],
+    }
+
+    def handler(req):
+        if "catastro" in req.url.host:
+            rc = req.url.params["RefCat"]
+            if len(rc) == 14:
+                return httpx.Response(200, json=fin)
+            lcons = [{"lcd": l, "dfcons": {"stl": m}, **({"dt": {"lourb": {"loint": {"pt": pt}}}} if pt else {})}
+                     for l, pt, m in detalles[rc[14:18]]]
+            return httpx.Response(200, json={"consulta_dnprcResult": {"bico": {"bi": {}, "lcons": lcons}}})
+        d = mock["piu"]
+        return httpx.Response(200, json={"qu": d["qu"]} if "/ElementsPa/" in req.url.path else {"pa": d["pa"]})
+
+    monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
+    r = analisis.analizar("7410908DF2871A0001XY")
+    d = r["densidad"]
+    assert d["m2_sobre_rasante"] == 200
+    assert d["m2_excluidos"] == {"zonas comunes": 81, "terrazas": 12, "comercios": 193}
+    assert d["viviendas_actuales"] == 2 and d["avisos"] == []
+    assert r["piso"]["uso"] == "Comercial" and r["piso"]["m2"] == 226
