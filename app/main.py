@@ -2,11 +2,18 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import os
+import secrets
+
 from fastapi import FastAPI, Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.middleware.sessions import SessionMiddleware
+
+from . import auth, db
 from .analisis import analizar
 from .analisis import MUNICIPIOS_MUC
 from .calificaciones import tabla
@@ -14,6 +21,12 @@ from .calificaciones import tabla
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title="Propia · Cambio de uso", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+db.iniciar()
+app.include_router(auth.router)
+app.add_middleware(BaseHTTPMiddleware, dispatch=auth.proteger)
+app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+                   session_cookie="cambio_sesion", max_age=60 * 60 * 24 * 30, same_site="lax",
+                   https_only=os.environ.get("SESSION_HTTPS_ONLY") == "1")
 
 
 @app.get("/")

@@ -36,3 +36,17 @@ y vivienda en planta baja (DOGC 10-3-2025, `app/franqueses.py`): Zona I (illa ta
 reguladors, plurifamiliar) admiten vivienda; densidad = techo / 80 m², redondeado al entero más próximo (art. 56.bis).
 Un local (techo previsto para otros usos) solo puede pasar a vivienda con protección oficial (art. 173.3): la app lo
 avisa siempre. El código común está en `app/muc.py`; añadir otro municipio es un fichero de reglas más.
+
+## Acceso
+
+La app pide iniciar sesión. Quien tenga el **código de invitación** se registra en `/registro`
+(nombre, correo y contraseña). La primera cuenta que se crea es administradora (o las de `ADMIN_EMAILS`)
+y en **Usuarios** puede ver las cuentas, desactivarlas, borrarlas, darles una contraseña nueva y cambiar el código.
+
+Variables de entorno:
+
+- `DATABASE_URL`: PostgreSQL donde se guardan los usuarios (tablas `cu_usuarios` y `cu_ajustes`). Sin ella se usa SQLite local, que en Render se borra en cada despliegue.
+- `SECRET_KEY`: clave para firmar la cookie de sesión.
+- `SESSION_HTTPS_ONLY=1`: cookie solo por HTTPS.
+- `INVITE_CODE`: código de invitación inicial (luego se cambia desde Usuarios).
+- `ADMIN_EMAILS` (opcional): correos separados por comas que serán administradores al registrarse.

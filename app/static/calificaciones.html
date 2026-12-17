@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/app.css?v=2">
-<link rel="stylesheet" href="/static/cambio.css?v=2">
+<link rel="stylesheet" href="/static/cambio.css?v=3">
 <style>
   .counts{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
   .counts b{color:var(--ink);font-variant-numeric:tabular-nums}
@@ -110,6 +110,12 @@ fetch("/api/calificaciones" + (MUN ? "?municipio=" + MUN : "")).then((r) => r.js
   rows = d.sort((a, b) => ord[a.resultado] - ord[b.resultado] || a.clave.localeCompare(b.clave, "es", {numeric: true}));
   draw();
 });
+</script>
+<script>
+fetch("/api/yo").then(r=>r.ok?r.json():null).then(u=>{if(!u)return;const n=document.querySelector(".nav");
+if(u.admin)n.insertAdjacentHTML("beforeend",'<a href="/usuarios">Usuarios</a>');
+n.insertAdjacentHTML("beforeend",'<form method="post" action="/logout" class="nav-out"><button class="btn ghost sm">Salir</button></form>');
+n.lastElementChild.querySelector("button").title=u.email;});
 </script>
 </body>
 </html>

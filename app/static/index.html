@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/app.css?v=2">
-<link rel="stylesheet" href="/static/cambio.css?v=2">
+<link rel="stylesheet" href="/static/cambio.css?v=3">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -171,6 +171,7 @@ $("f").addEventListener("submit", async (e) => {
   $("go").disabled = true; $("go").textContent = "Consultando…";
   try {
     const res = await fetch("/api/analisis?rc=" + encodeURIComponent(rc));
+    if (res.status === 401) { location.href = "/login?next=" + encodeURIComponent("/?rc=" + rc); return; }
     const r = await res.json();
     if (r.error) { $("out").classList.remove("hidden"); $("errors").innerHTML = `<div class="flash error">${esc(r.error)}</div>`; return; }
     history.replaceState(null, "", "?rc=" + encodeURIComponent(r.rc));
@@ -185,6 +186,12 @@ $("f").addEventListener("submit", async (e) => {
 
 const q = new URLSearchParams(location.search).get("rc");
 if (q) { $("rc").value = q; $("f").requestSubmit(); }
+</script>
+<script>
+fetch("/api/yo").then(r=>r.ok?r.json():null).then(u=>{if(!u)return;const n=document.querySelector(".nav");
+if(u.admin)n.insertAdjacentHTML("beforeend",'<a href="/usuarios">Usuarios</a>');
+n.insertAdjacentHTML("beforeend",'<form method="post" action="/logout" class="nav-out"><button class="btn ghost sm">Salir</button></form>');
+n.lastElementChild.querySelector("button").title=u.email;});
 </script>
 </body>
 </html>

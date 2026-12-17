@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from app import analisis, catastro
 from app.main import app
+from conftest import cliente
 
 FIXTURE = json.loads((pathlib.Path(__file__).parent / "catastro_parcela.json").read_text())
 
@@ -114,7 +115,7 @@ def test_catastro_caido(mock):
 def test_api(mock):
     mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 210)])
     mock["piu"] = piu_json(["13b"])
-    c = TestClient(app)
+    c = cliente()
     assert c.get("/salud").json() == {"ok": True}
     assert "Cambio de uso" in c.get("/").text
     assert c.get("/api/analisis", params={"rc": "123"}).status_code == 400
@@ -210,7 +211,7 @@ def test_casco_antiguo_si(mock):
 
 
 def test_pagina_calificaciones():
-    c = TestClient(app)
+    c = cliente()
     assert "Calificaciones urbanísticas" in c.get("/calificaciones").text
     assert len(c.get("/api/calificaciones").json()) == 796
 
@@ -322,7 +323,7 @@ def test_criterio_granollers():
     assert g.evaluar("R6", "Zona residencial unifamiliar aïllada: terra alta subzona A")["resultado"] == "no"
     assert g.evaluar("ST", "Sistema de serveis tècnics")["resultado"] == "no"
     assert g.evaluar("M3", "Ordenació específica, antic sector Z-1: hoteler")["resultado"] == "no"
-    rows = TestClient(app).get("/api/calificaciones?municipio=granollers").json()
+    rows = cliente().get("/api/calificaciones?municipio=granollers").json()
     assert len(rows) == 113 and sum(r["resultado"] == "si" for r in rows) == 13
 
 
@@ -354,7 +355,7 @@ def test_franqueses_comercial_y_unifamiliar_no():
     assert f.evaluar("R6", "Zona residencial unifamiliar")["resultado"] == "no"
     assert f.evaluar("D1", "Zona residencial C")["resultado"] == "revisar"
     assert f.evaluar("R4", "Zona residencial amb perímetres reguladors predeterminats")["clave_poum"] == "II"
-    rows = TestClient(app).get("/api/calificaciones?municipio=franqueses").json()
+    rows = cliente().get("/api/calificaciones?municipio=franqueses").json()
     assert len(rows) == 26 and sum(r["resultado"] == "si" for r in rows) == 2
 
 

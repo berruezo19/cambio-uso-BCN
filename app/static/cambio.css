@@ -28,3 +28,8 @@
 .flash.error .btn{margin:0 8px}
 .foot-note{color:var(--faint);font-size:12px;margin-top:8px}
 @media (max-width:760px){.cols{grid-template-columns:1fr}.fields .wide{grid-column:span 1}}
+
+.nav-out{display:inline;margin:0 0 0 6px}
+.login .flash{margin-bottom:12px}
+.search.codigo input{text-transform:none;font-weight:500;font-size:15px;letter-spacing:0}
+.nav-out .btn{padding:6px 12px}
