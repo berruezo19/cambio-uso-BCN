@@ -1,31 +1,22 @@
 import os
 import sys
-import tempfile
 
-_tmp = tempfile.mkdtemp()
-os.environ["SQLITE_PATH"] = os.path.join(_tmp, "usuarios.db")
-os.environ.pop("DATABASE_URL", None)
-os.environ["INVITE_CODE"] = "PRUEBA1"
+os.environ["USERS"] = "Prueba:clave-segura;Ana López:otra:clave"
 sys.path.insert(0, os.path.dirname(__file__))
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-_n = [0]
+
+def _csrf(c: TestClient) -> str:
+    import re
+    return re.search(r'name="csrf" value="([^"]+)"', c.get("/login").text).group(1)
 
 
-def cliente(registrar: bool = True) -> TestClient:
-    """Cliente de pruebas con una cuenta nueva ya iniciada."""
+def cliente(entrar: bool = True, u: str = "Prueba", p: str = "clave-segura") -> TestClient:
+    """Cliente de pruebas con la sesión ya iniciada."""
     from app.main import app
     c = TestClient(app)
-    if registrar:
-        _n[0] += 1
-        csrf = _csrf(c, "/registro")
-        r = c.post("/registro", data={"nombre": "Prueba", "email": f"u{_n[0]}@ejemplo.com", "password": "clave-segura",
-                                      "password2": "clave-segura", "codigo": "PRUEBA1", "csrf": csrf})
-        assert r.status_code == 200 and "Crear cuenta" not in r.text, r.text[:500]
+    if entrar:
+        r = c.post("/login", data={"u": u, "p": p, "csrf": _csrf(c)}, follow_redirects=False)
+        assert r.status_code == 303, r.text[:300]
     return c
-
-
-def _csrf(c: TestClient, path: str) -> str:
-    import re
-    return re.search(r'name="csrf" value="([^"]+)"', c.get(path).text).group(1)

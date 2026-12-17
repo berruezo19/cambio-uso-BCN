@@ -113,9 +113,8 @@ fetch("/api/calificaciones" + (MUN ? "?municipio=" + MUN : "")).then((r) => r.js
 </script>
 <script>
 fetch("/api/yo").then(r=>r.ok?r.json():null).then(u=>{if(!u)return;const n=document.querySelector(".nav");
-if(u.admin)n.insertAdjacentHTML("beforeend",'<a href="/usuarios">Usuarios</a>');
 n.insertAdjacentHTML("beforeend",'<form method="post" action="/logout" class="nav-out"><button class="btn ghost sm">Salir</button></form>');
-n.lastElementChild.querySelector("button").title=u.email;});
+n.lastElementChild.querySelector("button").title=u.nombre;});
 </script>
 </body>
 </html>

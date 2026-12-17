@@ -13,7 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import auth, db
+from . import auth
 from .analisis import analizar
 from .analisis import MUNICIPIOS_MUC
 from .calificaciones import tabla
@@ -21,10 +21,9 @@ from .calificaciones import tabla
 STATIC = Path(__file__).parent / "static"
 app = FastAPI(title="Propia · Cambio de uso", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-db.iniciar()
 app.include_router(auth.router)
 app.add_middleware(BaseHTTPMiddleware, dispatch=auth.proteger)
-app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
+app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SESSION_SECRET") or os.environ.get("SECRET_KEY") or secrets.token_hex(32),
                    session_cookie="cambio_sesion", max_age=60 * 60 * 24 * 30, same_site="lax",
                    https_only=os.environ.get("SESSION_HTTPS_ONLY") == "1")
 
