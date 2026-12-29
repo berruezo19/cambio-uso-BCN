@@ -1,54 +1,20 @@
-"""Informe de viabilidad de cambio de uso en PDF."""
+"""Informe de viabilidad de cambio de uso en PDF, con el mismo aspecto que la web (HTML + CSS con WeasyPrint)."""
 from __future__ import annotations
 
+import base64
 import io
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import httpx
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.platypus import (Image, Paragraph, SimpleDocTemplate, Spacer, Table,
-                                TableStyle)
-from xml.sax.saxutils import escape
 
 from . import catastro
 
 STATIC = Path(__file__).parent / "static"
-ACCENT = colors.HexColor("#e8336d")
-ACCENT2 = colors.HexColor("#a64bf4")
-INK = colors.HexColor("#111827")
-INK2 = colors.HexColor("#374151")
-MUTED = colors.HexColor("#6b7280")
-LINE = colors.HexColor("#e5e7eb")
-SURF = colors.HexColor("#faf8fb")
-LINK = colors.HexColor("#b5246f")
-ESTADOS = {
-    "si": ("#047857", "#ecfdf5", "#a7f3d0"),
-    "depende": ("#b45309", "#fffbeb", "#fde68a"),
-    "revisar": ("#b45309", "#fffbeb", "#fde68a"),
-    "incompleto": ("#b45309", "#fffbeb", "#fde68a"),
-    "no": ("#b91c1c", "#fef2f2", "#fecaca"),
-}
-RES = {"si": "Admite vivienda", "revisar": "Revisar plan", "no": "No admite vivienda"}
-
-ST = {
-    "h1": ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=17, leading=21, textColor=INK, spaceAfter=2),
-    "sub": ParagraphStyle("sub", fontName="Helvetica", fontSize=9, leading=12, textColor=MUTED),
-    "h2": ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=ACCENT,
-                         spaceBefore=12, spaceAfter=6),
-    "p": ParagraphStyle("p", fontName="Helvetica", fontSize=9, leading=12.5, textColor=INK2, alignment=TA_LEFT),
-    "pb": ParagraphStyle("pb", fontName="Helvetica-Bold", fontSize=9, leading=12.5, textColor=INK),
-    "small": ParagraphStyle("small", fontName="Helvetica", fontSize=7.5, leading=10, textColor=MUTED),
-    "cell": ParagraphStyle("cell", fontName="Helvetica", fontSize=8, leading=10, textColor=INK2),
-    "cellb": ParagraphStyle("cellb", fontName="Helvetica-Bold", fontSize=8, leading=10, textColor=INK),
-    "lab": ParagraphStyle("lab", fontName="Helvetica", fontSize=7.5, leading=9.5, textColor=MUTED),
-    "val": ParagraphStyle("val", fontName="Helvetica-Bold", fontSize=9.5, leading=12, textColor=INK),
-}
+RES = {"si": ("green", "Admite vivienda"), "revisar": ("amber", "Revisar plan"), "no": ("red", "No admite vivienda")}
+ICONO = {"si": "✓", "depende": "≈", "revisar": "?", "incompleto": "?", "no": "✕"}
 
 
 def _e(v) -> str:
@@ -60,70 +26,6 @@ def _n(v, dec: int = 0) -> str:
         return "—"
     s = f"{v:,.{dec}f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
-
-
-def _link(url: str, texto: str) -> str:
-    return f'<link href="{_e(url)}" color="#b5246f"><u>{_e(texto)}</u></link>'
-
-
-def _tabla(filas, anchos, cabecera=True, zebra=True):
-    t = Table(filas, colWidths=anchos, repeatRows=1 if cabecera else 0)
-    estilo = [
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5), ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
-        ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE),
-    ]
-    if cabecera:
-        estilo += [("BACKGROUND", (0, 0), (-1, 0), SURF), ("LINEBELOW", (0, 0), (-1, 0), 0.8, LINE)]
-    t.setStyle(TableStyle(estilo))
-    return t
-
-
-def _ficha(pares, cols=3, ancho=180 * mm):
-    """Rejilla de etiqueta / valor."""
-    celdas = [[Paragraph(_e(k), ST["lab"]), Paragraph(v if isinstance(v, str) and v.startswith("<") else _e(v or "—"), ST["val"])]
-              for k, v in pares]
-    filas = []
-    for i in range(0, len(celdas), cols):
-        fila = celdas[i:i + cols]
-        fila += [["", ""]] * (cols - len(fila))
-        filas.append([[c[0], c[1]] for c in fila])
-    t = Table(filas, colWidths=[ancho / cols] * cols)
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                           ("BOTTOMPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 0)]))
-    return t
-
-
-def _caja(contenido, estado: str, ancho=180 * mm):
-    ink, bg, line = ESTADOS.get(estado, ESTADOS["incompleto"])
-    t = Table([[contenido]], colWidths=[ancho])
-    t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor(bg)),
-                           ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor(line)),
-                           ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-                           ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
-    return t
-
-
-def _plano(png: bytes, lado=82 * mm):
-    """Plano catastral con una marca en el centro de la parcela."""
-    from PIL import Image as PImage, ImageDraw
-    im = PImage.open(io.BytesIO(png)).convert("RGB")
-    w, hh = im.size
-    c, dr = (w // 2, hh // 2), ImageDraw.Draw(im)
-    col = (232, 51, 109)
-    dr.ellipse([c[0] - 22, c[1] - 22, c[0] + 22, c[1] + 22], outline=col, width=5)
-    for a, b in (((-36, 0), (-12, 0)), ((12, 0), (36, 0)), ((0, -36), (0, -12)), ((0, 12), (0, 36))):
-        dr.line([c[0] + a[0], c[1] + a[1], c[0] + b[0], c[1] + b[1]], fill=col, width=4)
-    dr.ellipse([c[0] - 4, c[1] - 4, c[0] + 4, c[1] + 4], fill=col)
-    out = io.BytesIO()
-    im.save(out, "PNG")
-    out.seek(0)
-    t = Table([[Image(out, width=lado, height=lado)]], colWidths=[lado], rowHeights=[lado])
-    t.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, LINE), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                           ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0),
-                           ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    return t
 
 
 def localizacion(rc14: str, timeout: float = 30) -> dict:
@@ -142,233 +44,278 @@ def localizacion(rc14: str, timeout: float = 30) -> dict:
     return out
 
 
-def _pie(canvas, doc):
-    canvas.saveState()
-    w, h = A4
-    canvas.setFillColor(ACCENT)
-    canvas.rect(0, h - 4, w, 4, stroke=0, fill=1)
-    canvas.setFont("Helvetica", 7.5)
-    canvas.setFillColor(MUTED)
-    canvas.drawString(15 * mm, 10 * mm, "Propia Real Estate · propiarealestate.es · Informe orientativo de viabilidad")
-    canvas.drawRightString(w - 15 * mm, 10 * mm, f"{doc.rc} · Página {doc.page}")
-    canvas.restoreState()
+def _plano_marcado(png: bytes) -> str:
+    """Plano catastral con una diana en el centro de la parcela, como data URI."""
+    from PIL import Image as PImage, ImageDraw
+    im = PImage.open(io.BytesIO(png)).convert("RGB")
+    w, h = im.size
+    cx, cy = w // 2, h // 2
+    dr = ImageDraw.Draw(im)
+    col = (232, 51, 109)
+    dr.ellipse([cx - 22, cy - 22, cx + 22, cy + 22], outline=col, width=5)
+    for a, b in (((-36, 0), (-12, 0)), ((12, 0), (36, 0)), ((0, -36), (0, -12)), ((0, 12), (0, 36))):
+        dr.line([cx + a[0], cy + a[1], cx + b[0], cy + b[1]], fill=col, width=4)
+    dr.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=col)
+    out = io.BytesIO()
+    im.save(out, "PNG")
+    return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
+
+
+def _campo(etq: str, val, ancho: int = 1) -> str:
+    return (f'<td colspan="{ancho}"><div class="lab">{_e(etq)}</div>'
+            f'<div class="campo">{_e(val) if val not in (None, "") else "&nbsp;"}</div></td>')
+
+
+CSS = """
+@font-face{font-family:Jakarta;src:url(fonts/PlusJakartaSans-400.ttf);font-weight:400}
+@font-face{font-family:Jakarta;src:url(fonts/PlusJakartaSans-600.ttf);font-weight:600}
+@font-face{font-family:Jakarta;src:url(fonts/PlusJakartaSans-700.ttf);font-weight:700}
+@font-face{font-family:Jakarta;src:url(fonts/PlusJakartaSans-800.ttf);font-weight:800}
+@page{size:A4;margin:14mm 13mm 16mm;
+  @bottom-left{content:"Propia Real Estate · propiarealestate.es · Informe orientativo";font:400 7.5pt Jakarta;color:#9ca3af}
+  @bottom-right{content:"__RC__ · Página " counter(page) " de " counter(pages);font:400 7.5pt Jakarta;color:#9ca3af}}
+*{box-sizing:border-box}
+body{font-family:Jakarta,sans-serif;font-size:9pt;color:#111827;margin:0;line-height:1.4}
+.barra{height:5px;border-radius:3px;background:linear-gradient(90deg,#e8336d,#a64bf4);margin-bottom:12px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:7px}
+.brand img{width:24px;height:24px}
+.brand-name{font-size:17pt;font-weight:800;letter-spacing:-.04em}
+.chip{white-space:nowrap;font-size:8pt;font-weight:700;color:#b0124a;background:#fdeef3;border:1px solid #f8cfdc;padding:1px 8px;border-radius:999px}
+.fecha{text-align:right;font-size:7.5pt;color:#6b7280}
+.hero{background:linear-gradient(110deg,#fdf2f7,#f6effd);border:1px solid #f3e3ee;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+h1{font-size:17pt;font-weight:800;letter-spacing:-.03em;margin:0 0 3px}
+.hero .sub{color:#374151;font-size:9pt}
+.rcbig{display:inline-block;margin-top:8px;font-weight:800;font-size:11pt;letter-spacing:.04em;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:4px 10px}
+.panel{border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:12px 14px;margin-bottom:11px;page-break-inside:avoid}
+h2{font-size:11pt;font-weight:700;margin:0 0 9px;display:flex;align-items:center;gap:7px}
+h2 .num{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;
+  background:linear-gradient(135deg,#e8336d,#a64bf4);color:#fff;font-size:8pt;font-weight:800}
+.verdict{border-width:2px;padding:13px 16px}
+.verdict.si{background:#ecfdf5;border-color:#a7f3d0}.verdict.si .vt{color:#047857}
+.verdict.no{background:#fef2f2;border-color:#fecaca}.verdict.no .vt{color:#b91c1c}
+.verdict.depende,.verdict.revisar,.verdict.incompleto{background:#fffbeb;border-color:#fde68a}
+.verdict.depende .vt,.verdict.revisar .vt,.verdict.incompleto .vt{color:#b45309}
+.vt{font-size:14pt;font-weight:800;letter-spacing:-.02em;margin-bottom:5px}
+.vt .ic{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:currentColor;margin-right:6px}
+.vt .ic span{color:#fff;font-size:11pt}
+ul{margin:4px 0 0;padding-left:16px}li{margin:2px 0}
+.avisos li{color:#78350f}
+table.f{width:100%;border-collapse:separate;border-spacing:6px 0;margin:0 -6px}
+table.f td{vertical-align:top;padding-bottom:7px}
+.lab{font-size:7.5pt;color:#6b7280;margin-bottom:2px}
+.campo{background:#faf8fb;border:1px solid #e5e7eb;border-radius:7px;padding:5px 8px;font-weight:600;font-size:9pt;min-height:22px}
+.cols{display:flex;gap:11px}.cols>.panel{flex:1}
+.kpis{display:flex;gap:22px;margin-bottom:9px}
+.stat .k{font-size:7.5pt;color:#6b7280}.stat .v{font-size:18pt;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.b{display:inline-block;font-size:7.5pt;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid #e5e7eb;background:#faf8fb;color:#374151;white-space:nowrap}
+.b.green{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.b.amber{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.b.red{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.calif{margin:6px 0 4px}.muted{color:#6b7280}.small{font-size:7.5pt}
+.tw{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+table.t{width:100%;border-collapse:collapse;font-size:8pt}
+table.t th{background:#faf8fb;font-weight:600;color:#374151;text-align:left;padding:5px 7px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
+table.t td{padding:4px 7px;border-bottom:1px solid #f1f1f4}
+table.t tr:last-child td{border-bottom:0}
+table.t .num{text-align:right}
+table.t tr.sel td{background:#fdeef3;font-weight:700}
+table.t tr.bajo td{color:#9ca3af}
+table.t tr.tot td{background:#faf8fb;font-weight:700;border-top:1px solid #e5e7eb}
+.rc{font-family:monospace;font-size:7.5pt}
+.loc{display:flex;gap:12px}
+.loc .datos{flex:1}
+.plano{width:78mm;flex:none}
+.plano img{width:78mm;height:78mm;border:1px solid #e5e7eb;border-radius:8px;display:block}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tile{background:#faf8fb;border:1px solid #e5e7eb;border-radius:8px;padding:6px 9px;width:100%}
+.tile .k{font-size:7pt;color:#6b7280}.tile .v{font-weight:700;font-size:9pt}
+a{color:#b5246f;text-decoration:none}
+.btn{display:inline-block;border:1px solid #e5e7eb;border-radius:999px;padding:3px 10px;font-weight:600;font-size:7.5pt;color:#111827;margin:4px 4px 0 0}
+.normas{display:flex;flex-wrap:wrap;gap:6px}
+.norma{display:flex;gap:8px;align-items:flex-start;background:#faf8fb;border:1px solid #e5e7eb;border-radius:8px;padding:7px 10px;width:49%}
+.norma.ancha{width:100%}
+.norma .ico{flex:none;width:24px;height:20px;line-height:20px;text-align:center;border-radius:6px;background:#fdeef3;color:#b0124a;font-weight:800;font-size:7.5pt}
+.norma b{display:block;font-size:8.5pt}.norma .d{color:#374151;font-size:8pt}
+.legal{font-size:7pt;color:#9ca3af;margin-top:7px}
+"""
 
 
 def generar(r: dict, loc: dict, usuario: str = "") -> bytes:
-    buf = io.BytesIO()
-    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=14 * mm,
-                            bottomMargin=17 * mm, title=f"Informe de viabilidad de cambio de uso · {r['rc']}",
-                            author="Propia Real Estate")
-    doc.rc = r["rc"]
-    W = 180 * mm
+    from weasyprint import HTML
+
     piso, p, d, v = r.get("piso"), r.get("piu"), r.get("densidad"), r["veredicto"]
     muc = bool(p and p.get("fuente") == "MUC")
-    bcn = r.get("municipio_slug") == "barcelona"
     ahora = datetime.now(ZoneInfo("Europe/Madrid"))
-    h = []
+    mun = r.get("municipio") or (piso or {}).get("municipio", "")
 
-    # ---------- cabecera ----------
-    logo = STATIC / "icon-192.png"
-    marca = [Paragraph('<font color="#111827"><b>Propia</b></font> <font size="9" color="#b0124a">Cambio de uso</font>',
-                       ParagraphStyle("m", fontName="Helvetica-Bold", fontSize=15, leading=18))]
-    cab = Table([[Image(str(logo), 11 * mm, 11 * mm) if logo.exists() else "", marca,
-                  Paragraph(f"Fecha: {ahora:%d/%m/%Y %H:%M}" + (f"<br/>Elaborado por: {_e(usuario)}" if usuario else ""),
-                            ParagraphStyle("f", parent=ST["small"], alignment=2))]],
-                colWidths=[14 * mm, 100 * mm, 66 * mm])
-    cab.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                             ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
-    h += [cab, Spacer(1, 6 * mm),
-          Paragraph("Informe de viabilidad de cambio de uso de local a vivienda", ST["h1"])]
-    dir_txt = ""
     if piso:
-        dir_txt = f"{piso['tipo_via']} {piso['calle']} {piso['numero']}".strip()
-        extra = " ".join(x for x in (f"Esc. {piso['escalera']}" if piso["escalera"] else "",
-                                     f"Planta {piso['planta']}" if piso["planta"] else "",
-                                     f"Puerta {piso['puerta']}" if piso["puerta"] else "") if x)
-        dir_txt += (", " + extra if extra else "") + f" · {piso['cp']} {r.get('municipio') or piso['municipio']}"
-    elif p:
-        dir_txt = f"{p.get('direccion', '')} · {r.get('municipio', '')}"
-    h.append(Paragraph(f"Referencia catastral <b>{_e(r['rc'])}</b>" + (f" · {_e(dir_txt)}" if dir_txt else ""), ST["sub"]))
-    h.append(Spacer(1, 5 * mm))
-
-    # ---------- resultado ----------
-    ink = ESTADOS.get(v["estado"], ESTADOS["incompleto"])[0]
-    contenido = [Paragraph(f'<font color="{ink}"><b>Resultado: {_e(v["titulo"])}</b></font>',
-                           ParagraphStyle("r", fontName="Helvetica-Bold", fontSize=13, leading=16, spaceAfter=4))]
-    contenido += [Paragraph("• " + _e(m), ST["p"]) for m in v["motivos"]]
-    if v["avisos"]:
-        contenido.append(Spacer(1, 3))
-        contenido += [Paragraph("<b>Aviso:</b> " + _e(a), ST["p"]) for a in v["avisos"]]
-    h.append(_caja(contenido, v["estado"], W))
-
-    # ---------- 1. inmueble ----------
-    h.append(Paragraph("1. Identificación del inmueble (Catastro)", ST["h2"]))
-    if piso:
-        pares = [("Referencia catastral del inmueble", piso["rc"]), ("Referencia catastral de la finca", r["rc14"]),
-                 ("Municipio", r.get("municipio") or piso["municipio"]),
-                 ("Vía", f"{piso['tipo_via']} {piso['calle']}".strip()), ("Número", piso["numero"]),
-                 ("Código postal", piso["cp"]), ("Escalera", piso["escalera"]), ("Planta", piso["planta"]),
-                 ("Puerta", piso["puerta"]), ("Uso actual", piso["uso"]),
-                 ("Superficie construida", f"{_n(piso['m2'])} m²" if piso["m2"] is not None else "—"),
-                 ("Año de construcción", piso["anio"])]
+        sub = f"{piso['tipo_via']} {piso['calle']} {piso['numero']}".strip()
+        extra = " · ".join(x for x in (f"Esc. {piso['escalera']}" if piso["escalera"] else "",
+                                       f"Planta {piso['planta']}" if piso["planta"] else "",
+                                       f"Puerta {piso['puerta']}" if piso["puerta"] else "") if x)
+        sub += (" · " + extra if extra else "") + f" · {piso['cp']} {mun}"
     else:
-        pares = [("Referencia catastral de la finca", r["rc14"]), ("Municipio", r.get("municipio")),
-                 ("Dirección", p.get("direccion") if p else "")]
-    h.append(_ficha(pares, 3, W))
-    if r.get("aviso_registro"):
-        h.append(Paragraph("El inmueble ya figura con uso residencial en el Catastro: compruébese en el Registro de la "
-                           "Propiedad (nota simple) que también conste como vivienda.", ST["small"]))
-    h.append(Paragraph(_link(r["catastro_url"], "Consulta en la Sede Electrónica del Catastro"), ST["small"]))
+        sub = f"{(p or {}).get('direccion', '')} · {mun}"
 
-    # ---------- 2. localización ----------
-    h.append(Paragraph("2. Localización y geolocalización", ST["h2"]))
-    texto = []
+    # ---- veredicto ----
+    avisos = "".join(f"<li>{_e(a)}</li>" for a in v["avisos"])
+    veredicto = f"""<div class="panel verdict {v['estado']}">
+      <div class="vt"><span class="ic"><span>{ICONO.get(v['estado'], '?')}</span></span>{_e(v['titulo'])}</div>
+      <ul>{''.join(f'<li>{_e(m)}</li>' for m in v['motivos'])}</ul>
+      {f'<ul class="avisos">{avisos}</ul>' if avisos else ''}</div>"""
+
+    # ---- 1. inmueble ----
+    if piso:
+        filas = [[("Calle", f"{piso['tipo_via']} {piso['calle']}".strip(), 2), ("Número", piso["numero"], 1),
+                  ("Escalera", piso["escalera"], 1), ("Planta", piso["planta"], 1), ("Puerta", piso["puerta"], 1)],
+                 [("Código postal", piso["cp"], 1), ("Municipio", mun, 1), ("Uso actual", piso["uso"], 1),
+                  ("Superficie construida", f"{_n(piso['m2'])} m²" if piso["m2"] is not None else "", 1),
+                  ("Año construcción", piso["anio"], 1), ("", "", 1)],
+                 [("Ref. catastral del inmueble", piso["rc"], 3), ("Ref. catastral de la finca", r["rc14"], 3)]]
+    else:
+        filas = [[("Dirección", (p or {}).get("direccion", ""), 4), ("Municipio", mun, 2)],
+                 [("Ref. catastral de la finca", r["rc14"], 6)]]
+    cuerpo = "".join("<tr>" + "".join(_campo(a, b, c) if a else "<td></td>" for a, b, c in f) + "</tr>" for f in filas)
+    registro = ('<div class="small" style="margin-top:2px;padding:6px 9px;border-radius:7px;background:#fffbeb;'
+                'border:1px solid #fde68a;color:#78350f"><b>Uso residencial en el Catastro.</b> Comprueba en el Registro de '
+                'la Propiedad (nota simple) que también conste como vivienda.</div>') if r.get("aviso_registro") else ""
+    inmueble = f"""<div class="panel"><h2><span class="num">1</span>Inmueble</h2>
+      <table class="f"><colgroup>{'<col style="width:16.66%">' * 6}</colgroup>{cuerpo}</table>{registro}
+      <a class="btn" href="{_e(r['catastro_url'])}">Ver la finca en el Catastro</a></div>"""
+
+    # ---- 2. localización ----
+    tiles = []
     if loc.get("x") is not None:
-        texto.append(Paragraph(f"<b>Coordenadas del centro de la parcela</b><br/>"
-                               f"ETRS89 UTM huso 31N: X {_n(loc['x'], 1)} · Y {_n(loc['y'], 1)}<br/>"
-                               f"Latitud / longitud: {loc['lat']:.6f}, {loc['lon']:.6f}", ST["p"]))
-        texto.append(Spacer(1, 6))
-        gmaps = f"https://www.google.com/maps/search/?api=1&query={loc['lat']:.6f},{loc['lon']:.6f}"
-    else:
-        texto.append(Paragraph("El Catastro no ha devuelto las coordenadas de la parcela.", ST["p"]))
-        gmaps = ""
+        tiles += [("Coordenadas UTM (ETRS89, huso 31N)", f"X {_n(loc['x'], 1)} · Y {_n(loc['y'], 1)}"),
+                  ("Latitud, longitud", f"{loc['lat']:.6f}, {loc['lon']:.6f}")]
     if p:
-        texto.append(Paragraph(f"<b>Parcela</b><br/>{_e(p.get('direccion'))}"
-                               + (f"<br/>Código de parcela: {_e(p['codigo_parcela'])}" if p.get("codigo_parcela") else "")
-                               + (f"<br/>Superficie de solar: {_n(p['superficie_parcela'], 2)} m²" if p.get("superficie_parcela") else ""),
-                               ST["p"]))
-        texto.append(Spacer(1, 6))
-        etiqueta = "Ficha de la parcela en el Portal d'Informació Urbanística (PIU)" if not muc else (p.get("normas_label") or "Normativa")
-        texto.append(Paragraph(_link(p["url"], etiqueta), ST["p"]))
-    if gmaps:
-        texto.append(Paragraph(_link(gmaps, "Ver la ubicación en el mapa"), ST["p"]))
-    if loc.get("plano"):
-        img_t = _plano(loc["plano"])
-        plano = Table([[img_t], [Paragraph("Plano catastral (© D. G. del Catastro). La marca señala el centro de la parcela.", ST["small"])]],
-                      colWidths=[82 * mm])
-        plano.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
-        bloque = Table([[texto, plano]], colWidths=[W - 86 * mm, 86 * mm])
-        bloque.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                                    ("RIGHTPADDING", (0, 0), (-1, -1), 4)]))
-        h.append(bloque)
-    else:
-        h += texto
+        tiles.append(("Parcela", p.get("direccion") or "—"))
+        if p.get("codigo_parcela"):
+            tiles.append(("Código de parcela", p["codigo_parcela"]))
+        if p.get("superficie_parcela"):
+            tiles.append(("Superficie de solar", f"{_n(p['superficie_parcela'], 2)} m²"))
+    tiles_html = "".join(f'<div class="tile"><div class="k">{_e(k)}</div><div class="v">{_e(val)}</div></div>' for k, val in tiles)
+    botones = ""
+    if p:
+        botones += f'<a class="btn" href="{_e(p["url"])}">{"Ver la parcela en el PIU" if not muc else _e(p.get("normas_label") or "Normativa")}</a>'
+    if loc.get("lat") is not None:
+        botones += f'<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query={loc["lat"]:.6f},{loc["lon"]:.6f}">Ver en el mapa</a>'
+    plano = (f'<div class="plano"><img src="{_plano_marcado(loc["plano"])}"><div class="muted small" style="margin-top:3px">'
+             'Plano catastral © D. G. del Catastro. La diana marca la parcela.</div></div>') if loc.get("plano") else ""
+    localiz = f"""<div class="panel"><h2><span class="num">2</span>Localización y geolocalización</h2>
+      <div class="loc"><div class="datos"><div class="mini">{tiles_html or '<div class="muted">Sin coordenadas del Catastro.</div>'}</div>{botones}</div>{plano}</div></div>"""
 
-    # ---------- 3. calificación ----------
-    fuente = (f"{p.get('plan_nombre')} · Mapa Urbanístic de Catalunya" if muc else
-              "PIU del Ajuntament de Barcelona") if p else ""
-    h.append(Paragraph("3. Calificación urbanística" + (f" ({_e(fuente)})" if fuente else ""), ST["h2"]))
+    # ---- 3. calificación ----
     if p:
-        filas = [[Paragraph("<b>Clave</b>", ST["cellb"]), Paragraph("<b>Descripción</b>", ST["cellb"]),
-                  Paragraph("<b>Planeamiento</b>", ST["cellb"]), Paragraph("<b>¿Admite vivienda?</b>", ST["cellb"])]]
-        for c in p["calificaciones"]:
-            col = {"si": "#047857", "revisar": "#b45309", "no": "#b91c1c"}[c["resultado"]]
-            filas.append([Paragraph(f"<b>{_e(c['clave'])}</b>", ST["cellb"]),
-                          Paragraph(_e(c["descripcion"]) + (f" · {_e(c['detalle'])}" if c.get("detalle") else "")
-                                    + f'<br/><font color="#6b7280">{_e(c["motivo"])}</font>', ST["cell"]),
-                          Paragraph(_e(c["plan"]), ST["cell"]),
-                          Paragraph(f'<font color="{col}"><b>{RES[c["resultado"]]}</b></font>', ST["cell"])])
-        if len(filas) == 1:
-            filas.append([Paragraph("—", ST["cell"]), Paragraph("Sin calificación para la parcela.", ST["cell"]), "", ""])
-        h.append(_tabla(filas, [22 * mm, 90 * mm, 38 * mm, 30 * mm]))
+        col, txt = RES[p["resultado"]]
+        califs = "".join(
+            f"""<div class="calif"><b>{_e(c['clave'])}</b> <span class="b {RES[c['resultado']][0]}">{RES[c['resultado']][1]}</span>
+            · {_e(c['descripcion'])}{(' · ' + _e(c['detalle'])) if c.get('detalle') else ''}
+            <div class="muted small">{_e(c['motivo'])}</div><div class="muted small">{_e(c['plan'])}</div></div>"""
+            for c in p["calificaciones"])
         notas = []
-        if p.get("parcial"):
-            notas.append(f"La parcela tiene varias calificaciones ({', '.join(p['claves'])}).")
-        if p.get("aproximada"):
-            notas.append("Calificación tomada de la zona más cercana al centro de la parcela: compruébese en el plano.")
         if p.get("patrimonio"):
-            notas.append(f"Elementos del catálogo de patrimonio que afectan a la parcela: {p['patrimonio']}.")
+            notas.append(f'<span class="b amber">Patrimonio: {p["patrimonio"]}</span>')
         if p.get("suspensiones"):
-            notas.append(f"Suspensiones de licencias que afectan a la parcela: {p['suspensiones']}. Deben revisarse.")
-        for n in notas:
-            h.append(Paragraph(_e(n), ST["small"]))
+            notas.append(f'<span class="b amber">Suspensiones de licencias: {p["suspensiones"]}</span>')
+        if p.get("aproximada"):
+            notas.append('<span class="b amber">Calificación aproximada</span>')
+        tit = f"Calificación urbanística ({_e(p['plan_nombre'])})" if muc else "Calificación urbanística (PIU)"
+        enlace = _e(p.get("normas_label") or "Normativa") if muc else "Ver la ficha en el PIU"
+        calif = f"""<div class="panel"><h2><span class="num">3</span>{tit}</h2>
+          <div class="kpis"><div class="stat"><div class="k">Clave</div><div class="v">{_e(', '.join(p['claves']) or '—')}</div></div>
+          <div class="stat"><div class="k">¿Admite vivienda?</div><div style="margin-top:7px"><span class="b {col}">{txt}</span></div></div></div>
+          {califs}
+          <div class="muted small" style="margin-top:4px">Parcela: {_e(p.get('direccion'))}{(' · ' + _n(p['superficie_parcela'], 2) + ' m² de solar') if p.get('superficie_parcela') else ''}</div>
+          {('<div style="margin-top:6px">' + ' '.join(notas) + '</div>') if notas else ''}
+          <a class="btn" href="{_e(p['url'])}">{enlace}</a></div>"""
     else:
-        h.append(Paragraph(_e(r.get("piu_error") or "Sin datos de calificación urbanística."), ST["p"]))
+        calif = f"""<div class="panel"><h2><span class="num">3</span>Calificación urbanística</h2>
+          <div class="muted">{_e(r.get('piu_error') or 'Sin datos de calificación urbanística.')}</div></div>"""
 
-    # ---------- 4. densidad ----------
-    h.append(Paragraph("4. Análisis de densidad de la finca", ST["h2"]))
+    # ---- 4. densidad ----
     if d:
-        criterio = ("Se suman los m² construidos sobre rasante de cada inmueble de la finca según el listado del Catastro "
-                    "(incluida su parte de elementos comunes), sin sótanos ni semisótanos y sin los comercios, salvo el "
-                    "local objeto del cambio de uso. El número máximo de viviendas es la superficie dividida entre el módulo; "
-                    "hay capacidad si las viviendas actuales más una no superan ese máximo.")
-        if d.get("redondeo") == "medio":
-            criterio += " Según el planeamiento municipal, la fracción de 0,50 o más se redondea hacia arriba."
-        else:
-            criterio += " El máximo se redondea hacia abajo."
-        h.append(Paragraph(criterio, ST["p"]))
-        h.append(Spacer(1, 5))
-        h.append(_ficha([("m² sobre rasante que suman", f"{_n(d['m2_sobre_rasante'])} m²"),
-                         ("Viviendas actuales", str(d["viviendas_actuales"])),
-                         ("m² bajo rasante (no suman)", f"{_n(d['m2_bajo_rasante'])} m²")], 3, W))
-        filas = [[Paragraph(f"<b>{t}</b>", ST["cellb"]) for t in
-                  ("Módulo", "Superficie / módulo", "Máximo de viviendas", "Actuales + 1", "Resultado")]]
-        for m in d["modulos"]:
-            col = "#047857" if m["cabe"] else "#b91c1c"
-            filas.append([Paragraph(f"{m['modulo']} m²/vivienda", ST["cell"]), Paragraph(_n(m["exacto"], 2), ST["cell"]),
-                          Paragraph(f"<b>{m['maximo']}</b>", ST["cellb"]),
-                          Paragraph(str(d["viviendas_actuales"] + 1), ST["cell"]),
-                          Paragraph(f'<font color="{col}"><b>{"Cabe una vivienda más" if m["cabe"] else "No cabe"}</b></font>', ST["cell"])])
-        h.append(_tabla(filas, [36 * mm, 34 * mm, 36 * mm, 28 * mm, 46 * mm]))
+        mods = "".join(
+            f"""<tr><td>{m['modulo']} m²</td><td class="num">{_n(m['exacto'], 2)}</td><td class="num"><b>{m['maximo']}</b></td>
+            <td class="num">{d['viviendas_actuales'] + 1}</td>
+            <td><span class="b {'green' if m['cabe'] else 'red'}">{'Cabe' if m['cabe'] else 'No cabe'}</span></td></tr>"""
+            for m in d["modulos"])
         exc = [f"{_n(val)} m² de {k}" for k, val in (d.get("m2_excluidos") or {}).items() if val]
+        extra = ""
         if exc:
-            h.append(Paragraph("No suman: " + ", ".join(exc) + ".", ST["small"]))
-        for a in d.get("avisos") or []:
-            h.append(Paragraph("Aviso: " + _e(a), ST["small"]))
-
-        # listado
-        inm = r.get("inmuebles") or []
-        if inm:
-            h.append(Spacer(1, 6))
-            h.append(Paragraph(f"<b>Inmuebles de la finca ({len(inm)})</b>", ST["pb"]))
-            h.append(Spacer(1, 3))
-            filas = [[Paragraph(f"<b>{t}</b>", ST["cellb"]) for t in
-                      ("Ref. catastral", "Esc.", "Planta", "Puerta", "Uso", "m²", "Densidad")]]
-            for i in inm:
-                if i["sobre_rasante"] is False:
-                    dens = "No (bajo rasante)"
-                elif i.get("excluido"):
-                    dens = f"No ({i['excluido']})"
-                else:
-                    dens = "Suma (local)" if i.get("es_local") else "Suma"
-                st = ST["cellb"] if i.get("es_local") else ST["cell"]
-                filas.append([Paragraph(_e(i["rc"]), st), Paragraph(_e(i.get("escalera")), st),
-                              Paragraph(_e(i.get("planta")), st), Paragraph(_e(i.get("puerta")), st),
-                              Paragraph(_e(i["uso"]), st), Paragraph(_n(i["m2"]), st), Paragraph(dens, st)])
-            filas.append([Paragraph("<b>Total que suma</b>", ST["cellb"]), "", "", "", "",
-                          Paragraph(f"<b>{_n(d['m2_sobre_rasante'])}</b>", ST["cellb"]), ""])
-            t = _tabla(filas, [42 * mm, 12 * mm, 14 * mm, 14 * mm, 44 * mm, 18 * mm, 36 * mm])
-            t.setStyle(TableStyle([("BACKGROUND", (0, -1), (-1, -1), SURF)]))
-            h.append(t)
+            extra += f'<div class="muted small" style="margin-top:6px">No suman: {_e(", ".join(exc))}.</div>'
+        if d.get("m2_bajo_rasante"):
+            extra += f'<div class="muted small" style="margin-top:4px">No suman {_n(d["m2_bajo_rasante"])} m² bajo rasante (sótanos y semisótanos).</div>'
+        if d.get("redondeo") == "medio":
+            extra += '<div class="muted small" style="margin-top:4px">La fracción de 0,50 o más se redondea hacia arriba.</div>'
+        extra += "".join(f'<div class="muted small" style="margin-top:4px">{_e(a)}</div>' for a in d.get("avisos") or [])
+        dens = f"""<div class="panel"><h2><span class="num">4</span>Densidad de la finca (Catastro)</h2>
+          <div class="kpis"><div class="stat"><div class="k">m² que suman</div><div class="v">{_n(d['m2_sobre_rasante'])}</div></div>
+          <div class="stat"><div class="k">Viviendas actuales</div><div class="v">{d['viviendas_actuales']}</div></div></div>
+          <div class="tw"><table class="t"><tr><th>Módulo</th><th class="num">m²/mód.</th><th class="num">Máx.</th>
+          <th class="num">Act.+1</th><th>Resultado</th></tr>{mods}</table></div>{extra}</div>"""
     else:
-        h.append(Paragraph(_e(r.get("catastro_error") or "Sin datos del Catastro."), ST["p"]))
+        dens = f"""<div class="panel"><h2><span class="num">4</span>Densidad de la finca (Catastro)</h2>
+          <div class="muted">{_e(r.get('catastro_error') or 'Sin datos del Catastro.')}</div></div>"""
 
-    # ---------- 5. normativa ----------
-    h.append(Paragraph("5. Condiciones normativas", ST["h2"]))
-    if bcn or not muc:
-        plan_txt = ("las <b>Normas Urbanísticas del Plan General Metropolitano (PGM)</b> y del planeamiento derivado "
-                    "que afecte a la parcela")
-    else:
-        plan_txt = f"la normativa urbanística de aplicación (<b>{_e(p.get('plan_nombre'))}</b> y el planeamiento derivado que afecte a la parcela)"
+    # ---- 5. inmuebles ----
+    inm = r.get("inmuebles") or []
+    lista = ""
+    if inm and d:
+        filas_i = []
+        for i in inm:
+            if i["sobre_rasante"] is False:
+                dn = "—"
+            elif i.get("excluido"):
+                dn = f'<span class="muted">No ({_e(i["excluido"])})</span>'
+            else:
+                dn = "Suma (tu local)" if i.get("es_local") else "Suma"
+            cls = "sel" if i.get("es_local") else ("bajo" if i["sobre_rasante"] is False else "")
+            sr = "No" if i["sobre_rasante"] is False else ("Sí" if i["sobre_rasante"] else "¿?")
+            filas_i.append(f"""<tr class="{cls}"><td>{_e(i.get('escalera'))}</td><td>{_e(i.get('planta'))}</td><td>{_e(i.get('puerta'))}</td>
+              <td>{_e(i['uso'])}</td><td class="num">{_n(i['m2'])}</td><td>{sr}</td><td>{dn}</td><td class="rc">{_e(i['rc'])}</td></tr>""")
+        filas_i.append(f'<tr class="tot"><td colspan="4">Total que suma para la densidad</td><td class="num">{_n(d["m2_sobre_rasante"])} m²</td><td colspan="3"></td></tr>')
+        lista = f"""<div class="panel" style="page-break-inside:auto"><h2><span class="num">6</span>Inmuebles de la finca ({len(inm)})</h2>
+          <div class="tw"><table class="t"><thead><tr><th>Esc.</th><th>Planta</th><th>Puerta</th><th>Uso</th><th class="num">m²</th>
+          <th>Sobre rasante</th><th>Densidad</th><th>Ref. catastral</th></tr></thead>{''.join(filas_i)}</table></div>
+          <div class="muted small" style="margin-top:6px">m² construidos de cada inmueble según el listado del Catastro (con sus elementos
+          comunes). Suman los que están sobre rasante, salvo los demás comercios de la finca.</div></div>"""
+
+    # ---- 6. normativa ----
+    plan = ("Normas Urbanísticas del PGM", "Plan General Metropolitano y planeamiento derivado: uso admitido, densidad, "
+            "condiciones de la vivienda en planta baja, alturas y edificabilidad.")
+    if muc:
+        plan = (f"Normativa urbanística · {p.get('plan_nombre')}", "Y el planeamiento derivado: uso admitido, densidad, "
+                "condiciones de la vivienda en planta baja, alturas y edificabilidad.")
     normas = [
-        f"El cambio de uso de local a vivienda debe cumplir {plan_txt}: uso admitido en la zona, densidad máxima de "
-        "viviendas, condiciones de la vivienda en planta baja, alturas y edificabilidad.",
-        "La vivienda resultante debe cumplir el <b>Decreto 141/2012, de 30 de octubre, sobre condiciones mínimas de "
-        "habitabilidad de las viviendas y la cédula de habitabilidad</b> (superficie útil mínima, programa funcional, "
-        "altura libre, iluminación y ventilación naturales, fachada a vía pública o espacio abierto, etc.).",
-        "También son de aplicación el Código Técnico de la Edificación (CTE) y la normativa de accesibilidad vigente.",
-        "Antes de las obras debe obtenerse la licencia o el título habilitante municipal para el cambio de uso, y "
-        "después la cédula de habitabilidad.",
-        "Compruébese en el Registro de la Propiedad (nota simple) la descripción de la finca y, si existen, los "
-        "estatutos de la comunidad de propietarios.",
+        ("PGM" if not muc else "PLAN", *plan),
+        ("D141", "Decreto 141/2012, de 30 de octubre",
+         "Condiciones mínimas de habitabilidad de las viviendas y cédula de habitabilidad: superficie útil, programa, "
+         "altura libre, iluminación y ventilación naturales."),
+        ("CTE", "Código Técnico de la Edificación y accesibilidad", "Seguridad, salubridad, eficiencia energética y accesibilidad."),
+        ("LIC", "Licencia y cédula", "Licencia o comunicación municipal del cambio de uso y, al terminar, cédula de habitabilidad."),
+        ("REG", "Registro de la Propiedad", "Nota simple y estatutos de la comunidad de propietarios."),
     ]
-    for n in normas:
-        h.append(Paragraph("• " + n, ST["p"]))
-        h.append(Spacer(1, 2))
-    h.append(Spacer(1, 6))
-    h.append(Paragraph("Este informe es orientativo y se ha elaborado de forma automática con datos públicos del Catastro y "
-                       "del planeamiento urbanístico consultados en la fecha indicada. No sustituye la consulta urbanística "
-                       "municipal, el informe técnico de un arquitecto ni la licencia correspondiente.", ST["small"]))
+    normativa = f"""<div class="panel"><h2><span class="num">5</span>Condiciones normativas</h2>
+      <div class="muted small" style="margin-bottom:7px">El cambio de uso de local a vivienda debe cumplir:</div>
+      <div class="normas">{''.join(f'<div class="norma{" ancha" if k < 2 else ""}"><div class="ico">{_e(i)}</div><div><b>{_e(t)}</b><div class="d">{_e(dd)}</div></div></div>' for k, (i, t, dd) in enumerate(normas))}</div>
+      <div class="legal">Informe orientativo elaborado automáticamente con datos públicos del Catastro y del planeamiento urbanístico
+      en la fecha indicada. No sustituye la consulta urbanística municipal, el informe técnico de un arquitecto ni la licencia.</div></div>"""
 
-    doc.build(h, onFirstPage=_pie, onLaterPages=_pie)
-    return buf.getvalue()
+    logo = "data:image/png;base64," + base64.b64encode((STATIC / "icon-192.png").read_bytes()).decode()
+    html = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Informe de viabilidad · {_e(r['rc'])}</title>
+<style>{CSS.replace('__RC__', _e(r['rc']))}</style></head><body>
+<div class="barra"></div>
+<div class="top"><div class="brand"><img src="{logo}"><span class="brand-name">Propia</span><span class="chip">Cambio de uso</span></div>
+<div class="fecha">Informe generado el {ahora:%d/%m/%Y} a las {ahora:%H:%M}{('<br>por ' + _e(usuario)) if usuario else ''}</div></div>
+<div class="hero"><h1>Informe de viabilidad de cambio de uso</h1>
+<div class="sub">De local a vivienda · {_e(sub)}</div><div class="rcbig">{_e(r['rc'])}</div></div>
+{veredicto}
+{inmueble}
+{localiz}
+<div class="cols">{calif}{dens}</div>
+{normativa}
+{lista}
+</body></html>"""
+    return HTML(string=html, base_url=str(STATIC) + "/").write_pdf()
