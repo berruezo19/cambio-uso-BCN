@@ -144,11 +144,11 @@ def test_edificio_sin_division_horizontal(mock, monkeypatch):
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
     r = analisis.analizar("7410908DF2871A")
     d = r["densidad"]
-    # sin el comercio (150) ni las zonas comunes (50): 90 + 10 + 100 = 200
-    assert d["m2_sobre_rasante"] == 200 and d["m2_bajo_rasante"] == 200
-    assert d["m2_excluidos"] == {"zonas comunes": 50, "terrazas": 0, "comercios": 150}
+    # sin el comercio (150), con las zonas comunes (50): 90 + 10 + 100 + 50 = 250
+    assert d["m2_sobre_rasante"] == 250 and d["m2_bajo_rasante"] == 200
+    assert d["m2_excluidos"] == {"comercios": 150}
     assert d["viviendas_actuales"] == 2 and d["avisos"] == []
-    assert [m["maximo"] for m in d["modulos"]] == [2, 2, 2]
+    assert [m["maximo"] for m in d["modulos"]] == [3, 2, 2]
 
 
 _Real = httpx.Client
@@ -175,10 +175,10 @@ def test_reintenta_si_el_catastro_corta(mock, monkeypatch):
 
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
     r = analisis.analizar("7410908DF2871A")
-    # 3 cortes + la finca + el detalle de sus 2 inmuebles
-    assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 6
+    # 3 cortes + la finca (los inmuebles con planta conocida no piden detalle)
+    assert r["catastro_error"] == "" and r["veredicto"]["estado"] == "si" and calls["n"] == 4
     analisis.analizar("7410908DF2871A")
-    assert calls["n"] == 6  # segunda consulta: desde la caché
+    assert calls["n"] == 4  # segunda consulta: desde la caché
 
 
 def test_criterio_calificaciones():
@@ -366,8 +366,9 @@ def test_solar_sin_superficie_no_es_un_no(mock_gra):
     assert r["veredicto"]["estado"] == "incompleto"
 
 
-def test_excluye_zonas_comunes_terrazas_y_comercios(mock, monkeypatch):
-    """Cada inmueble se sustituye por su detalle: solo suma la vivienda, no su parte de zonas comunes ni terrazas."""
+def test_suma_los_m2_del_listado_con_elementos_comunes(mock, monkeypatch):
+    """Cada inmueble suma los m² del listado del Catastro (con su parte de elementos comunes y terrazas);
+    no se pide el detalle de los inmuebles con planta conocida."""
     mock["piu"] = piu_json(["13b"])
     fin = finca([("BJ", "Comercial", 226), ("01", "Residencial", 130), ("02", "Residencial", 130)])
     detalles = {
@@ -390,13 +391,13 @@ def test_excluye_zonas_comunes_terrazas_y_comercios(mock, monkeypatch):
     monkeypatch.setattr(analisis.httpx, "Client", lambda **k: _C(handler, **k))
     # con la referencia de la finca (14): ningún comercio suma
     d = analisis.analizar("7410908DF2871A")["densidad"]
-    assert d["m2_sobre_rasante"] == 200
-    assert d["m2_excluidos"] == {"zonas comunes": 81, "terrazas": 12, "comercios": 193}
-    # con la del local (20): suma el local (193), no sus zonas comunes
+    assert d["m2_sobre_rasante"] == 260
+    assert d["m2_excluidos"] == {"comercios": 226}
+    # con la del local (20): suma también el local, con sus elementos comunes (226)
     r = analisis.analizar("7410908DF2871A0001XY")
     d = r["densidad"]
-    assert d["m2_sobre_rasante"] == 393
-    assert d["m2_excluidos"] == {"zonas comunes": 81, "terrazas": 12, "comercios": 0}
+    assert d["m2_sobre_rasante"] == 486
+    assert d["m2_excluidos"] == {"comercios": 0}
     assert d["viviendas_actuales"] == 2 and d["avisos"] == []
     assert r["piso"]["uso"] == "Comercial" and r["piso"]["m2"] == 226
 
