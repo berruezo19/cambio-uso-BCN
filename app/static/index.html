@@ -64,6 +64,9 @@
     </div>
 
     <div class="panel verdict" id="verdict"></div>
+    <div class="row" style="margin:-4px 0 16px;justify-content:flex-end">
+      <button type="button" id="pdf" class="btn primary">Descargar informe PDF</button>
+    </div>
 
     <div class="cols">
       <div class="panel" id="piu"></div>
@@ -164,6 +167,23 @@ function render(r) {
       <td>${i.sobre_rasante === false ? "—" : i.excluido ? `<span class="muted">No (${esc(i.excluido)})</span>` : i.es_local ? "<b>Suma (tu local)</b>" : "Suma"}</td>
       <td class="rc">${esc(i.rc)}</td></tr>`).join("");
 }
+
+$("pdf").addEventListener("click", async () => {
+  const b = $("pdf"), rc = new URLSearchParams(location.search).get("rc") || $("rc").value.trim();
+  if (!rc) return;
+  b.disabled = true; b.textContent = "Generando informe…";
+  try {
+    const res = await fetch("/api/informe?rc=" + encodeURIComponent(rc));
+    if (res.status === 401) { location.href = "/login?next=" + encodeURIComponent("/?rc=" + rc); return; }
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "No se ha podido generar el informe.");
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url; a.download = "informe-cambio-uso-" + rc + ".pdf"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  } catch (err) {
+    alert(err.message || "No se ha podido generar el informe. Prueba de nuevo.");
+  } finally { b.disabled = false; b.textContent = "Descargar informe PDF"; }
+});
 
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();

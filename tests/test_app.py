@@ -408,3 +408,17 @@ def test_solo_suma_el_local_consultado(mock):
     mock["piu"] = piu_json(["13b"])
     d = analisis.analizar("7410908DF2871A0001XY")["densidad"]
     assert d["m2_sobre_rasante"] == 250 and d["m2_excluidos"]["comercios"] == 80
+
+
+def test_informe_pdf(mock, monkeypatch):
+    from app import informe
+    mock["cat"] = finca([("BJ", "Comercial", 100), ("01", "Residencial", 150), ("02", "Residencial", 150)])
+    mock["piu"] = piu_json(["13b"])
+    monkeypatch.setattr(informe, "localizacion", lambda rc14, timeout=30: {
+        "x": 432783.9, "y": 4585257.32, "lat": 41.416, "lon": 2.1957, "plano": None})
+    c = cliente()
+    r = c.get("/api/informe?rc=7410908DF2871A0001XY")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf"
+    assert r.content[:5] == b"%PDF-" and len(r.content) > 3000
+    assert "informe-cambio-uso-7410908DF2871A0001XY.pdf" in r.headers["content-disposition"]
+    assert cliente(entrar=False).get("/api/informe?rc=7410908DF2871A0001XY").status_code == 401
